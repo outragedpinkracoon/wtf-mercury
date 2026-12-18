@@ -14,6 +14,24 @@ describe('Shared timeline',()=>{
     person='Both'
     render()
   })
+  it('expands areas independently and opens dates directly from the overview',()=>{
+    const [area,other]=$('gantt').querySelectorAll('.gArea')
+    const toggle=area.querySelector('.gToggle')
+    const band=area.querySelector('.band')
+    const info=band.closest('.gRow').querySelector('.gInfo')
+    expect(toggle.getAttribute('aria-expanded')).to.equal('false')
+    toggle.click()
+    expect(toggle.getAttribute('aria-expanded')).to.equal('true')
+    expect(other.querySelector('.gToggle').getAttribute('aria-expanded')).to.equal('false')
+    expect(info.hidden).to.be.true
+    toggle.click()
+    band.click()
+    expect(toggle.getAttribute('aria-expanded')).to.equal('true')
+    expect(info.hidden).to.be.false
+    toggle.click()
+    expect(info.hidden).to.be.true
+    expect(band.getAttribute('aria-expanded')).to.equal('false')
+  })
   it('combines repeat visits, keeping the gap without repeating calendar readings',()=>{
     const rows=[...$('gantt').querySelectorAll('.gRow')].filter(el=>el.matches('.val')&&el.textContent.includes('Venus in Libra'))
     expect(rows).to.have.length(1)

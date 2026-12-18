@@ -80,21 +80,30 @@ function renderGantt(){
       panels+=`<div class="visitInfo" hidden>${visitDetails(r,t,j,carried,peaks)}</div>`
       return `<button class="${classes}" aria-expanded="false" aria-label="${p}, ${label}, ${labels[r.tone]}, ${description}, ${returning?'return, ':carried?'ongoing, ':''}${range}" style="left:${pct(w.start)}%;width:${pct(w.end)-pct(w.start)}%"></button>`
     }).join('')
-    if(!groups.has(area))groups.set(area,[])
-    groups.get(area).push(`<div class="gRow ${p.toLowerCase()}">
+    // Share a line in the overview only when all visible visits fit in the gaps.
+    if(!groups.has(area))groups.set(area,{lanes:[],lines:[]})
+    const {lanes,lines}=groups.get(area)
+    const visits=t.windows.filter(w=>w.end>from&&w.start<until)
+    let lane=lanes.findIndex(used=>visits.every(w=>used.every(u=>w.end<=u.start||w.start>=u.end)))
+    if(lane<0)lane=lanes.push([])-1
+    lanes[lane].push(...visits)
+    lines.push(`<div class="gRow ${p.toLowerCase()}" style="--lane:${lane+1}">
       <button class="gLabel" aria-expanded="false"><strong>${label}</strong>${person==='Both'?' <span class="gName">'+p+'</span>':''}
       ${phase?'<em>'+phase+'</em>':''}</button>
       <div class="track">${selection}${ticks}${bars}${markers}</div>
       <div class="gInfo" hidden><div class="gPlanet">${description} · <b class="${r.tone}">${labels[r.tone]}</b></div>${panels}</div></div>`)
   }
-  const rows=[...groups].map(([area,lines])=>
-    `<div class="gArea"><h3>${area}</h3>${lines.join('')}</div>`
+  const rows=[...groups].map(([area,{lines,lanes}])=>
+    `<div class="gArea" style="--lanes:${lanes.length}">
+      <h3><button class="gToggle" aria-expanded="false">${area==='Identity & self-expression'?'Identity & self':area}</button></h3>
+      <div class="gGrid" aria-hidden="true">${selection}${ticks}</div>
+      ${lines.join('')}</div>`
   ).join('')
   $('gantt').innerHTML=`
     <div class="flex"><h2>${person==='Both'?'Your shared timeline':person+'’s timeline'}</h2>
     <div class="key">${people().map(p=>'<b class="'+p.toLowerCase()+'">● '+p+'</b>').join('')}</div></div>
     <div class="gLegend">${toneOrder.map(t=>'<span class="'+t+'">● '+labels[t]+'</span>').join('')}<span><i class="returning"></i> Return</span>${people().some(p=>natal[p])?'<span>◆ Personal peak</span>':''}</div>
-    <p class="muted">Pick a month to filter this year’s highlights. Tap a bar to see when it ends and if it’s coming back.</p>
+    <p class="muted">Pick a month to filter. Tap a life area for sub-areas or a bar for dates and returns.</p>
     ${focusMonth===null?'':'<h3>'+names[focusMonth]+' · '+year+'</h3>'}
     <div class="gScroll"><div class="gPlot">
       <div class="gAxis"><div><button data-focus="all" aria-pressed="${focusMonth===null}">Full year</button></div><div class="scale">${axis}</div></div>
@@ -102,6 +111,20 @@ function renderGantt(){
     </div></div>`
 }
 $('gantt').onclick=e=>{
+  const area=e.target.closest('.gArea')
+  if(area){
+    const toggle=area.querySelector('.gToggle')
+    if(e.target.closest('.gToggle')){
+      const collapse=toggle.getAttribute('aria-expanded')==='true'
+      toggle.setAttribute('aria-expanded',!collapse)
+      if(collapse){
+        area.querySelectorAll('.gInfo,.visitInfo').forEach(panel=>panel.hidden=true)
+        area.querySelectorAll('.gRow [aria-expanded]').forEach(b=>b.setAttribute('aria-expanded',false))
+      }
+      return
+    }
+    if(e.target.closest('.band'))toggle.setAttribute('aria-expanded',true)
+  }
   const row=e.target.closest('.gRow')
   if(row && e.target.closest('button')){
     const info=row.querySelector('.gInfo')
