@@ -80,7 +80,7 @@ function story(p,i){
       <span class="mainTopic ${r.tone}">${sign(r.tone)} ${label}</span>
       <span class="placement">${escapeText(placement(p,r))}</span>
       <span class="themeLine">${meaning}</span>
-      <span class="openReading">Until ${shortDate(t.current.end)} <span class="readMore">Show dates</span><span class="readLess">Hide dates</span></span>
+      <span class="openReading">${t.current.end<today.getTime()?'Ended':'Until'} ${shortDate(t.current.end)} <span class="readMore">Show dates</span><span class="readLess">Hide dates</span></span>
     </summary>
       ${timing(r,i)}
     </details>
@@ -155,7 +155,7 @@ for(const view of Object.keys(views)){
     const summary=views[view]==='whyView'
     if(summary&&views[activeView]!=='whyView'){
       const selected=activeView==='timeline'?timingMonth:month
-      if(selected!==null)$('whyMonth').value=selected
+      $('whyMonth').value=selected??''
     }
     const previous=activeView
     activeView=view
@@ -171,6 +171,12 @@ for(const view of Object.keys(views)){
       timingMonth=focusMonth??defaultMonth()
       renderGantt()
     }
+    if(view==='calendar'){
+      const selection=previous==='timeline'?timingMonth:$('whyMonth').value
+      if(selection===''||selection===null)month=null
+      else if(month!==null||Number(selection)!==defaultMonth())month=Number(selection)
+      render()
+    }
     if(summary)renderWhy()
   }
 }
@@ -183,7 +189,7 @@ results=Object.fromEntries(Object.keys(suns).map(p=>[p,picks(p,year)]))
 if(activeView==='timeline')renderGantt()
 if(views[activeView]==='whyView')renderWhy()
 renderVerdict()
-$('yearText').textContent=year
+$('yearText').value=year
 $('prev').disabled=year===1900
 $('next').disabled=year===2100
 document.querySelectorAll('[data-person]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.person===person))
@@ -203,9 +209,22 @@ ${debugDetails(i)}
 </div>`:''}`
 }).join('')
 }
-function reveal(){
-const row=document.querySelector('.when[aria-expanded=true]')
-if(row&&row.getBoundingClientRect().bottom+340>innerHeight)row.scrollIntoView({block:'start'})
+function toggleMonth(button,i){
+  // Keep the chosen cell under the pointer when an earlier reading closes.
+  const row=$('grid').querySelectorAll('.month')[i]
+  const top=row.getBoundingClientRect().top
+  const column=Math.max(0,[...row.children].indexOf(button))
+  month=month===i?null:i
+  render()
+  const replacement=$('grid').querySelectorAll('.month')[i]
+  replacement.children[column].focus({preventScroll:true})
+  const shift=replacement.getBoundingClientRect().top-top
+  if(shift)window.scrollBy({top:shift,behavior:'instant'})
+}
+$('yearText').onchange=()=>{
+  year=Number($('yearText').value)
+  month=null
+  render()
 }
 $('prev').onclick=()=>{year--;month=null;render()}
 $('next').onclick=()=>{year++;month=null;render()}
@@ -218,10 +237,6 @@ if(b.id==='compareMonth'){
   $('seeTiming').click()
   $('views').scrollIntoView({block:'start'})
 }
-if(i!==undefined||b.id==='collapse'){
-const n=i===undefined?month:Number(i)
-month=month===n?null:n
-render();document.querySelector('.when[data-month="'+n+'"]').focus({preventScroll:true});reveal()
-}
+if(i!==undefined||b.id==='collapse')toggleMonth(b,i===undefined?month:Number(i))
 })
 render()

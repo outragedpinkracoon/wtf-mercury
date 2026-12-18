@@ -54,23 +54,30 @@ function monthTimeline(rows,i){
   const upcoming=friction.filter(({w})=>w.start>ref).sort((a,b)=>a.w.start-b.w.start)[0]
   const first=active[0]||upcoming
   const subject=s=>s.p+' · '+reading(s.r).label
+  const ended=ms=>ms<today.getTime()
+  const exit=ms=>(ended(ms)?'Ended ':'Ends ')+shortDate(ms)
   let answer='No featured friction this month.'
   if(first){
     const when=current?'today':'on 1 '+names[i].slice(0,3)
-    const end=shortDate(first.w.end)
-    const last=shortDate(active.at(-1)?.w.end??first.w.end)
+    const end=first.w.end
+    const last=active.at(-1)?.w.end
+    const title=subject(first)
     if(active.length>1){
-      answer=`${active.length} sources of friction overlap ${when}. `
-      answer+=end===last?`They all end on <strong>${end}</strong>.`:
-        `${subject(first)} ends first on <strong>${end}</strong>. The last of these ends on <strong>${last}</strong>.`
+      answer=`${active.length} sources of friction ${!current&&ended(ref)?'overlapped':'overlap'} ${when}. `
+      answer+=shortDate(end)===shortDate(last)?
+        `They all ${ended(last)?'ended':'end'} on <strong>${shortDate(last)}</strong>.`:
+        `First to ease · ${title} on <strong>${shortDate(end)}</strong>. Last to ease · ${subject(active.at(-1))} on <strong>${shortDate(last)}</strong>.`
     }else{
-      answer=active.length?`One source of friction is active ${when}. ${subject(first)} ends on <strong>${end}</strong>.`:
-        `The next stretch of friction runs from <strong>${shortDate(first.w.start)}</strong> to <strong>${end}</strong> (${subject(first)}).`
+      const start=active.length?'Active '+when:(ended(first.w.start)?'Started ':'Starts ')+shortDate(first.w.start)
+      answer=`<span class="bad">− ${title}</span><br>${start} · <strong>${exit(end)}</strong>`
     }
-    if(first.next)answer+=` ${subject(first)} returns on ${shortDate(first.next.start)}.`
+    if(first.next)answer+=`<br>${active.length>1?title+' · ':''}Back on <strong>${shortDate(first.next.start)}</strong>`
   }else if(friction.length)answer='This month’s friction ended on <strong>'+shortDate(friction.at(-1).w.end)+'</strong>.'
   const mixed=spells.filter(({r,w})=>r.tone==='mixed'&&w.start<=ref&&w.end>ref)
-  if(!first&&mixed.length)answer+=' The last mixed influence active '+(current?'today':'on 1 '+names[i].slice(0,3))+' ends on <strong>'+shortDate(mixed.at(-1).w.end)+'</strong>.'
+  if(!first&&mixed.length){
+    const end=mixed.at(-1).w.end
+    answer+=' The last mixed influence active '+(current?'today':'on 1 '+names[i].slice(0,3))+(ended(end)?' ended':' ends')+' on <strong>'+shortDate(end)+'</strong>.'
+  }
   const pct=ms=>100*(Math.max(from,Math.min(ms,until))-from)/(until-from)
   const lines=spells.map(s=>{
     const {p,r,w,next,last,returning}=s
@@ -81,7 +88,7 @@ function monthTimeline(rows,i){
         <span><span class="muted">${p} · ${areas[r.area]}${returning?' · Return':''}</span>
         <b class="${r.tone}">${sign(r.tone)} ${reading(r).label}</b></span>
         <span class="duration ${r.tone}" aria-hidden="true"><i style="left:${pct(w.start)}%;width:${pct(w.end)-pct(w.start)}%"></i></span>
-        <span class="exit">${w.end<today.getTime()?'Ended':'Ends'} ${shortDate(w.end)}${next?'<br>Back '+shortDate(next.start):''}</span>
+        <span class="exit">${exit(w.end)}${next?'<br>Back '+shortDate(next.start):''}</span>
       </summary>
       <p>${reading(r).meaning}</p>
       <p>${labels[r.tone]} · ${r.planet} in ${zodiac[r.z]}${r.hit?' '+verbs[r.relation]+' natal '+r.body:''}</p>
@@ -170,7 +177,7 @@ function renderGantt(){
     </div></div></details>`
   $('timingMonth').onchange=e=>{
     timingMonth=Number(e.target.value)
-    focusMonth=null
+    focusMonth=timingMonth
     renderGantt()
     $('timingMonth').focus({preventScroll:true})
   }

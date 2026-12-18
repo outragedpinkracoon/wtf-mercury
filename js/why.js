@@ -1,5 +1,8 @@
 names.forEach((name,i)=>$('whyMonth').add(new Option(name,i)))
-for(let y=1900;y<=2100;y++)$('whyYear').add(new Option(y,y))
+for(let y=1900;y<=2100;y++){
+  $('whyYear').add(new Option(y,y))
+  $('yearText').add(new Option(y,y))
+}
 $('whyMonth').onchange=renderWhy
 $('whyYear').onchange=()=>{
   year=Number($('whyYear').value)
@@ -50,7 +53,7 @@ function renderWhy(){
       </div>`
     }).join('')
     return `<article><h2><span class="${p.toLowerCase()}">${p}</span> · ${period}${count}</h2>
-      ${entries||`<div class="shrug" role="img" aria-label="Shrug. No ${colour} calendar readings.">¯&#92;_(ツ)_/¯</div>`}
+      ${entries||`<div class="shrug" role="img" aria-label="Shrug. No ${colour} calendar readings.">¯&#92;_(ツ)_/¯</div><p class="emptyNote">No ${labels[tone].toLowerCase()} in ${p}’s calendar ${annual?'this year':'this month'}.</p>`}
     </article>`
   }).join('')
 }

@@ -114,3 +114,33 @@ describe('Calendar rules',()=>{
     render()
   })
 })
+
+describe('Calendar navigation',()=>{
+  it('keeps the same person’s cell focused and avoids automatic scrolling',()=>{
+    const saved={year,person,month}
+    const fixture=$('fixture')
+    // A hidden fixture cannot receive focus. Keep it offscreen during this check.
+    fixture.style.cssText='position:fixed;top:0;right:110%;width:390px'
+    fixture.hidden=false
+    const scroll=Element.prototype.scrollIntoView
+    let calls=0
+    try{
+      Element.prototype.scrollIntoView=()=>calls++
+      person='Both'
+      month=null
+      render()
+      const cell=i=>$('grid').querySelectorAll('.month')[i].children[2]
+      for(const i of [5,7,7]){
+        cell(i).click()
+        expect(document.activeElement).to.equal(cell(i))
+      }
+      expect(calls).to.equal(0)
+    }finally{
+      fixture.hidden=true
+      fixture.removeAttribute('style')
+      Element.prototype.scrollIntoView=scroll
+      ;({year,person,month}=saved)
+      render()
+    }
+  })
+})

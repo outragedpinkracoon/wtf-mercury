@@ -41,7 +41,7 @@ describe('Friction and support views',()=>{
     $('whyYear').onchange()
     expect($('whyView').textContent).to.include('June 2026')
     $('calendarTab').click()
-    expect($('yearText').textContent).to.equal('2026')
+    expect($('yearText').value).to.equal('2026')
     expect($('whyView').hidden).to.be.true
   })
   it('keeps the chosen month between views and handles supportive natal contacts',()=>{

@@ -12,6 +12,7 @@
 <small>The cosmic post-mortem</small>
 <h1>A year of luck<br><em>and fuckery.</em></h1>
 <p>Where did life give you a hand, and where did it give you the finger?</p>
+<a class="jump" href="#views">Jump to readings ↓</a>
 <svg id="planet" viewBox="0 0 340 235" fill="none" stroke="#ffda92" aria-hidden="true">
 <defs>
 <radialGradient id="orb" cx=".28" cy=".17" r=".87"><stop stop-color="#fff0c4"/><stop offset=".32" stop-color="#e3a584"/><stop offset=".68" stop-color="#945980"/><stop offset="1" stop-color="#271e49"/></radialGradient>
@@ -44,18 +45,18 @@
 <p>Please don’t quit your job, divorce your partner or remortgage your house because Mercury’s being a dick.</p>
 </aside>
 <section aria-label="Shared timeline">
-<div class="controls" id="views" aria-label="View" role="group">
+<div class="controls" id="views" tabindex="-1" aria-label="View" role="group">
 <button id="calendarTab" aria-pressed="true">Calendar</button><button id="timelineTab" aria-pressed="false">Timeline</button>
 <button id="whyTab" aria-pressed="false">Why was it fucked?</button>
 <button id="goodTab" aria-pressed="false">Show me good shit</button>
 </div>
 <div class="tools">
-<div id="year"><button id="prev" aria-label="Previous year">‹</button><span id="yearText"></span><button id="next" aria-label="Next year">›</button></div>
+<div id="year"><button id="prev" aria-label="Previous year">‹</button><select id="yearText" aria-label="Year"></select><button id="next" aria-label="Next year">›</button></div>
 <div id="whyDate" hidden>
 <label>Month <select id="whyMonth"><option value="">Whole year</option></select></label>
 <label>Year <select id="whyYear"></select></label>
 </div>
-<div class="controls" id="people"><button data-person="Both">Both of us</button><button data-person="Val"><span class="val">●</span> Val</button><button data-person="Chris"><span class="chris">●</span> Chris</button></div>
+<div class="controls" id="people" role="group" aria-label="Whose readings"><button data-person="Both">Both of us</button><button data-person="Val"><span class="val">●</span> Val</button><button data-person="Chris"><span class="chris">●</span> Chris</button></div>
 </div>
 <div id="whyView" aria-live="polite" hidden></div>
 <div id="gantt" hidden></div>
@@ -65,39 +66,48 @@
 <div id="grid"></div>
 <details class="more"><summary>Recurring themes this year</summary><div id="verdict"></div></details>
 </div>
+<a class="jump back" href="#views">Back to views ↑</a>
 </section>
 <footer>Planet positions calculated offline with Astronomy Engine. Colours and stories are symbolic interpretations. <button id="method">How it works</button><br>UK towns adapted from <a href="https://www.geonames.org/" rel="noreferrer">GeoNames</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a></footer>
 </main>
-<dialog id="settings">
-<div class="flex"><h2>Your signs</h2><button id="done">Done</button></div>
+<dialog id="settings" aria-labelledby="settingsTitle">
+<div class="flex"><h2 id="settingsTitle">Your signs</h2><button id="done">Done</button></div>
 <p>Calculate your signs from a UK birthplace or pick a rising sign for Whole Sign houses.</p>
 <label><span id="signsVal">Val · Aries Sun</span><select id="Val"></select></label>
 <button id="calcVal">✦ Calculate Val’s signs</button>
 <label><span id="signsChris">Chris · Scorpio Sun</span><select id="Chris"></select></label>
 <button id="calcChris">✦ Calculate Chris’s signs</button>
 <p class="muted">Refreshing clears signs you selected and all calculated positions. Changing the rising sign changes the houses only.</p>
-<h3>How it works</h3>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+<div class="flex"><h2 id="guideTitle">How it works</h2><button id="closeGuide">Done</button></div>
+<p>The calendar shows one main influence per person each month. The timeline follows those picks across their full visits, so several can overlap.</p>
+<p>The last two tabs group the calendar’s friction and support picks. Mixed months appear in the calendar and timeline.</p>
+<h3>Reading the colours</h3>
+<p>Trines and sextiles suggest support. Squares and oppositions suggest friction. Conjunctions and other combinations are mixed. These are symbolic prompts, never predictions.</p>
+<details><summary>How we choose each month</summary>
 <p>Astronomy Engine 2.1.19 calculates tropical positions as seen from Earth at noon UTC each day for Mercury through Pluto, excluding Earth.</p>
 <p>With birth details we look for exact angles to your natal Sun, Moon and eight planets. We check daily intervals and refine crossings to about a minute. The date is an estimate in UTC. Brief passes near a reversal can be missed.</p>
 <p>We give priority to contacts with your natal Sun through Mars, then to slower transiting planets, then to the Sun and Moon. Ties go to the earliest pass. Equally ranked support and friction in one house count as mixed.</p>
 <p>Without a natal hit we use broad sign comparisons. A direction change adds 60 points, entering a sign adds 40 (80 for Jupiter and Saturn), a major sign relationship adds 6, and each sampled day adds 1. Jupiter and Saturn only feature when entering a sign. Uranus, Neptune and Pluto only feature for personal contacts.</p>
-<p>Trines and sextiles suggest support. Squares and oppositions suggest friction. Conjunctions and other combinations are mixed. These are symbolic prompts, never predictions.</p>
+</details>
+<h3>Dates and returns</h3>
 <p>Starting, ongoing and ending refer to the selected month. Birth-chart readings use a 1° orb on either side of an exact angle. Sign-only dates show when a planet occupies a sign. A reversal alone doesn’t count as a return. We mark a return on re-entry during the same loop, stopping after 370 days outside the window or 30° beyond it. Dates describe the sky, not when a personal situation will end.</p>
-<p>Each month shows one main influence per person. Other transits can still be active. Open the timeline for dates in UTC and repeat passes.</p>
+<h3>Recurring themes</h3>
 <p>Only themes that feature in two or more monthly picks make the summary. The colour reflects a majority of those picks. No majority means mixed.</p>
 </dialog>
-<dialog id="birth">
+<dialog id="birth" aria-labelledby="birthTitle">
 <form id="birthForm" autocomplete="off">
 <small>UK birth chart</small>
 <h2 id="birthTitle"></h2>
 <label>Birth date<input id="birthday" type="date" min="1900-01-01" required></label>
 <label>Local birth time<input id="birthtime" type="time" required></label>
-<label>UK town or city<input id="town" type="search" placeholder="Start typing a town" spellcheck="false" autocorrect="off" required></label>
+<label>UK town or city<input id="town" type="search" aria-describedby="matches" placeholder="Start typing a town" spellcheck="false" autocorrect="off" required></label>
 <label id="placeField" hidden>Confirm birthplace<select id="place" required></select></label>
 <p class="muted" id="matches" aria-live="polite"></p>
 <label id="clockField" hidden>Which occurrence of this time?<select id="clock"><option value="">Choose one</option><option value="0">First, before clocks went back</option><option value="1">Second, after clocks went back</option></select></label>
 <p id="birthError" role="alert"></p>
-<p class="muted">Use the nearest listed town if yours is missing. The calculation runs offline. We clear these fields when you finish and keep the calculated signs and planetary degrees in memory until refresh.</p>
+<p class="muted">Choose the nearest listed town if yours is missing. Calculations run offline. We clear the form when it closes and keep your chart until you refresh.</p>
 <div class="flex"><button type="button" id="cancelBirth">Cancel</button><button class="primary">Calculate signs</button></div>
 </form>
 </dialog>

@@ -1,5 +1,7 @@
 const $=id=>document.getElementById(id)
-$('settingsBtn').onclick=$('method').onclick=()=>$('settings').showModal()
+$('method').onclick=()=>$('guide').showModal()
+$('closeGuide').onclick=()=>$('guide').close()
+$('settingsBtn').onclick=()=>$('settings').showModal()
 $('done').onclick=()=>$('settings').close()
 
 for(let i=1;i<270;i++) $('stars').insertAdjacentHTML('beforeend',`<i style="left:${i*37.13%100}%;top:${i*i*3.31%100}%;width:${1+i%2}px;aspect-ratio:1;opacity:${i%6/10}"></i>`)
@@ -23,6 +25,7 @@ const normal=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'')
 const searchNames=towns.map(t=>normal(t[0].split(',')[0]))
 let target
 function searchTown(){
+  $('birthError').textContent=''
   const q=normal($('town').value)
   const matches=[]
   $('place').replaceChildren()
@@ -35,7 +38,7 @@ function searchTown(){
   }
   $('placeField').hidden=!matches.length
   $('place').disabled=!matches.length
-  $('matches').textContent=q.length<2?'Enter at least two letters.':!matches.length?'No match. Try a nearby town.':matches.length>60?'Showing 60 matches. Keep typing to narrow the list.':''
+  $('matches').textContent=!q?'':q.length<2?'Enter at least two letters.':!matches.length?'No match. Try a nearby town.':matches.length>60?'Showing 60 matches. Keep typing to narrow the list.':''
 }
 $('town').oninput=searchTown
 
