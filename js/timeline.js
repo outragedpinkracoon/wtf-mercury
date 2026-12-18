@@ -130,13 +130,16 @@ function shortDate(ms){
   const d=new Date(ms)
   return d.getUTCFullYear()===year?d.getUTCDate()+' '+names[d.getUTCMonth()].slice(0,3):dateLabel.format(ms)
 }
+function subtopic(r){
+  return escapeText(readings[areas[r.area]][r.planet].label)
+}
 function story(p,i){
   const r=results[p][i]
   const t=transitFor(r)
   return `<div class="personStory">
     <details class="mainDates"><summary>
       <span class="personName ${p.toLowerCase()}">${p}</span>
-      <span class="mainTopic ${r.tone}">${sign(r.tone)} ${escapeText(areas[r.area])}</span>
+      <span class="mainTopic ${r.tone}">${sign(r.tone)} ${subtopic(r)} <span class="storyArea">${escapeText(areas[r.area])}</span></span>
       <span class="placement">${escapeText(placement(p,r))}</span>
       <span class="themeLine">${escapeText(reading(p,i))}</span>
       <span class="openReading">Until ${shortDate(t.current.end)} <span class="readMore">Show timeline</span><span class="readLess">Hide timeline</span></span>
@@ -209,9 +212,11 @@ $('grid').innerHTML='<div class="line heading"><span>Month</span>'+people().map(
 const open=i===month,events=inMonth(i)
 return `<div class="line month"><button class="when" data-month="${i}" aria-label="${name} ${year}" aria-expanded="${open}">${name.slice(0,3)}${events.length?'<i>●</i>':''}</button>
 ${people().map(p=>{
-const {tone,area}=results[p][i]
+const r=results[p][i]
+const {tone,area}=r
 const topic=escapeText(areas[area])
-return `<button class="${tone}" aria-expanded="${open}" data-month="${i}" aria-label="${name}, ${p}, ${labels[tone]} for ${topic}"><span class="monthTopic">${topic}</span></button>`
+const label=subtopic(r)
+return `<button class="${tone}" aria-expanded="${open}" data-month="${i}" aria-label="${name}, ${p}, ${labels[tone]} for ${label}, ${topic}"><span class="monthTopic"><strong>${label}</strong> <span class="monthArea">${topic}</span></span></button>`
 }).join('')}</div>
 ${open?`<div class="reading"><div class="flex"><h2>${name} ${year}</h2><button id="collapse">Close ×</button></div>
 <div class="pair">${people().map(p=>story(p,i)).join('')}</div>

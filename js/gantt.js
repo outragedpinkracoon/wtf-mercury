@@ -47,7 +47,7 @@ function renderGantt(){
     const phase=focusMonth===null?'':phaseFor(t,year,focusMonth)
     if(phase===null)continue
     const area=areas[r.area]
-    const label=readings[area][r.planet].label
+    const label=subtopic(r)
     const description=r.planet+' in '+zodiac[r.z]+(r.hit?' '+verbs[r.relation]+' natal '+r.body:'')
     const ranges=[]
     const bars=t.windows.map(w=>{
