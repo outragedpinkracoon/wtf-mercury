@@ -20,9 +20,28 @@ describe('Shared timeline',()=>{
     const bands=rows[0].querySelectorAll('.band')
     expect(bands).to.have.length(2)
     expect(parseFloat(bands[0].style.left)+parseFloat(bands[0].style.width)).to.be.below(parseFloat(bands[1].style.left))
-    rows[0].querySelector('summary').click()
-    expect(rows[0].querySelector('.gPlanet').textContent).to.equal('Venus in Libra')
-    expect(rows[0].textContent).not.to.match(/UTC|25 Oct|September|November/)
+    expect(rows[0].querySelector('.gInfo').hidden).to.be.true
+    bands[0].click()
+    expect(rows[0].querySelector('.gPlanet').textContent).to.equal('Venus in Libra · Friction')
+    expect(rows[0].querySelector('.visitInfo:not([hidden])').textContent).to.include('Back 25 Oct 2026')
+    expect(rows[0].textContent).not.to.include(reading('Val',7))
+  })
+  it('explains Saturn’s two visits to Pisces separately and shows the final exit',()=>{
+    year=2025
+    person='Val'
+    render()
+    const row=[...$('gantt').querySelectorAll('.gRow')].find(el=>el.textContent.includes('Saturn in Pisces'))
+    const [first,back]=row.querySelectorAll('.band.mixed')
+    expect(back.classList.contains('returning')).to.be.true
+    const shown=()=>row.querySelector('.visitInfo:not([hidden])').textContent
+    first.click()
+    expect(shown()).to.include('This spell ends 25 May 2025').and.include('Back 1 Sept 2025')
+    back.click()
+    expect(shown()).to.include(returnLabel).and.include('returned in retrograde').and.include('Final exit this cycle 14 Feb 2026')
+    back.click()
+    expect(row.querySelector('.gInfo').hidden).to.be.true
+    row.querySelector('.gLabel').click()
+    expect(row.querySelectorAll('.visitInfo:not([hidden])')).to.have.length(2)
   })
   it('labels each part of Creativity once under one heading for Chris in 2025',()=>{
     year=2025
@@ -32,7 +51,7 @@ describe('Shared timeline',()=>{
     expect(groups).to.have.length(1)
     expect([...groups[0].querySelectorAll('.gLabel strong')].map(el=>el.textContent))
       .to.have.members(['Enjoyment','Discipline','Inspiration'])
-    expect(groups[0].querySelectorAll('.gLabel .good')).to.have.length(3)
+    expect(groups[0].querySelectorAll('.band.good')).to.have.length(6)
   })
   it('filters by month and person and preserves the open calendar month',()=>{
     $('calendarTab').click()

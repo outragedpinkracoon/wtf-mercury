@@ -32,6 +32,21 @@ function chartRows(){
   const visibleStart=row=>row.t.windows.find(w=>w.end>Date.UTC(year,0,1)).start
   return [...rows.values()].sort((a,b)=>visibleStart(a)-visibleStart(b))
 }
+function visitDetails(r,t,j){
+  const w=t.windows[j],previous=t.windows[j-1],next=t.windows[j+1]
+  const date=ms=>dateLabel.format(ms)
+  const phase=focusMonth===null?null:phaseFor({...t,windows:[w]},year,focusMonth)
+  const title=previous?returnLabel:phase|| (next?'First visit':'This visit')
+  const returnMotion=previous&&movement(r.planet,w.start)<0?' in retrograde':''
+  const gap=previous?(r.hit
+    ?r.planet+' moved out of range on '+date(previous.end)+' and came back within 1° on '+date(w.start)+'.'
+    :r.planet+' left '+zodiac[r.z]+' on '+date(previous.end)+' and returned'+returnMotion+' on '+date(w.start)+'.')
+    :phase===returnLabel?'A retrograde pass repeats the same angle during this visit.':'Started '+date(w.start)+'.'
+  const end=next?'This spell ends':previous?'Final exit this cycle':'Ends'
+  const back=next?' · Back '+date(next.start)+' · Final exit '+date(t.windows.at(-1).end):''
+  return `<strong class="${r.tone}">${title}</strong>
+    <div>${gap}</div><div><b>${end} ${date(w.end)}</b>${back}</div>`
+}
 function renderGantt(){
   const from=Date.UTC(year,0,1),until=Date.UTC(year+1,0,1)
   const pct=ms=>100*(Math.min(until,Math.max(from,ms))-from)/(until-from)
@@ -49,19 +64,20 @@ function renderGantt(){
     const area=areas[r.area]
     const label=subtopic(r)
     const description=r.planet+' in '+zodiac[r.z]+(r.hit?' '+verbs[r.relation]+' natal '+r.body:'')
-    const ranges=[]
-    const bars=t.windows.map(w=>{
+    let panels=''
+    const bars=t.windows.map((w,j)=>{
       if(w.end<=from||w.start>=until)return ''
-      ranges.push(dateLabel.format(w.start)+' – '+dateLabel.format(w.end))
-      const classes=['band',w.start<from?'before':'',w.end>until?'after':''].join(' ')
-      return '<span class="'+classes+'" style="left:'+pct(w.start)+'%;width:'+(pct(w.end)-pct(w.start))+'%"></span>'
+      const classes=['band',r.tone,j?'returning':'',w.start<from?'before':'',w.end>until?'after':''].join(' ')
+      const range=dateLabel.format(w.start)+' – '+dateLabel.format(w.end)
+      panels+=`<div class="visitInfo" hidden>${visitDetails(r,t,j)}</div>`
+      return `<button class="${classes}" aria-expanded="false" aria-label="${p}, ${label}, ${labels[r.tone]}, ${description}, ${j?'return, ':''}${range}" style="left:${pct(w.start)}%;width:${pct(w.end)-pct(w.start)}%"></button>`
     }).join('')
     if(!groups.has(area))groups.set(area,[])
-    groups.get(area).push(`<details class="gRow ${p.toLowerCase()}"><summary aria-label="${p}, ${label}, ${labels[r.tone]}, ${phase||''} ${ranges.join(', ')}">
-      <span class="gLabel"><span class="${r.tone}">●</span> <strong>${label}</strong>${person==='Both'?' <span class="gName">'+p+'</span>':''}
-      ${phase?'<em>'+phase+'</em>':''}</span>
-      <span class="track">${selection}${ticks}${bars}</span></summary>
-      <div class="gPlanet">${description}</div></details>`)
+    groups.get(area).push(`<div class="gRow ${p.toLowerCase()}">
+      <button class="gLabel" aria-expanded="false"><strong>${label}</strong>${person==='Both'?' <span class="gName">'+p+'</span>':''}
+      ${phase?'<em>'+phase+'</em>':''}</button>
+      <div class="track">${selection}${ticks}${bars}</div>
+      <div class="gInfo" hidden><div class="gPlanet">${description} · <b class="${r.tone}">${labels[r.tone]}</b></div>${panels}</div></div>`)
   }
   const rows=[...groups].map(([area,lines])=>
     `<div class="gArea"><h3>${area}</h3>${lines.join('')}</div>`
@@ -69,8 +85,8 @@ function renderGantt(){
   $('gantt').innerHTML=`
     <div class="flex"><h2>${person==='Both'?'Your shared timeline':person+'’s timeline'}</h2>
     <div class="key">${people().map(p=>'<b class="'+p.toLowerCase()+'">● '+p+'</b>').join('')}</div></div>
-    <div class="gLegend">${toneOrder.map(t=>'<span class="'+t+'">● '+labels[t]+'</span>').join('')}</div>
-    <p class="muted">Pick a month to filter this year’s highlights. Tap a bar for the planet.</p>
+    <div class="gLegend">${toneOrder.map(t=>'<span class="'+t+'">● '+labels[t]+'</span>').join('')}<span><i class="returning"></i> Return</span></div>
+    <p class="muted">Pick a month to filter this year’s highlights. Tap a bar to see when it ends and if it’s coming back.</p>
     ${focusMonth===null?'':'<h3>'+names[focusMonth]+' · '+year+'</h3>'}
     <div class="gScroll"><div class="gPlot">
       <div class="gAxis"><div><button data-focus="all" aria-pressed="${focusMonth===null}">Full year</button></div><div class="scale">${axis}</div></div>
@@ -78,6 +94,23 @@ function renderGantt(){
     </div></div>`
 }
 $('gantt').onclick=e=>{
+  const row=e.target.closest('.gRow')
+  if(row && e.target.closest('button')){
+    const info=row.querySelector('.gInfo')
+    const bands=[...row.querySelectorAll('.band')]
+    const clicked=e.target.closest('.band')
+    // The label opens all visible visits, including bars too small to tap.
+    const close=e.target.closest('button').getAttribute('aria-expanded')==='true'
+    info.hidden=close
+    row.querySelector('.gLabel').setAttribute('aria-expanded',!close)
+    const panels=row.querySelectorAll('.visitInfo')
+    bands.forEach((band,i)=>{
+      band.setAttribute('aria-expanded',!close&&band===clicked)
+      panels[i].hidden=close||!!clicked&&band!==clicked
+    })
+    if(!close)info.scrollIntoView({block:'nearest'})
+    return
+  }
   const b=e.target.closest('[data-focus]')
   if(!b)return
   const value=b.dataset.focus
