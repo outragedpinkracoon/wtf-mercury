@@ -16,7 +16,7 @@ function placement(p,r){
   // A Sun sign alone cannot establish an ascendant or a natal house.
   return rising[p]===''?position:position+' · '+houses[area]+' house'
 }
-function reading(p,i){
+function themeLine(p,i){
   const r=results[p][i]
   const previous=i?results[p][i-1]:picks(p,year-1)[11]
   const same=previous.area===r.area && previous.planet===r.planet
@@ -24,8 +24,11 @@ function reading(p,i){
   const movesOn=turn?turn.type==='turns direct in':
     same||r.events.some(e=>e.type==='leaves')
   const copy=readings[areas[r.area]][r.planet]
-  const themes=movesOn?copy.followUp:copy.opening
-  return themes+' '+emphasisFor(copy,r.tone)
+  return movesOn?copy.followUp:copy.opening
+}
+function reading(p,i){
+  const {area,planet,tone}=results[p][i]
+  return themeLine(p,i)+' '+emphasisFor(readings[areas[area]][planet],tone)
 }
 function emphasisFor(copy,tone){
   return tone==='mixed'?copy.good+' '+copy.bad:copy[tone]
@@ -72,60 +75,22 @@ function shortDate(ms){
   const d=new Date(ms)
   return d.getUTCFullYear()===year?d.getUTCDate()+' '+names[d.getUTCMonth()].slice(0,3):dateLabel.format(ms)
 }
-function secondaryList(p,i){
-  const groups=otherInfluences(p,i)
-  const horizon=Date.UTC(year+1,i+1,1)
-  const distant=r=>!r.hit&&r.window.end>horizon
-  const background=Object.values(groups).flat().filter(distant).sort((a,b)=>a.window.end-b.window.end)
-  function interpretation(r){
-    const copy=readings[areas[r.area]][r.planet]
-    const aspect=r.hit?' · '+r.relation+' natal '+r.body:''
-    const label=r.window.start>=Date.UTC(year,i,1)?copy.opening:copy.followUp
-    return `<div class="secondaryCopy"><strong>${r.planet} in ${zodiac[r.z]}${aspect}</strong>
-      <p>${escapeText(label+' '+emphasisFor(copy,r.tone))}</p>
-      ${timing(r,i)}</div>`
-  }
-  function rowsFor(items){
-    // Combine concurrent mentions of the same theme. Keep every date inside.
-    const groups=new Map()
-    for(const item of items){
-      if(!groups.has(item.area))groups.set(item.area,[])
-      groups.get(item.area).push(item)
-    }
-    return [...groups.values()].map(rows=>{
-      const last=rows[rows.length-1]
-      const tone=rows.every(r=>r.tone===last.tone)?last.tone:'mixed'
-      const duplicate=results[p][i].area===last.area||
-        Object.values(groups).flat().some(r=>r.area===last.area&&!rows.includes(r))
-      const count=rows.length>1?' ×'+rows.length:duplicate?' · '+last.planet:''
-      return `<details class="secondary">
-        <summary><span class="${tone}">${sign(tone)} ${escapeText(areas[last.area])}${count}</span>
-          <span class="until">Until ${shortDate(last.window.end)}</span></summary>
-        ${rows.map(interpretation).join('')}</details>`
-    }).join('')
-  }
-  function group(title,rows){
-    return rows.length?`<h3>${title}</h3>${rowsFor(rows)}`:''
-  }
-  const {ongoing,ending}=groups
-  const starting=groups.starting.filter(r=>!distant(r))
-  return `<div class="otherInfluences">
-    ${group('Still going on',ongoing.filter(r=>!distant(r)))}
-    ${group('Finally fucking off',ending)}
-    ${starting.length?`<details class="newVisits"><summary>Also starting · ${starting.length}</summary>${rowsFor(starting)}</details>`:''}
-    ${background.length?`<details class="newVisits"><summary>Long-term background · ${background.length}</summary><p class="timingNote">These dates track planets in signs, not how long a personal issue will last.</p>${rowsFor(background)}</details>`:''}
-  </div>`
-}
 function story(p,i){
   const r=results[p][i]
   const t=transitFor(r)
-  const status=phaseFor(t,year,i)
-  return `<div class="personStory"><strong class="${r.tone}">${sign(r.tone)} ${p} · ${escapeText(areas[r.area])}</strong>
-    <div class="placement">${escapeText(placement(p,r))}</div>
-    <p>${escapeText(reading(p,i))}</p>
-    <details class="mainDates"><summary>${status} · Until ${shortDate(t.current.end)}</summary>
-      ${timing(r,i)}</details>
-    ${secondaryList(p,i)}</div>`
+  const copy=readings[areas[r.area]][r.planet]
+  return `<div class="personStory">
+    <details class="mainDates"><summary>
+      <span class="personName ${p.toLowerCase()}">${p}</span>
+      <span class="mainTopic ${r.tone}">${sign(r.tone)} ${escapeText(areas[r.area])}</span>
+      <span class="placement">${escapeText(placement(p,r))}</span>
+      <span class="themeLine">${escapeText(themeLine(p,i))}</span>
+      <span class="openReading">Until ${shortDate(t.current.end)} <span class="readMore">Full reading</span><span class="readLess">Show less</span></span>
+    </summary>
+        <p>${escapeText(emphasisFor(copy,r.tone))}</p>
+      ${timing(r,i)}
+    </details>
+  </div>`
 }
 function aspectText(h){
   const d=new Date(h.ms)
@@ -192,8 +157,7 @@ return `<div class="line month"><button class="when" data-month="${i}" aria-labe
 ${people().map(p=>{
 const {tone,area}=results[p][i]
 const topic=escapeText(areas[area])
-const phase=phaseFor(transitFor(results[p][i]),year,i)
-return `<button class="${tone}" aria-expanded="${open}" data-month="${i}" aria-label="${name}, ${p}, ${labels[tone]} for ${topic}, ${phase}"><b>${sign(tone)}</b><span class="monthTopic">${topic}<span class="phase">${phase}</span></span></button>`
+return `<button class="${tone}" aria-expanded="${open}" data-month="${i}" aria-label="${name}, ${p}, ${labels[tone]} for ${topic}"><b>${sign(tone)}</b><span class="monthTopic">${topic}</span></button>`
 }).join('')}</div>
 ${open?`<div class="reading"><div class="flex"><h2>${name} ${year}</h2><button id="collapse">Close ×</button></div>
 <div class="pair">${people().map(p=>story(p,i)).join('')}</div>

@@ -48,9 +48,10 @@ describe('When does this end?',()=>{
     expect(phaseFor({windows,peaks},2025,0)).to.equal(returnLabel)
     expect(phaseFor({windows,peaks},2025,1)).to.equal('Ongoing')
   })
-  it('shows a phase per calendar cell and dates in expanded readings',()=>{
+  it('shows just the topic in each cell and keeps dates in full readings',()=>{
     render()
-    expect(document.querySelectorAll('.month .phase')).to.have.length(24)
+    expect(document.querySelectorAll('.month .monthTopic')).to.have.length(24)
+    expect(document.querySelectorAll('.month .phase')).to.have.length(0)
     for(const p of people())for(let i=0;i<12;i++){
       expect(story(p,i)).to.include('UTC').and.not.include('undefined').and.not.include('>null<')
     }
@@ -70,29 +71,28 @@ describe('Overlapping influences',()=>{
     year=2025
     render()
   })
-  it('keeps September’s Saturn in Pisces visible through its February exit',()=>{
+  it('tracks September’s Saturn in Pisces through its February exit',()=>{
     const rest=r=>r.planet==='Saturn'&&r.z===11&&areas[r.area]==='Rest'
     expect(rest(results.Val[8])).to.be.true
     expect(otherInfluences('Val',8).starting.some(rest)).to.be.false
     expect(otherInfluences('Val',6).ongoing.some(rest)).to.be.false
-    const row=[...document.querySelectorAll('.personStory .secondary')].find(el=>el.querySelector('summary').textContent.includes('Rest'))
-    expect(row.open).to.be.false
-    expect(row.querySelector('.until').textContent).to.equal('Until 14 Feb 2026')
-    row.querySelector('summary').click()
-    expect(row.open).to.be.true
-    expect(row.textContent).to.include('Saturn in Pisces').and.include('Neptune in Pisces').and.include('26 Jan 2026')
+    const saturn=otherInfluences('Val',10).ongoing.find(rest)
+    expect(shortDate(saturn.window.end)).to.equal('14 Feb 2026')
     year=2026
     render()
     expect(otherInfluences('Val',0).ongoing.some(rest)).to.be.true
     expect(otherInfluences('Val',1).ending.some(rest)).to.be.true
     expect(Object.values(otherInfluences('Val',2)).flat().some(rest)).to.be.false
   })
-  it('tucks distant sign exits away from the near-term list',()=>{
-    const details=document.querySelector('.personStory .otherInfluences')
-    const distant=[...details.querySelectorAll('.newVisits')].find(el=>el.textContent.includes('Long-term background'))
-    expect(distant.open).to.be.false
-    expect(distant.textContent).to.include('2043')
-    expect(details.querySelector('.secondary .until').textContent).to.equal('Until 14 Feb 2026')
+  it('shows one short theme and reveals the full interpretation on request',()=>{
+    const panel=document.querySelector('.personStory')
+    expect(panel.querySelector('.otherInfluences')).to.equal(null)
+    expect(panel.querySelector('summary .themeLine').textContent).to.equal(themeLine('Val',10))
+    expect(panel.querySelector('.placement').textContent).to.include('Mercury')
+    const details=panel.querySelector('details')
+    details.querySelector('summary').click()
+    expect(details.open).to.be.true
+    expect(details.querySelector('.timing').textContent).to.include('UTC')
   })
   it('keeps charts closed and one headline per person',()=>{
     expect(document.querySelectorAll('.personStory .mainDates')).to.have.length(2)
