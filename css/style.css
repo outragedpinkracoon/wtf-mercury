@@ -100,6 +100,10 @@ dialog{max-height:90dvh;overflow-y:auto}
 #birth h2{margin-top:5px}
 footer a{color:var(--gold)}
 .profiles{margin-bottom:16px}
+.disclaimer{margin:20px 1vw;padding-left:16px;border-left:2px solid var(--gold);font-size:14px}
+.disclaimer h2{font-size:21px;color:var(--gold)}
+.disclaimer p{margin-top:6px;max-width:92ch}
+.disclaimer p:first-of-type{color:var(--muted)}
 .profiles h2{font-size:clamp(23px,3vw,29px)}
 .profiles p{margin:6px 0 14px}
 .profiles .pair{gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
