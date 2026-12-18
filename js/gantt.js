@@ -32,20 +32,20 @@ function chartRows(){
   const visibleStart=row=>row.t.windows.find(w=>w.end>Date.UTC(year,0,1)).start
   return [...rows.values()].sort((a,b)=>visibleStart(a)-visibleStart(b))
 }
-function visitDetails(r,t,j){
-  const w=t.windows[j],previous=t.windows[j-1],next=t.windows[j+1]
+function visitDetails(r,t,j,carried){
+  const w=t.windows[j],previous=carried?null:t.windows[j-1],next=t.windows[j+1]
   const date=ms=>dateLabel.format(ms)
   const phase=focusMonth===null?null:phaseFor({...t,windows:[w]},year,focusMonth)
-  const title=previous?returnLabel:phase|| (next?'First visit':'This visit')
+  const title=previous?returnLabel:phase||(carried?'Ongoing':next?'First visit':'This visit')
   const returnMotion=previous&&movement(r.planet,w.start)<0?' in retrograde':''
   const gap=previous?(r.hit
     ?r.planet+' moved out of range on '+date(previous.end)+' and came back within 1° on '+date(w.start)+'.'
     :r.planet+' left '+zodiac[r.z]+' on '+date(previous.end)+' and returned'+returnMotion+' on '+date(w.start)+'.')
-    :phase===returnLabel?'A retrograde pass repeats the same angle during this visit.':'Started '+date(w.start)+'.'
-  const end=next?'This spell ends':previous?'Final exit this cycle':'Ends'
+    :phase===returnLabel?'A retrograde pass repeats the same angle during this visit.':carried?'':'Started '+date(w.start)+'.'
+  const end=next?'This spell ends':j>0?'Final exit this cycle':'Ends'
   const back=next?' · Back '+date(next.start)+' · Final exit '+date(t.windows.at(-1).end):''
   return `<strong class="${r.tone}">${title}</strong>
-    <div>${gap}</div><div><b>${end} ${date(w.end)}</b>${back}</div>`
+    ${gap?'<div>'+gap+'</div>':''}<div><b>${end} ${date(w.end)}</b>${back}</div>`
 }
 function renderGantt(){
   const from=Date.UTC(year,0,1),until=Date.UTC(year+1,0,1)
@@ -67,10 +67,14 @@ function renderGantt(){
     let panels=''
     const bars=t.windows.map((w,j)=>{
       if(w.end<=from||w.start>=until)return ''
-      const classes=['band',r.tone,j?'returning':'',w.start<from?'before':'',w.end>until?'after':''].join(' ')
+      // A visit already underway on 1 January is carried over, even if
+      // it was a return in a previous year.
+      const carried=w.start<from
+      const returning=j>0&&!carried
+      const classes=['band',r.tone,returning?'returning':'',carried?'before':'',w.end>until?'after':''].join(' ')
       const range=dateLabel.format(w.start)+' – '+dateLabel.format(w.end)
-      panels+=`<div class="visitInfo" hidden>${visitDetails(r,t,j)}</div>`
-      return `<button class="${classes}" aria-expanded="false" aria-label="${p}, ${label}, ${labels[r.tone]}, ${description}, ${j?'return, ':''}${range}" style="left:${pct(w.start)}%;width:${pct(w.end)-pct(w.start)}%"></button>`
+      panels+=`<div class="visitInfo" hidden>${visitDetails(r,t,j,carried)}</div>`
+      return `<button class="${classes}" aria-expanded="false" aria-label="${p}, ${label}, ${labels[r.tone]}, ${description}, ${returning?'return, ':carried?'ongoing, ':''}${range}" style="left:${pct(w.start)}%;width:${pct(w.end)-pct(w.start)}%"></button>`
     }).join('')
     if(!groups.has(area))groups.set(area,[])
     groups.get(area).push(`<div class="gRow ${p.toLowerCase()}">

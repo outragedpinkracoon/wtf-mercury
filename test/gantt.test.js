@@ -43,6 +43,27 @@ describe('Shared timeline',()=>{
     row.querySelector('.gLabel').click()
     expect(row.querySelectorAll('.visitInfo:not([hidden])')).to.have.length(2)
   })
+  it('treats Neptune as ongoing in January 2025 and only marks the October return',()=>{
+    year=2025
+    person='Chris'
+    render()
+    const neptune=()=>[...$('gantt').querySelectorAll('.gRow')].find(row=>row.textContent.includes('Neptune in Pisces'))
+    const row=neptune()
+    row.querySelector('.gLabel').click()
+    const [jan,oct]=row.querySelectorAll('.band')
+    expect(jan.classList.contains('returning')).to.be.false
+    expect(jan.getAttribute('aria-label')).not.to.include('return,')
+    expect(oct.classList.contains('returning')).to.be.true
+    const visits=row.querySelectorAll('.visitInfo')
+    expect(visits[0].textContent).to.include('Ongoing').and.include('30 Mar 2025').and.include('Back 22 Oct 2025')
+    expect(visits[0].textContent).not.to.include(returnLabel)
+    expect(row.textContent).not.to.match(/2011|2012/)
+    expect(visits[1].textContent).to.include(returnLabel).and.include('26 Jan 2026')
+    for(const [i,phase] of [[0,'Ongoing'],[2,'Ending'],[9,returnLabel]]){
+      $('gantt').querySelector('[data-focus="'+i+'"]').click()
+      expect(neptune().querySelector('.gLabel em').textContent).to.equal(phase)
+    }
+  })
   it('labels each part of Creativity once under one heading for Chris in 2025',()=>{
     year=2025
     person='Chris'
