@@ -11,15 +11,21 @@ end
 
 towns = JSON.parse(File.read('data/uk-towns.json'))
 readings = JSON.parse(File.read('data/interpretations.json'))
+natal = JSON.parse(File.read('data/natal.json'))
 planets = %w[Mercury Venus Mars Jupiter Saturn Uranus Neptune Pluto]
 areas = ['Identity & self-expression', 'Money', 'Communication', 'Home & security', 'Creativity',
          'Workload', 'Relationships', 'Shared money', 'Travel', 'Career', 'Friendships', 'Rest']
 
 areas.product(planets).each do |area, planet|
-  %w[opening followUp good bad].each do |field|
+  %w[opening followUp good bad review direct].each do |field|
     line = readings.dig(area, planet, field)
     abort "Missing #{field} for #{area} / #{planet}" unless line.is_a?(String) && !line.strip.empty?
   end
+end
+
+(%w[Sun Moon] + planets).product(%w[good bad mixed laterGood laterBad laterMixed]).each do |body, field|
+  text = natal.dig(body, field)
+  abort "Missing #{field} for natal #{body}" unless text.is_a?(String) && !text.strip.empty?
 end
 
 abort 'Invalid UK town data' unless towns.any? && towns.all? do |name, lat, lon|
@@ -28,7 +34,7 @@ end
 
 scripts = [
   File.read('vendor/astronomy-engine.js'),
-  "const readings = #{inline_json(readings)};\nconst areas = #{inline_json(areas)};\nconst planets = #{inline_json(planets)};",
+  "const readings = #{inline_json(readings)};\nconst natalThemes = #{inline_json(natal)};\nconst areas = #{inline_json(areas)};\nconst planets = #{inline_json(planets)};",
   File.read('js/calculations.js'),
   File.read('js/transits.js'),
   File.read('js/app.js'),

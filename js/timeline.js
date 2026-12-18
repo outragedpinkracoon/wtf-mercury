@@ -7,31 +7,86 @@ const houses=['first','second','third','fourth','fifth','sixth','seventh','eight
 const verbs={trine:'trines',square:'squares',opposition:'opposes',sextile:'sextiles',conjunction:'meets'}
 
 let results
+// Returning to a sign takes precedence over a later station in that month.
+// A short visit can include an entry AND an exit. Its opening still matters.
+function signPhase(r,same){
+  const has=type=>r.events.some(e=>e.type===type)
+  if(has('backs into'))return 'return'
+  if(has('turns retrograde in'))return 'retrograde'
+  if(has('turns direct in'))return 'direct'
+  if(has('enters'))return 'entry'
+  if(has('leaves'))return 'exit'
+  if(r.backwards)return 'retrograde'
+  return same?'continuing':'entry'
+}
+
 function placement(p,r){
   const {planet,z,area,events,hit}=r
-  const turn=events.find(e=>e.type.startsWith('turns'))
-  const event=turn||events.find(e=>e.type!=='leaves')||events[0]
-  const position=hit?planet+' in '+zodiac[z]+' '+verbs[r.relation]+' your natal '+r.body:
-    planet+' '+(event?.type||(r.backwards?'retrograde in':'in'))+' '+zodiac[z]
-  // A Sun sign alone cannot establish an ascendant or a natal house.
+  const moves=events.map(e=>e.type)
+  let position
+  if(hit)position=planet+' in '+zodiac[z]+' '+verbs[r.relation]+' your natal '+r.body
+  else if(moves.includes('backs into')){
+    position=planet+' returns to '+zodiac[z]+' in retrograde'
+    if(moves.includes('turns direct in'))position+=' and turns direct'
+  }else if(moves.includes('turns retrograde in')&&moves.includes('turns direct in')){
+    position=planet+' turns retrograde and then direct in '+zodiac[z]
+  }else{
+    const event=events.find(e=>e.type.startsWith('turns'))||events.find(e=>e.type==='enters')||events[0]
+    position=planet+' '+(event?.type||(r.backwards?'retrograde in':'in'))+' '+zodiac[z]
+  }
   return rising[p]===''?position:position+' · '+houses[area]+' house'
 }
-function themeLine(p,i){
-  const r=results[p][i]
-  const previous=i?results[p][i-1]:picks(p,year-1)[11]
-  const same=previous.area===r.area && previous.planet===r.planet
-  const turn=r.events.find(e=>e.type.startsWith('turns'))
-  const movesOn=turn?turn.type==='turns direct in':
-    same||r.events.some(e=>e.type==='leaves')
-  const copy=readings[areas[r.area]][r.planet]
-  return movesOn?copy.followUp:copy.opening
+
+// Replay the year's contacts so opening months in a different order
+// never changes the wording. Prefer an unused pairing and a fresh ending.
+function natalReading(months,i,lastEnding){
+  const used=new Set()
+  let line
+  for(const r of months.slice(0,i+1)){
+    if(!r.hit){lastEnding=null;continue}
+    const copy=readings[areas[r.area]][r.planet]
+    const target=natalThemes[r.body]
+    const later='later'+r.tone[0].toUpperCase()+r.tone.slice(1)
+    const themes=[copy.opening,copy.followUp]
+    const endings=[target[r.tone],target[later]]
+    // Use the motion at exact contact, not a station elsewhere in the month.
+    if(r.backwards){themes.reverse();endings.reverse()}
+    if(endings[0]===lastEnding)endings.reverse()
+    const options=endings.flatMap(end=>themes.map(theme=>({end,text:theme+' '+end})))
+    const choice=options.find(option=>!used.has(option.text))||options[0]
+    lastEnding=choice.end
+    line=choice.text
+    used.add(line)
+  }
+  return {line,lastEnding}
 }
+
 function reading(p,i){
-  const {area,planet,tone}=results[p][i]
-  return themeLine(p,i)+' '+emphasisFor(readings[areas[area]][planet],tone)
-}
-function emphasisFor(copy,tone){
-  return tone==='mixed'?copy.good+' '+copy.bad:copy[tone]
+  const r=results[p][i]
+  if(r.hit){
+    const january=results[p][0]
+    let ending
+    if(january.hit){
+      const previous=picks(p,year-1)
+      const december=previous[11]
+      if(december.body===january.body && december.tone===january.tone)
+        ending=natalReading(previous,11).lastEnding
+    }
+    return natalReading(results[p],i,ending).line
+  }
+  const prev=i?results[p][i-1]:picks(p,year-1)[11]
+  const same=prev.area===r.area && prev.planet===r.planet
+  const earlier=results[p].slice(0,i)
+  const copy=readings[areas[r.area]][r.planet]
+  const phase=signPhase(r,same)
+  const again=earlier.some(h=>!h.hit&&h.planet===r.planet&&h.z===r.z&&signPhase(h,false)===phase)
+  if(phase==='return')return copy.review
+  if(phase==='retrograde')return (again?copy.followUp:copy.opening)+' '+copy.review
+  if(phase==='direct')return (again?copy.opening:copy.followUp)+' '+copy.direct
+  if(phase==='exit')return copy.direct
+  const theme=phase==='continuing'||again?copy.followUp:copy.opening
+  const emphasis=r.tone==='mixed'?copy.good+' '+copy.bad:copy[r.tone]
+  return theme+' '+emphasis
 }
 const current=()=>year+'-'+String((month??0)+1).padStart(2,'0')+'-01'
 const inMonth=i=>shownEvents().filter(m=>m.date.startsWith(String(year))&&Number(m.date.slice(5,7))===i+1)

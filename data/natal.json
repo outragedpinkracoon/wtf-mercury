@@ -1,0 +1,82 @@
+{
+  "Sun": {
+    "good": "You may feel more able to choose a direction that fits who you are.",
+    "bad": "What’s expected of you could clash with how you see yourself.",
+    "mixed": "A stronger sense of what you want could make familiar roles feel restrictive.",
+    "laterGood": "A priority you’ve questioned before may feel more like your own choice now.",
+    "laterBad": "There’s a tension between being recognised and feeling genuinely understood.",
+    "laterMixed": "You might feel ready to be seen differently and still miss the certainty of a familiar role."
+  },
+  "Moon": {
+    "good": "It may feel easier to recognise what gives you a sense of security.",
+    "bad": "The emotional cost could be higher than it looks from the outside.",
+    "mixed": "Something familiar may feel comforting and a little confining at the same time.",
+    "laterGood": "Something that felt unsettled before may be easier to make sense of now.",
+    "laterBad": "The pull of the familiar could make a change feel harder than expected.",
+    "laterMixed": "A need for reassurance might sit alongside a real appetite for change."
+  },
+  "Mercury": {
+    "good": "There may be a clearer way to put a complicated thought into words.",
+    "bad": "The gap between what you mean and what others hear could be bloody frustrating.",
+    "mixed": "A fresh perspective could answer one question and raise three more.",
+    "laterGood": "A fresh angle may make a complicated decision feel simpler.",
+    "laterBad": "Too much information could make it harder to hear your own bloody thoughts.",
+    "laterMixed": "A change of mind could bring relief and a new set of doubts."
+  },
+  "Venus": {
+    "good": "It may be easier to recognise what feels enjoyable, worthwhile or fair.",
+    "bad": "What you value could be at odds with what keeps other people happy.",
+    "mixed": "The appeal may be obvious while the compromises take longer to see.",
+    "laterGood": "There may be more confidence in trusting your own taste or judgement.",
+    "laterBad": "The effort of accommodating others may start to outweigh the pleasure of being appreciated.",
+    "laterMixed": "Something can be genuinely appealing without being an entirely comfortable fit."
+  },
+  "Mars": {
+    "good": "There may be more energy to act on a decision or stand your ground.",
+    "bad": "A strong urge to get your shit moving could run into resistance.",
+    "mixed": "Having the energy to act and knowing where to direct it are two different things.",
+    "laterGood": "It may feel easier to choose where your effort will actually count.",
+    "laterBad": "Impatience could make a small obstacle feel like a personal challenge.",
+    "laterMixed": "Energy may return in bursts, making it tricky to judge a sustainable pace."
+  },
+  "Jupiter": {
+    "good": "You may spot an opportunity that once felt beyond reach.",
+    "bad": "The scale of your ambitions could put a strain on your capacity.",
+    "mixed": "Wider possibilities bring a harder choice about how much to take on.",
+    "laterGood": "Something that looked out of reach before might feel more realistic now.",
+    "laterBad": "Belief in what’s possible may clash with what’s practical just now.",
+    "laterMixed": "You might find more room to grow and a greater need to set priorities."
+  },
+  "Saturn": {
+    "good": "Experience could make a difficult commitment feel more manageable.",
+    "bad": "A limit on time or responsibility could feel particularly restrictive.",
+    "mixed": "A commitment can offer some stability while closing off other options.",
+    "laterGood": "A little more structure could take some of the strain out of a recurring demand.",
+    "laterBad": "What once felt manageable might now feel like a bloody long commitment.",
+    "laterMixed": "A firmer limit could feel frustrating at first but reassuring in the longer term."
+  },
+  "Uranus": {
+    "good": "An unconventional choice might leave you more room to manoeuvre.",
+    "bad": "A need for independence may be hard to reconcile with the arrangements around you.",
+    "mixed": "A change in routine could feel freeing and unsettling in equal measure.",
+    "laterGood": "A different approach could leave more space for independence.",
+    "laterBad": "Even a small restriction may feel like someone else calling the shots.",
+    "laterMixed": "The prospect of freedom may feel rather different from the reality of uncertainty."
+  },
+  "Neptune": {
+    "good": "Imagination could help you see a possibility that’s hard to put into words.",
+    "bad": "It may be difficult to separate a strong hope from the evidence for it.",
+    "mixed": "A compelling vision can still be a bit hazy around the edges.",
+    "laterGood": "Something you’ve struggled to picture may be easier to imagine now.",
+    "laterBad": "A strong emotional pull could make the practical details harder to see.",
+    "laterMixed": "A familiar dream might feel inspiring again, even if the route there is uncertain."
+  },
+  "Pluto": {
+    "good": "A clearer sense of your influence could make an old pattern easier to change.",
+    "bad": "Questions of power and control may give small decisions an uncomfortable weight.",
+    "mixed": "Taking back some control may also mean letting go of a familiar way of doing things.",
+    "laterGood": "A deeper understanding of what’s at stake may make it easier to let go of an old pattern.",
+    "laterBad": "Competing needs for control could make flexibility feel risky.",
+    "laterMixed": "A shift in influence may feel empowering in some ways and uncomfortable in others."
+  }
+}

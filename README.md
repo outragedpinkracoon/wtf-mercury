@@ -7,10 +7,13 @@ The generated file works offline and is ignored by Git. Edit the sources below.
 - `template.html` contains the page layout and three build placeholders.
 - `css/style.css` controls the appearance.
 - `data/interpretations.json` groups readings by topic and planet. Edit
-  `opening` for the first or retrograde reading and `followUp` for the next phase.
+  `opening` and `followUp` for the two themes. Use `review` for retrogrades and
+  returns, and `direct` for forward motion and departures.
   Use `good` and `bad` for possible ease and friction. Mixed readings show both.
   Keep the themes specific and the circumstances open. Avoid assuming events,
   relationships or employment, and leave out instructions and homework.
+- `data/natal.json` supplies two endings per tone for each natal planet.
+  The calendar pairs these with the topic themes in chronological order.
 - `data/uk-towns.json` contains town and district names, latitude and longitude.
 - `js/calculations.js` calculates UK birth times, signs and transit scores.
 - `js/transits.js` follows sign visits and personal aspect windows (1° orb) across months and years.
