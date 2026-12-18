@@ -18,19 +18,39 @@ describe('Personal timeline',()=>{
   it('offers birth details instead of plotting sign-only stays',()=>{
     expect(chartRows()).to.be.empty
     expect($('gantt').querySelectorAll('[data-pick]')).to.have.length(24)
-    expect($('gantt').querySelector('.gPeak,.returning,.visitInfo')).to.be.null
+    expect($('gantt').querySelector('.gPeak,.returning,.visitInfo:not([hidden])')).to.be.null
     expect($('gantt').querySelectorAll('[data-birth]')).to.have.length(2)
     $('gantt').querySelector('[data-birth="Val"]').click()
     expect($('birth').open).to.be.true
     expect(target).to.equal('Val')
     $('birth').close()
   })
-  it('opens the corresponding month from a fresh timeline',()=>{
+  it('expands Personal space in place and switches between January and February',()=>{
+    const jan=$('gantt').querySelector('.val [data-pick="0"]')
+    const row=jan.closest('.gRow')
+    const label=row.querySelector('.gLabel')
+    expect(label.textContent).to.include('Personal space')
+    const shown=()=>[...row.querySelectorAll('.visitInfo:not([hidden])')].map(el=>el.textContent)
+    jan.click()
+    expect(shown()).to.eql(['January · Friction · '+placement('Val',results.Val[0])])
+    const feb=row.querySelector('[data-pick="1"]')
+    feb.click()
+    expect(shown()).to.eql(['February · Friction · '+placement('Val',results.Val[1])])
+    feb.click()
+    expect(row.querySelector('.gInfo').hidden).to.be.true
+    label.click()
+    expect(shown()).to.have.length(2)
+    expect(month).to.equal(null)
+    expect($('calendarView').hidden).to.be.true
+  })
+  it('keeps the timeline open for both people and a filtered month',()=>{
     $('gantt').querySelector('[data-focus="3"]').click()
-    $('gantt').querySelector('[data-pick="3"]').click()
-    expect(month).to.equal(3)
-    expect($('calendarView').hidden).to.be.false
-    expect($('grid').querySelector('.reading h2').textContent).to.equal('April 2025')
+    for(const pick of $('gantt').querySelectorAll('[data-pick="3"]')){
+      pick.click()
+      expect(pick.getAttribute('aria-expanded')).to.equal('true')
+      expect($('gantt').hidden).to.be.false
+      expect(focusMonth).to.equal(3)
+    }
   })
   it('shows the submitted chart even with a different person selected',()=>{
     const oldSign=suns.Val,oldRising=rising.Val
