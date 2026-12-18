@@ -76,6 +76,7 @@ function evidence(p,i){
   return '<p>'+head+'<br>'+planet+' in '+zodiac[z]+' · '+(relation||'no major sign aspect')+' to '+zodiac[baseSign(p)]+'.<br>'+parts.join(' + ')+' = '+score+' ranking points.<br>'+motion+'</p>'
 }
 
+const toneOrder=['good','mixed','bad']
 function annualTopics(p){
   const counts=new Map()
   for(const {area,tone} of results[p]){
@@ -89,13 +90,13 @@ function annualTopics(p){
     const tone=c.good>total/2?'good':c.bad>total/2?'bad':'mixed'
     recurring.push({area,tone,total,...c})
   }
-  return recurring.sort((a,b)=>b.total-a.total)
+  return recurring.sort((a,b)=>toneOrder.indexOf(a.tone)-toneOrder.indexOf(b.tone)||b.total-a.total)
 }
 function renderVerdict(){
   $('verdict').innerHTML=people().map(p=>{
     const themes=annualTopics(p)
     const lines=themes.map(r=>{
-      const counts=['good','bad','mixed'].filter(t=>r[t]).map(t=>r[t]+' '+labels[t].toLowerCase()).join(' · ')
+      const counts=toneOrder.filter(t=>r[t]).map(t=>r[t]+' '+labels[t].toLowerCase()).join(' · ')
       return `<div class="topicList"><span class="${r.tone}">${symbols[r.tone]} ${areas[r.area]}</span><small>${r.total} months · ${counts}</small></div>`
     })
     return `<div class="annual"><h2>${p} · Recurring themes</h2>${lines.join('')||'<p>No topic came up twice.</p>'}</div>`

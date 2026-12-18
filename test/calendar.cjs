@@ -20,6 +20,9 @@ results.Val=[{area:0,tone:'bad'}]
 assert.equal(annualTopics('Val').length,0)
 results.Val.push({area:0,tone:'good'})
 assert.equal(annualTopics('Val')[0].tone,'mixed')
+results.Val=['bad','mixed','good','good'].flatMap((tone,area)=>
+  Array([4,3,2,3][area]).fill({area,tone}))
+assert.deepEqual(annualTopics('Val').map(r=>r.area),[3,2,1,0])
 const fixture=birthSigns(new Date(0),52,0)
 assert.equal(Object.keys(fixture.degrees).length,10)
 natal.Val=fixture.degrees
