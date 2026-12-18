@@ -167,22 +167,23 @@ footer a{color:var(--gold)}
 .gRow summary{list-style:none;color:inherit}
 .gRow summary::-webkit-details-marker{display:none}
 .gRow[open] summary,.gRow summary:hover{background:#ffffff08}
-.gLabel{padding:10px 12px 10px 4px;line-height:1.35}
-.gLabel strong,.gLabel em{display:block;color:var(--ink)}
-.gLabel em{font:italic 14px Georgia;color:var(--gold);margin-top:4px}
-.gLabel span{font-size:12px}
+.gLegend{display:flex;gap:16px;font-size:12px;margin-top:10px}
+.gArea h3{margin:0;padding:14px 4px 6px;font:19px Georgia;color:var(--ink);border-bottom:1px solid var(--line)}
+.gLabel{padding:9px 8px 9px 4px;line-height:1.35}
+.gLabel strong{color:var(--ink);font-weight:500}
+.gLabel em{display:block;font:italic 14px Georgia;color:var(--gold);margin-top:4px}
+.gLabel span{font-size:10px}
+.gLabel .gName{font-size:12px;margin-left:4px}
+.gPlanet{padding:0 4px 8px 16px;font-size:13px}
 .track{border-right:1px solid var(--line);overflow:hidden}
 .tick{position:absolute;inset-block:0;border-left:1px solid #ffffff14}
 .band{position:absolute;top:50%;transform:translateY(-50%);height:15px;min-width:2px;background:currentColor;border-radius:5px;box-shadow:inset 0 1px #ffffff55,0 2px 8px #08081877}
 .band.before{border-radius:0 5px 5px 0}.band.after{border-top-right-radius:0;border-bottom-right-radius:0}
-.gInfo{color:var(--ink);font-size:14px;padding:14px;background:#0d0d20}
-.gInfo strong{color:var(--gold)}
-.gInfo p{margin:8px 0 0}
 @media(max-width:760px){
   #gantt{padding:12px 8px}
   .gPlot{--label:132px}
   .gLabel{font-size:12px;padding-right:5px}
-  .gLabel span{font-size:11px}
+  .gLabel .gName{font-size:11px;margin-left:2px}
   .scale button{font-size:0}
   .scale button::first-letter{font-size:11px}
   .band{height:12px;border-radius:3px}

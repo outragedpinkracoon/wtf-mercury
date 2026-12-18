@@ -17,7 +17,7 @@ areas = ['Identity & self-expression', 'Money', 'Communication', 'Home & securit
          'Workload', 'Relationships', 'Shared money', 'Travel', 'Career', 'Friendships', 'Rest']
 
 areas.product(planets).each do |area, planet|
-  %w[opening followUp good bad review direct].each do |field|
+  %w[label opening followUp good bad review direct].each do |field|
     line = readings.dig(area, planet, field)
     abort "Missing #{field} for #{area} / #{planet}" unless line.is_a?(String) && !line.strip.empty?
   end
