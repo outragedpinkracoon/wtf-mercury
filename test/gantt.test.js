@@ -167,3 +167,32 @@ describe('Shared timeline',()=>{
     }
   })
 })
+
+describe('Monthly timeline',()=>{
+  it('orders exits across people and keeps inactive gaps out of the month',()=>{
+    const visit=(start,end)=>({start,end})
+    const visits=[visit(0,10),visit(15,25),visit(30,45)]
+    const rows=[{p:'Val',t:{windows:visits}},{p:'Chris',t:{windows:[visit(7,20)]}}]
+    const spells=monthSpells(rows,10,30)
+    expect(spells.map(s=>s.p)).to.eql(['Chris','Val'])
+    expect(spells[1].returning).to.be.true
+    expect(spells[1].next).to.equal(visits[2])
+    expect(monthSpells(rows,25,30)).to.be.empty
+  })
+  it('opens on the chosen month and keeps the annual chart optional',()=>{
+    const previous=month
+    month=9
+    render()
+    $('timelineTab').click()
+    expect($('timingMonth').value).to.equal('9')
+    expect($('gantt').querySelector('.more').open).to.be.false
+    $('timingMonth').value='1'
+    $('timingMonth').onchange({target:$('timingMonth')})
+    expect($('gantt').textContent).to.include('overlap in February')
+    $('whyTab').click()
+    expect($('whyMonth').value).to.equal('1')
+    $('calendarTab').click()
+    month=previous
+    render()
+  })
+})

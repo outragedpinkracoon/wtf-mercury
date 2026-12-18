@@ -1,21 +1,6 @@
 // The chart expands calendar highlights to their complete visits.
 // One row can include several passes, separated by real gaps.
-let timelineOpen=false,focusMonth=null
-function setViewVisibility(){
-  $('calendarView').hidden=timelineOpen
-  $('gantt').hidden=!timelineOpen
-  $('calendarTab').setAttribute('aria-pressed',!timelineOpen)
-  $('timelineTab').setAttribute('aria-pressed',timelineOpen)
-}
-$('calendarTab').onclick=()=>{timelineOpen=false;setViewVisibility()}
-$('timelineTab').onclick=()=>{
-  if(!timelineOpen){
-    timelineOpen=true
-    focusMonth=month
-    setViewVisibility()
-    renderGantt()
-  }
-}
+let focusMonth=null
 function chartRows(){
   const rows=new Map()
   for(const p of people()){
@@ -49,7 +34,77 @@ function visitDetails(r,t,j,carried,peaks){
     ${peaks.map(h=>`<div>◆ Peak ${date(h.ms)} · ${h.backwards?'retrograde':'direct'}</div>`).join('')}
     <div><b>${end} ${date(w.end)}</b>${back}</div>`
 }
+// A calendar pick can span several months or return after a gap.
+// Keep each spell separate and compare actual instants before rounding to dates.
+let timingMonth=null
+function monthSpells(rows,from,until){
+  return rows.flatMap(({p,r,t})=>t.windows.map((w,j)=>({
+    p,r,w,next:t.windows[j+1],last:t.windows.at(-1),returning:j>0
+  }))).filter(({w})=>w.start<until&&w.end>from)
+    .sort((a,b)=>a.w.end-b.w.end)
+}
+
+function monthTimeline(rows,i){
+  const from=Date.UTC(year,i,1),until=Date.UTC(year,i+1,1)
+  const spells=monthSpells(rows,from,until)
+  const friction=spells.filter(s=>s.r.tone==='bad')
+  const current=year===today.getFullYear()&&i===today.getMonth()
+  const ref=current?today.getTime():from
+  const active=friction.filter(({w})=>w.start<=ref&&ref<w.end)
+  const upcoming=friction.filter(({w})=>w.start>ref).sort((a,b)=>a.w.start-b.w.start)[0]
+  const first=active[0]||upcoming
+  const subject=s=>s.p+' · '+reading(s.r).label
+  let answer='No featured friction this month.'
+  if(first){
+    const when=current?'today':'on 1 '+names[i].slice(0,3)
+    const end=shortDate(first.w.end)
+    const last=shortDate(active.at(-1)?.w.end??first.w.end)
+    if(active.length>1){
+      answer=`${active.length} sources of friction overlap ${when}. `
+      answer+=end===last?`They all end on <strong>${end}</strong>.`:
+        `${subject(first)} ends first on <strong>${end}</strong>. The last of these ends on <strong>${last}</strong>.`
+    }else{
+      answer=active.length?`One source of friction is active ${when}. ${subject(first)} ends on <strong>${end}</strong>.`:
+        `The next stretch of friction runs from <strong>${shortDate(first.w.start)}</strong> to <strong>${end}</strong> (${subject(first)}).`
+    }
+    if(first.next)answer+=` ${subject(first)} returns on ${shortDate(first.next.start)}.`
+  }else if(friction.length)answer='This month’s friction ended on <strong>'+shortDate(friction.at(-1).w.end)+'</strong>.'
+  const mixed=spells.filter(({r,w})=>r.tone==='mixed'&&w.start<=ref&&w.end>ref)
+  if(!first&&mixed.length)answer+=' The last mixed influence active '+(current?'today':'on 1 '+names[i].slice(0,3))+' ends on <strong>'+shortDate(mixed.at(-1).w.end)+'</strong>.'
+  const pct=ms=>100*(Math.max(from,Math.min(ms,until))-from)/(until-from)
+  const lines=spells.map(s=>{
+    const {p,r,w,next,last,returning}=s
+    const overlaps=spells.filter(o=>o!==s&&o.w.start<w.end&&w.start<o.w.end)
+    const again=next?' · Back '+shortDate(next.start)+' · Final exit '+shortDate(last.end):''
+    return `<details class="spell">
+      <summary>
+        <span><span class="muted">${p} · ${areas[r.area]}${returning?' · Return':''}</span>
+        <b class="${r.tone}">${sign(r.tone)} ${reading(r).label}</b></span>
+        <span class="duration ${r.tone}" aria-hidden="true"><i style="left:${pct(w.start)}%;width:${pct(w.end)-pct(w.start)}%"></i></span>
+        <span class="exit">${w.end<today.getTime()?'Ended':'Ends'} ${shortDate(w.end)}${next?'<br>Back '+shortDate(next.start):''}</span>
+      </summary>
+      <p>${reading(r).meaning}</p>
+      <p>${labels[r.tone]} · ${r.planet} in ${zodiac[r.z]}${r.hit?' '+verbs[r.relation]+' natal '+r.body:''}</p>
+      <p>${dateLabel.format(w.start)} – ${dateLabel.format(w.end)}${again}</p>
+      ${w.peaks.map(h=>'<p>◆ Peak '+dateLabel.format(h.ms)+'</p>').join('')}
+      ${overlaps.length?'<h3>Overlaps this month</h3>'+overlaps.map(o=>{
+        const a=shortDate(Math.max(from,w.start,o.w.start))
+        const b=shortDate(Math.min(until,w.end,o.w.end)-1)
+        return `<p><span class="${o.r.tone}">${sign(o.r.tone)} ${subject(o)}</span> · ${a===b?a:a+' – '+b}</p>`
+      }).join(''):''}
+    </details>`
+  }).join('')
+  return `<div class="flex"><h2>When does it end?</h2>
+    <select id="timingMonth" aria-label="Timeline month">${names.map((name,n)=>`<option value="${n}" ${i===n?'selected':''}>${name}</option>`).join('')}</select></div>
+    <p class="answer" aria-live="polite">${answer}</p>
+    <p class="muted">Bars show when this year’s calendar picks overlap in ${names[i]} (UTC). Open a row for dates.</p>
+    <div class="scaleDates" aria-hidden="true"><span>1 ${names[i].slice(0,3)}</span><span>15</span><span>${shortDate(until-1)}</span></div>
+    ${lines||'<p>No featured transits this month.</p>'}`
+}
+
 function renderGantt(){
+  const expanded=$('gantt').querySelector('.more')?.open
+  const data=chartRows()
   const from=Date.UTC(year,0,1),until=Date.UTC(year+1,0,1)
   const pct=ms=>100*(Math.min(until,Math.max(from,ms))-from)/(until-from)
   const axis=names.map((n,i)=>{
@@ -60,7 +115,7 @@ function renderGantt(){
   const ticks=names.map((_,i)=>'<i class="tick" style="left:'+pct(Date.UTC(year,i,1))+'%"></i>').join('')
   const selection=focusMonth===null?'':`<i class="selectedColumn" style="left:${pct(Date.UTC(year,focusMonth,1))}%;right:${100-pct(Date.UTC(year,focusMonth+1,1))}%"></i>`
   const groups=new Map()
-  for(const {p,r,t} of chartRows()){
+  for(const {p,r,t} of data){
     const phase=focusMonth===null?'':phaseFor(t,year,focusMonth,r.tone)
     if(phase===null)continue
     const area=areas[r.area]
@@ -104,15 +159,21 @@ function renderGantt(){
       ${lines.join('')}</div>`
   ).join('')
   $('gantt').innerHTML=`
-    <div class="flex"><h2>${person==='Both'?'Your shared timeline':person+'’s timeline'}</h2>
-    <div class="key">${people().map(p=>'<b class="'+p.toLowerCase()+'">● '+p+'</b>').join('')}</div></div>
+    ${monthTimeline(data,timingMonth??defaultMonth())}
+    <details class="more" ${expanded?'open':''}><summary>Explore the year by life area</summary>
     <div class="gLegend">${toneOrder.map(t=>'<span class="'+t+'">● '+labels[t]+'</span>').join('')}<span><i class="returning"></i> Return</span>${people().some(p=>natal[p])?'<span>◆ Personal peak</span>':''}</div>
     <p class="muted">Pick a month to filter. Tap a life area for sub-areas or a bar for dates and returns.</p>
     ${focusMonth===null?'':'<h3>'+names[focusMonth]+' · '+year+'</h3>'}
     <div class="gScroll"><div class="gPlot">
       <div class="gAxis"><div><button data-focus="all" aria-pressed="${focusMonth===null}">Full year</button></div><div class="scale">${axis}</div></div>
       ${rows||'<p>No featured transits this month.</p>'}
-    </div></div>`
+    </div></div></details>`
+  $('timingMonth').onchange=e=>{
+    timingMonth=Number(e.target.value)
+    focusMonth=null
+    renderGantt()
+    $('timingMonth').focus({preventScroll:true})
+  }
 }
 $('gantt').onclick=e=>{
   const area=e.target.closest('.gArea')

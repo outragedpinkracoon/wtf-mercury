@@ -80,7 +80,7 @@ function story(p,i){
       <span class="mainTopic ${r.tone}">${sign(r.tone)} ${label}</span>
       <span class="placement">${escapeText(placement(p,r))}</span>
       <span class="themeLine">${meaning}</span>
-      <span class="openReading">Until ${shortDate(t.current.end)} <span class="readMore">Show timeline</span><span class="readLess">Hide timeline</span></span>
+      <span class="openReading">Until ${shortDate(t.current.end)} <span class="readMore">Show dates</span><span class="readLess">Hide dates</span></span>
     </summary>
       ${timing(r,i)}
     </details>
@@ -124,7 +124,20 @@ function annualTopics(p){
   }
   return recurring.sort((a,b)=>toneOrder.indexOf(a.tone)-toneOrder.indexOf(b.tone)||b.total-a.total)
 }
+function defaultMonth(){
+  return year===today.getFullYear()?today.getMonth():0
+}
 function renderVerdict(){
+  const i=month??defaultMonth()
+  const picks=people().map(p=>{
+    const {tone}=results[p][i]
+    return `<span class="${tone}">${symbols[tone]} ${p} · ${labels[tone]}</span>`
+  })
+  $('blend').innerHTML=`<h2>${names[i]}</h2>${picks.join('')}<button id="seeTiming">When does it end? →</button>`
+  $('seeTiming').onclick=()=>{
+    $('timelineTab').click()
+    $('timingMonth').focus({preventScroll:true})
+  }
   $('verdict').innerHTML=people().map(p=>{
     const themes=annualTopics(p)
     const lines=themes.map(r=>{
@@ -134,12 +147,41 @@ function renderVerdict(){
     return `<div class="annual"><h2>${p} · Recurring themes</h2>${lines.join('')||'<p>No topic came up twice.</p>'}</div>`
   }).join('')
 }
+let activeView='calendar'
+const views={calendar:'calendarView',timeline:'gantt',why:'whyView',good:'whyView'}
+for(const view of Object.keys(views)){
+  $(view+'Tab').onclick=()=>{
+    if(view===activeView)return
+    const summary=views[view]==='whyView'
+    if(summary&&views[activeView]!=='whyView'){
+      const selected=activeView==='timeline'?timingMonth:month
+      if(selected!==null)$('whyMonth').value=selected
+    }
+    const previous=activeView
+    activeView=view
+    for(const [key,id] of Object.entries(views)){
+      $(id).hidden=id!==views[view]
+      $(key+'Tab').setAttribute('aria-pressed',key===view)
+    }
+    $('year').hidden=summary
+    $('whyDate').hidden=!summary
+    if(view==='timeline'){
+      const chosen=views[previous]==='whyView'?$('whyMonth').value:month
+      focusMonth=chosen===''||chosen===null?null:Number(chosen)
+      timingMonth=focusMonth??defaultMonth()
+      renderGantt()
+    }
+    if(summary)renderWhy()
+  }
+}
+
 function render(){
 for(const p of Object.keys(suns)){
   $('profile'+p).textContent=zodiac[suns[p]]+' Sun'+(rising[p]===''?'':' · '+zodiac[rising[p]]+' rising')+(natal[p]?' · Natal aspects':' · Sign only')
 }
 results=Object.fromEntries(Object.keys(suns).map(p=>[p,picks(p,year)]))
-if(timelineOpen)renderGantt()
+if(activeView==='timeline')renderGantt()
+if(views[activeView]==='whyView')renderWhy()
 renderVerdict()
 $('yearText').textContent=year
 $('prev').disabled=year===1900
@@ -148,14 +190,15 @@ document.querySelectorAll('[data-person]').forEach(b=>b.setAttribute('aria-press
 $('grid').style.setProperty('--people',people().length)
 $('grid').innerHTML='<div class="line heading"><span>Month</span>'+people().map(p=>'<span>'+p+' <small>'+zodiac[rising[p]===''?suns[p]:rising[p]]+(rising[p]===''?' Sun':' rising')+'</small>'+'</span>').join('')+'</div>'+names.map((name,i)=>{
 const open=i===month
-return `<div class="line month"><button class="when" data-month="${i}" aria-label="${name} ${year}" aria-expanded="${open}">${name.slice(0,3)}</button>
+return `<div class="line month"><button class="when" ${year===today.getFullYear()&&i===today.getMonth()?'aria-current="date"':''} data-month="${i}" aria-label="${name} ${year}" aria-expanded="${open}">${name.slice(0,3)}</button>
 ${people().map(p=>{
 const {tone,area}=results[p][i]
 const topic=escapeText(areas[area])
-return `<button class="${tone}" aria-expanded="${open}" data-month="${i}" aria-label="${name}, ${p}, ${labels[tone]} for ${topic}"><span class="monthTopic">${topic}</span></button>`
+return `<button class="${tone}" aria-expanded="${open}" data-month="${i}" aria-label="${name}, ${p}, ${labels[tone]} for ${topic}"><b aria-hidden="true" data-sign="${sign(tone)}"></b><span class="monthTopic">${topic}</span></button>`
 }).join('')}</div>
 ${open?`<div class="reading"><div class="flex"><h2>${name} ${year}</h2><button id="collapse">Close ×</button></div>
 <div class="pair">${people().map(p=>story(p,i)).join('')}</div>
+<button id="compareMonth">See what overlaps in ${name} →</button>
 ${debugDetails(i)}
 </div>`:''}`
 }).join('')
@@ -171,6 +214,10 @@ const b=e.target.closest('button')
 if(!b)return
 const {person:p,month:i}=b.dataset
 if(p){person=p;render()}
+if(b.id==='compareMonth'){
+  $('seeTiming').click()
+  $('views').scrollIntoView({block:'start'})
+}
 if(i!==undefined||b.id==='collapse'){
 const n=i===undefined?month:Number(i)
 month=month===n?null:n
