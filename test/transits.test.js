@@ -52,6 +52,10 @@ describe('When does this end?',()=>{
     render()
     expect(document.querySelectorAll('.month .monthTopic')).to.have.length(24)
     expect(document.querySelectorAll('.month .phase')).to.have.length(0)
+    for(const topic of document.querySelectorAll('.month .monthTopic')){
+      expect(topic.parentElement.textContent).to.equal(topic.textContent)
+      expect(topic.parentElement.getAttribute('aria-label')).to.match(/Support|Mixed|Friction/)
+    }
     for(const p of people())for(let i=0;i<12;i++){
       expect(story(p,i)).to.include('UTC').and.not.include('undefined').and.not.include('>null<')
     }
@@ -84,15 +88,25 @@ describe('Overlapping influences',()=>{
     expect(otherInfluences('Val',1).ending.some(rest)).to.be.true
     expect(Object.values(otherInfluences('Val',2)).flat().some(rest)).to.be.false
   })
-  it('shows one short theme and reveals the full interpretation on request',()=>{
+  it('shows the interpretation immediately and expands the timeline on request',()=>{
     const panel=document.querySelector('.personStory')
     expect(panel.querySelector('.otherInfluences')).to.equal(null)
-    expect(panel.querySelector('summary .themeLine').textContent).to.equal(themeLine('Val',10))
+    expect(panel.querySelector('summary .themeLine').textContent).to.equal(reading('Val',10))
     expect(panel.querySelector('.placement').textContent).to.include('Mercury')
     const details=panel.querySelector('details')
     details.querySelector('summary').click()
     expect(details.open).to.be.true
     expect(details.querySelector('.timing').textContent).to.include('UTC')
+  })
+  it('explains the red Jupiter in Cancer highlight before opening the timeline',()=>{
+    month=5
+    render()
+    const panel=document.querySelector('.personStory')
+    expect(panel.querySelector('.mainTopic.bad').textContent).to.include('Home & security')
+    expect(panel.querySelector('.placement').textContent).to.include('Jupiter enters Cancer')
+    expect(panel.querySelector('.mainDates').open).to.be.false
+    expect(panel.querySelector('summary .themeLine').textContent)
+      .to.include('More space or responsibility can bring more upkeep than expected.')
   })
   it('keeps charts closed and one headline per person',()=>{
     expect(document.querySelectorAll('.personStory .mainDates')).to.have.length(2)
