@@ -120,6 +120,7 @@ function boundaryVisits(p,y,i){
   const visits=new Map()
   for(const ms of [Date.UTC(y,i,1),Date.UTC(y,i+1,1)-1]){
     for(const planet of planets){
+      if(!chart&&natalOnly.has(planet))continue
       const lon=longitude(planet,ms)
       if(!chart){
         const z=Math.floor(lon/30)

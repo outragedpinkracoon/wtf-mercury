@@ -96,7 +96,9 @@ const aspects = [
   [0,'conjunction','mixed'], [60,'sextile','good'], [90,'square','bad'],
   [120,'trine','good'], [180,'opposition','bad']
 ]
-const slow = new Set(['Jupiter','Saturn','Uranus','Neptune','Pluto'])
+// Multi-year outer-planet sign stays are background. Keep their natal aspects.
+const natalOnly = new Set(['Uranus','Neptune','Pluto'])
+const slow = new Set(['Jupiter','Saturn',...natalOnly])
 function baseSign(p){
   return rising[p]==='' ? suns[p] : Number(rising[p])
 }
@@ -157,7 +159,7 @@ function highlight(p,positions,passes=[]){
     const tone=signTone(area)
     const ingress=events.some(e=>e.type==='enters'||e.type==='backs into')
     const turn=events.some(e=>e.type.startsWith('turns'))
-    if(slow.has(planet)&&!ingress)continue
+    if(natalOnly.has(planet)||(slow.has(planet)&&!ingress))continue
     const entryPoints=ingress?(slow.has(planet)?80:40):0
     const score=(turn?60:0)+entryPoints+(relation?6:0)+days
     if(!best||score>best.score)best={...item,source:item,area,relation,tone,score,entryPoints,turn}

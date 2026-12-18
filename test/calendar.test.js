@@ -23,7 +23,7 @@ describe('Calendar rules',()=>{
         expect(cells[j].parentElement.getAttribute('aria-label')).to.include(area)
       })
     }
-    for(const [i,label] of [[8,'Discipline'],[9,'Inspiration']]){
+    for(const [i,label] of [[8,'Discipline'],[0,'Enjoyment']]){
       const cell=$('grid').querySelectorAll('.month')[i].querySelectorAll('.monthTopic')[1]
       expect(cell.textContent).to.equal('Creativity')
       cell.click()

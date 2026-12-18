@@ -43,26 +43,44 @@ describe('Shared timeline',()=>{
     row.querySelector('.gLabel').click()
     expect(row.querySelectorAll('.visitInfo:not([hidden])')).to.have.length(2)
   })
-  it('treats Neptune as ongoing in January 2025 and only marks the October return',()=>{
+  it('keeps carried visits unstriped and marks only this year’s returns',()=>{
     year=2025
-    person='Chris'
+    person='Val'
     render()
-    const neptune=()=>[...$('gantt').querySelectorAll('.gRow')].find(row=>row.textContent.includes('Neptune in Pisces'))
-    const row=neptune()
-    row.querySelector('.gLabel').click()
-    const [jan,oct]=row.querySelectorAll('.band')
+    const saturn=()=>[...$('gantt').querySelectorAll('.gRow')].find(row=>row.textContent.includes('Saturn in Pisces'))
+    const [jan,sep]=saturn().querySelectorAll('.band')
     expect(jan.classList.contains('returning')).to.be.false
     expect(jan.getAttribute('aria-label')).not.to.include('return,')
-    expect(oct.classList.contains('returning')).to.be.true
-    const visits=row.querySelectorAll('.visitInfo')
-    expect(visits[0].textContent).to.include('Ongoing').and.include('30 Mar 2025').and.include('Back 22 Oct 2025')
-    expect(visits[0].textContent).not.to.include(returnLabel)
-    expect(row.textContent).not.to.match(/2011|2012/)
-    expect(visits[1].textContent).to.include('Back again').and.include('26 Jan 2026')
-    for(const [i,phase] of [[0,'Ongoing'],[2,'Ending'],[9,'Back again']]){
+    expect(sep.classList.contains('returning')).to.be.true
+    for(const [i,phase] of [[0,'Ongoing'],[4,'Ending'],[8,'Back again']]){
       $('gantt').querySelector('[data-focus="'+i+'"]').click()
-      expect(neptune().querySelector('.gLabel em').textContent).to.equal(phase)
+      expect(saturn().querySelector('.gLabel em').textContent).to.equal(phase)
     }
+  })
+  it('excludes long outer-planet sign stays from calendar and timeline',()=>{
+    for(year=2024;year<=2026;year++){
+      render()
+      for(const {r} of chartRows())expect(r.planet).not.to.be.oneOf(['Uranus','Neptune','Pluto'])
+      for(const p of people())for(const r of results[p])expect(natalOnly.has(r.planet)).to.be.false
+    }
+  })
+  it('keeps personal Neptune peaks and the full contact window',()=>{
+    person='Val'
+    const ms=Date.UTC(year,5,1)
+    const target=longitude('Neptune',ms)
+    natal.Val={Sun:target}
+    const hit={planet:'Neptune',body:'Sun',ms,target,z:Math.floor(target/30),relation:'conjunction',tone:'mixed'}
+    const r={...hit,hit,area:0}
+    results.Val=[r]
+    renderGantt()
+    const w=transitFor(r).current
+    const from=Date.UTC(year,0,1),until=Date.UTC(year+1,0,1)
+    const band=[...$('gantt').querySelectorAll('.band')].find(b=>b.getAttribute('aria-label').includes(dateLabel.format(w.start)))
+    const width=100*(Math.min(w.end,until)-Math.max(w.start,from))/(until-from)
+    expect(parseFloat(band.style.width)).to.be.closeTo(width,0.001)
+    expect($('gantt').querySelector('.gPeak')).to.exist
+    band.click()
+    expect($('gantt').querySelector('.visitInfo:not([hidden])').textContent).to.include('Peak 1 Jun 2026')
   })
   for(const [tone,degree] of [['bad',40],['good',10],['mixed',130]]){
     it('shows the correct '+tone+' wording on a real Mercury re-entry',()=>{
@@ -100,8 +118,8 @@ describe('Shared timeline',()=>{
     const groups=[...$('gantt').querySelectorAll('.gArea')].filter(g=>g.querySelector('h3').textContent==='Creativity')
     expect(groups).to.have.length(1)
     expect([...groups[0].querySelectorAll('.gLabel strong')].map(el=>el.textContent))
-      .to.have.members(['Enjoyment','Discipline','Inspiration'])
-    expect(groups[0].querySelectorAll('.band.good')).to.have.length(6)
+      .to.have.members(['Enjoyment','Discipline'])
+    expect(groups[0].querySelectorAll('.band.good')).to.have.length(4)
   })
   it('filters by month and person and preserves the open calendar month',()=>{
     $('calendarTab').click()
