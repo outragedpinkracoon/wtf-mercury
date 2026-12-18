@@ -13,21 +13,22 @@ describe('Calendar rules',()=>{
     expect($('grid').querySelectorAll('.month button:not(.when)')).to.have.length(12)
     expect($('grid').querySelector('.when').textContent).to.equal('Jan')
   })
-  it('uses the timeline labels for each monthly pick and keeps the area for context',()=>{
+  it('shows just the life area until a month opens, then names the subtopic',()=>{
     const rows=$('grid').querySelectorAll('.month')
     for(const [i,row] of rows.entries()){
       const cells=row.querySelectorAll('.monthTopic')
       people().forEach((p,j)=>{
-        const r=results[p][i],area=areas[r.area]
-        const label=readings[area][r.planet].label
-        expect(cells[j].querySelector('strong').textContent).to.equal(label)
-        expect(cells[j].querySelector('.monthArea').textContent).to.equal(area)
-        expect(cells[j].parentElement.getAttribute('aria-label')).to.include(label)
+        const area=areas[results[p][i].area]
+        expect(cells[j].textContent).to.equal(area)
+        expect(cells[j].parentElement.getAttribute('aria-label')).to.include(area)
       })
     }
-    month=8
-    render()
-    expect($('grid').querySelectorAll('.mainTopic')[1].textContent).to.include('Discipline').and.include('Creativity')
+    for(const [i,label] of [[8,'Discipline'],[9,'Inspiration']]){
+      const cell=$('grid').querySelectorAll('.month')[i].querySelectorAll('.monthTopic')[1]
+      expect(cell.textContent).to.equal('Creativity')
+      cell.click()
+      expect($('grid').querySelectorAll('.mainTopic')[1].textContent).to.include(label).and.not.include('Creativity')
+    }
   })
   for(const basis of ['', '8']){
     it('avoids blanket warnings for '+(basis?'Sagittarius rising':'Aries Sun')+' from 2026 to 2038',()=>{

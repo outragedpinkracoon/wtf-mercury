@@ -102,7 +102,7 @@ describe('Overlapping influences',()=>{
     month=5
     render()
     const panel=document.querySelector('.personStory')
-    expect(panel.querySelector('.mainTopic.bad').textContent).to.include('Home & security')
+    expect(panel.querySelector('.mainTopic.bad').textContent).to.include('Putting down roots')
     expect(panel.querySelector('.placement').textContent).to.include('Jupiter enters Cancer')
     expect(panel.querySelector('.mainDates').open).to.be.false
     expect(panel.querySelector('summary .themeLine').textContent)
