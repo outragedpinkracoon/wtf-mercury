@@ -134,3 +134,19 @@ footer a{color:var(--gold)}
 .yearStrip:before{content:'';inset-inline:0;background:#ffffff12}
 .yearStrip i{background:var(--val);min-width:2px}
 .yearStrip b{position:absolute;bottom:5px;width:8px;height:8px;background:var(--gold);transform:translateX(-50%) rotate(45deg)}
+.personStory{min-width:0}
+.otherInfluences h3,.newVisits>summary{font:600 13px/1.5 system-ui;letter-spacing:0;color:var(--muted);margin:16px 0 4px}
+.secondary{margin:0;border-bottom:1px solid var(--line)}
+.secondary>summary{display:flex;align-items:center;gap:6px;min-height:36px;font-size:14px}
+.secondary>summary::-webkit-details-marker{display:none}
+.secondary>summary:after{content:'›';color:var(--muted)}
+.secondary[open]>summary:after{transform:rotate(90deg)}
+.until{margin-left:auto;white-space:nowrap;font-size:13px;color:var(--muted)}
+.secondaryCopy{padding:6px 8px}
+.reading .secondaryCopy p{color:var(--ink);font-size:14px}
+.secondary>summary:hover .until{color:var(--gold)}
+.mainDates>summary{font-size:14px}
+@media(max-width:720px){
+  .secondary>summary,.mainDates>summary{min-height:44px}
+  .personStory+.personStory{border-top:1px solid var(--line);padding-top:14px}
+}

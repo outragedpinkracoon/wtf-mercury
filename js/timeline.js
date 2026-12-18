@@ -25,8 +25,10 @@ function reading(p,i){
     same||r.events.some(e=>e.type==='leaves')
   const copy=readings[areas[r.area]][r.planet]
   const themes=movesOn?copy.followUp:copy.opening
-  const emphasis=r.tone==='mixed'?copy.good+' '+copy.bad:copy[r.tone]
-  return themes+' '+emphasis
+  return themes+' '+emphasisFor(copy,r.tone)
+}
+function emphasisFor(copy,tone){
+  return tone==='mixed'?copy.good+' '+copy.bad:copy[tone]
 }
 const current=()=>year+'-'+String((month??0)+1).padStart(2,'0')+'-01'
 const inMonth=i=>shownEvents().filter(m=>m.date.startsWith(String(year))&&Number(m.date.slice(5,7))===i+1)
@@ -47,7 +49,8 @@ function timing(r,i){
   const phase=phaseFor(t,year,i)
   const last=t.windows[t.windows.length-1]
   const date=ms=>dateLabel.format(ms)
-  const later=t.current!==last
+  const current=r.window||t.current
+  const later=current!==last
   const title=later?'This spell ends':r.hit?'When does this end?':'When does '+r.planet+' leave '+zodiac[r.z]+'?'
   const rows=t.windows.map(w=>{
     const active=w.start<Date.UTC(year,i+1,1)&&w.end>Date.UTC(year,i,1)
@@ -60,16 +63,69 @@ function timing(r,i){
   }).join('')
   const note=r.hit?'Within '+orbDegrees+'° of the aspect':'Time in this sign, not a personal forecast'
   return `<div class="timing"><strong>${phase}</strong>
-    <div>${title} <b>${date(t.current.end)}</b></div>
+    <div>${title} <b>${date(current.end)}</b></div>
     ${later?'<div>Final exit <b>'+date(last.end)+'</b></div>':''}
     ${yearStrip(t,i)}
     ${rows}<div class="timingNote">${note} · UTC${t.windows.length>1?' · Gaps are inactive.':''}</div></div>`
 }
+function shortDate(ms){
+  const d=new Date(ms)
+  return d.getUTCFullYear()===year?d.getUTCDate()+' '+names[d.getUTCMonth()].slice(0,3):dateLabel.format(ms)
+}
+function secondaryList(p,i){
+  const groups=otherInfluences(p,i)
+  const horizon=Date.UTC(year+1,i+1,1)
+  const distant=r=>!r.hit&&r.window.end>horizon
+  const background=Object.values(groups).flat().filter(distant).sort((a,b)=>a.window.end-b.window.end)
+  function interpretation(r){
+    const copy=readings[areas[r.area]][r.planet]
+    const aspect=r.hit?' · '+r.relation+' natal '+r.body:''
+    const label=r.window.start>=Date.UTC(year,i,1)?copy.opening:copy.followUp
+    return `<div class="secondaryCopy"><strong>${r.planet} in ${zodiac[r.z]}${aspect}</strong>
+      <p>${escapeText(label+' '+emphasisFor(copy,r.tone))}</p>
+      ${timing(r,i)}</div>`
+  }
+  function rowsFor(items){
+    // Combine concurrent mentions of the same theme. Keep every date inside.
+    const groups=new Map()
+    for(const item of items){
+      if(!groups.has(item.area))groups.set(item.area,[])
+      groups.get(item.area).push(item)
+    }
+    return [...groups.values()].map(rows=>{
+      const last=rows[rows.length-1]
+      const tone=rows.every(r=>r.tone===last.tone)?last.tone:'mixed'
+      const duplicate=results[p][i].area===last.area||
+        Object.values(groups).flat().some(r=>r.area===last.area&&!rows.includes(r))
+      const count=rows.length>1?' ×'+rows.length:duplicate?' · '+last.planet:''
+      return `<details class="secondary">
+        <summary><span class="${tone}">${sign(tone)} ${escapeText(areas[last.area])}${count}</span>
+          <span class="until">Until ${shortDate(last.window.end)}</span></summary>
+        ${rows.map(interpretation).join('')}</details>`
+    }).join('')
+  }
+  function group(title,rows){
+    return rows.length?`<h3>${title}</h3>${rowsFor(rows)}`:''
+  }
+  const {ongoing,ending}=groups
+  const starting=groups.starting.filter(r=>!distant(r))
+  return `<div class="otherInfluences">
+    ${group('Still going on',ongoing.filter(r=>!distant(r)))}
+    ${group('Finally fucking off',ending)}
+    ${starting.length?`<details class="newVisits"><summary>Also starting · ${starting.length}</summary>${rowsFor(starting)}</details>`:''}
+    ${background.length?`<details class="newVisits"><summary>Long-term background · ${background.length}</summary><p class="timingNote">These dates track planets in signs, not how long a personal issue will last.</p>${rowsFor(background)}</details>`:''}
+  </div>`
+}
 function story(p,i){
   const r=results[p][i]
-  return `<div><strong class="${r.tone}">${sign(r.tone)} ${p} · ${escapeText(areas[r.area])}</strong>
+  const t=transitFor(r)
+  const status=phaseFor(t,year,i)
+  return `<div class="personStory"><strong class="${r.tone}">${sign(r.tone)} ${p} · ${escapeText(areas[r.area])}</strong>
     <div class="placement">${escapeText(placement(p,r))}</div>
-    <p>${escapeText(reading(p,i))}</p>${timing(r,i)}</div>`
+    <p>${escapeText(reading(p,i))}</p>
+    <details class="mainDates"><summary>${status} · Until ${shortDate(t.current.end)}</summary>
+      ${timing(r,i)}</details>
+    ${secondaryList(p,i)}</div>`
 }
 function aspectText(h){
   const d=new Date(h.ms)

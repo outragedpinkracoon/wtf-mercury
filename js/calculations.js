@@ -131,6 +131,10 @@ function natalPasses(y,chart){
   return months
 }
 
+function signTone(area){
+  const angle=Math.min(area,12-area)
+  return angle===2||angle===4?'good':angle===3||angle===6?'bad':'mixed'
+}
 function highlight(p,positions,passes=[]){
   const base=baseSign(p)
   if(passes.length){
@@ -150,7 +154,7 @@ function highlight(p,positions,passes=[]){
     const area=(z-base+12)%12
     const angle=Math.min(area,12-area)
     const relation=['same sign',null,'sextile','square','trine',null,'opposition'][angle]
-    const tone=angle===2||angle===4?'good':angle===3||angle===6?'bad':'mixed'
+    const tone=signTone(area)
     const ingress=events.some(e=>e.type==='enters'||e.type==='backs into')
     const turn=events.some(e=>e.type.startsWith('turns'))
     if(slow.has(planet)&&!ingress)continue

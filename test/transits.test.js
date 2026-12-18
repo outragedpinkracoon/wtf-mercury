@@ -56,3 +56,58 @@ describe('When does this end?',()=>{
     }
   })
 })
+
+describe('Overlapping influences',()=>{
+  beforeEach(()=>{
+    year=2025
+    person='Both'
+    month=10
+    render()
+  })
+  afterEach(()=>{
+    delete natal.Val
+    month=null
+    year=2025
+    render()
+  })
+  it('keeps September’s Saturn in Pisces visible through its February exit',()=>{
+    const rest=r=>r.planet==='Saturn'&&r.z===11&&areas[r.area]==='Rest'
+    expect(rest(results.Val[8])).to.be.true
+    expect(otherInfluences('Val',8).starting.some(rest)).to.be.false
+    expect(otherInfluences('Val',6).ongoing.some(rest)).to.be.false
+    const row=[...document.querySelectorAll('.personStory .secondary')].find(el=>el.querySelector('summary').textContent.includes('Rest'))
+    expect(row.open).to.be.false
+    expect(row.querySelector('.until').textContent).to.equal('Until 14 Feb 2026')
+    row.querySelector('summary').click()
+    expect(row.open).to.be.true
+    expect(row.textContent).to.include('Saturn in Pisces').and.include('Neptune in Pisces').and.include('26 Jan 2026')
+    year=2026
+    render()
+    expect(otherInfluences('Val',0).ongoing.some(rest)).to.be.true
+    expect(otherInfluences('Val',1).ending.some(rest)).to.be.true
+    expect(Object.values(otherInfluences('Val',2)).flat().some(rest)).to.be.false
+  })
+  it('tucks distant sign exits away from the near-term list',()=>{
+    const details=document.querySelector('.personStory .otherInfluences')
+    const distant=[...details.querySelectorAll('.newVisits')].find(el=>el.textContent.includes('Long-term background'))
+    expect(distant.open).to.be.false
+    expect(distant.textContent).to.include('2043')
+    expect(details.querySelector('.secondary .until').textContent).to.equal('Until 14 Feb 2026')
+  })
+  it('keeps charts closed and one headline per person',()=>{
+    expect(document.querySelectorAll('.personStory .mainDates')).to.have.length(2)
+    expect(document.querySelectorAll('.reading details[open]')).to.have.length(0)
+  })
+  it('uses the one-degree window for secondary birth-chart contacts',()=>{
+    natal.Val=birthSigns(new Date(0),52,0).degrees
+    render()
+    const list=Object.values(otherInfluences('Val',10)).flat()
+    expect(list).not.to.be.empty
+    for(const r of list){
+      expect(r.hit).to.exist
+      expect(Math.abs(arc(r.target,longitude(r.planet,r.ms)))).to.be.at.most(orbDegrees)
+      expect(r.window.start).to.be.below(Date.UTC(2025,11,1))
+      expect(r.window.end).to.be.above(Date.UTC(2025,10,1))
+    }
+  })
+})

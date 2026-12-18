@@ -104,3 +104,60 @@ function phaseFor(transit,y,m){
   if(ends)return 'Ending'
   return 'Ongoing'
 }
+
+// A month can have a new headline while older visits are still in progress.
+// Sample the edges independently of the ranking, including across New Year.
+// The cache lives on the chart (or the public sky for sign-only readings).
+const overlapCache=new WeakMap()
+function boundaryVisits(p,y,i){
+  const chart=natal[p]
+  const owner=chart||sky(y)
+  const key=y*12+i
+  if(!overlapCache.has(owner))overlapCache.set(owner,new Map())
+  const cache=overlapCache.get(owner)
+  if(cache.has(key))return cache.get(key)
+  const visits=new Map()
+  for(const ms of [Date.UTC(y,i,1),Date.UTC(y,i+1,1)-1]){
+    for(const planet of planets){
+      const lon=longitude(planet,ms)
+      if(!chart){
+        const z=Math.floor(lon/30)
+        const id=planet+z
+        if(!visits.has(id))visits.set(id,{planet,z,source:{anchor:ms}})
+        continue
+      }
+      for(const [body,degree] of Object.entries(chart)){
+        const offset=30*Math.round(arc(degree,lon)/30)
+        const aspect=aspects.find(([angle])=>angle===Math.abs(offset))
+        const target=(degree+offset+360)%360
+        if(!aspect||Math.abs(arc(target,lon))>orbDegrees)continue
+        const id=planet+body+target
+        if(visits.has(id))continue
+        const [angle,relation,tone]=aspect
+        const hit={planet,body,degree,target,angle,relation,tone,ms,z:Math.floor(target/30)}
+        visits.set(id,{...hit,hit})
+      }
+    }
+  }
+  cache.set(key,[...visits.values()])
+  return cache.get(key)
+}
+
+function otherInfluences(p,i){
+  const main=results[p][i]
+  const from=Date.UTC(year,i,1),until=Date.UTC(year,i+1,1)
+  const groups={ongoing:[],ending:[],starting:[]}
+  for(const r of boundaryVisits(p,year,i)){
+    if(r.planet===main.planet && r.z===main.z && r.body===main.body)continue
+    const t=transitFor(r)
+    const active=t.windows.filter(w=>w.start<until&&w.end>from)
+    if(!active.length)continue
+    const window=active[active.length-1]
+    const area=(r.z-baseSign(p)+12)%12
+    const group=window.end<until?'ending':window.start>=from?'starting':'ongoing'
+    const item={...r,area,tone:r.tone||signTone(area),events:[],window}
+    groups[group].push(item)
+  }
+  for(const list of Object.values(groups))list.sort((a,b)=>a.window.end-b.window.end)
+  return groups
+}
