@@ -26,6 +26,11 @@ describe('Calendar rules',()=>{
       }
     })
   }
+  it('only includes the scoring details in debug mode',()=>{
+    expect(debugDetails(0,'')).to.equal('')
+    expect(debugDetails(0,'?debug=0')).to.equal('')
+    expect(debugDetails(0,'?debug=1')).to.include('Why these picks?')
+  })
   it('drops one-offs and treats an even split as mixed',()=>{
     results.Val=[{area:0,tone:'bad'}]
     expect(annualTopics('Val')).to.be.empty

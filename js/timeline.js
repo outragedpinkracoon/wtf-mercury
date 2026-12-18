@@ -75,6 +75,10 @@ function aspectText(h){
   const d=new Date(h.ms)
   return d.getUTCDate()+' '+names[d.getUTCMonth()]+' UTC · '+h.planet+' in '+zodiac[h.z]+' '+h.relation+' natal '+h.body+' ('+h.angle+'°). '+h.planet+' at '+h.target.toFixed(2)+'°, natal '+h.body+' at '+h.degree.toFixed(2)+'°.'
 }
+function debugDetails(i,search=window.location.search){
+  if(new URLSearchParams(search).get('debug')!=='1')return ''
+  return `<details><summary>Why these picks?</summary>${people().map(p=>evidence(p,i)).join('')}</details>`
+}
 function evidence(p,i){
   const r=results[p][i]
   const {planet,z,days,entryPoints,turn,relation,score,area,events,hit,counter}=r
@@ -137,7 +141,7 @@ return `<button class="${tone}" aria-expanded="${open}" data-month="${i}" aria-l
 }).join('')}</div>
 ${open?`<div class="reading"><div class="flex"><h2>${name} ${year}</h2><button id="collapse">Close ×</button></div>
 <div class="pair">${people().map(p=>story(p,i)).join('')}</div>
-<details><summary>Why these picks?</summary>${people().map(p=>evidence(p,i)).join('')}</details>
+${debugDetails(i)}
 ${events.map(m=>`<button class="memory" data-edit="${memories.indexOf(m)}">${fmt(m.date)} · ${m.person} · ${escapeText(m.text)} ${m.sample?'(sample)':''} ✎</button>`).join('')}
 <div><button class="memory" id="newMemory">＋ Add a memory</button></div></div>`:''}`
 }).join('')
