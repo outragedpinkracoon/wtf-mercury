@@ -196,3 +196,4 @@ footer a{color:var(--gold)}
   .band::before{height:12px;border-radius:3px}
 }
 .selectedColumn{position:absolute;inset-block:0;background:#ffda9215}
+.gPeak{position:absolute;top:50%;transform:translate(-50%,-50%);font:10px/1 system-ui;color:#17172e;text-shadow:0 0 2px white;pointer-events:none}

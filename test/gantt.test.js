@@ -77,11 +77,12 @@ describe('Shared timeline',()=>{
       const row=[...$('gantt').querySelectorAll('.gRow')].find(el=>el.textContent.includes('Mercury in Leo'))
       const bands=row.querySelectorAll('.band')
       expect(bands).to.have.length(3)
+      expect(row.querySelectorAll('.gPeak')).to.have.length(3)
       expect(row.querySelectorAll('.returning')).to.have.length(2)
       expect(parseFloat(bands[0].style.left)+parseFloat(bands[0].style.width)).to.be.below(parseFloat(bands[1].style.left))
       bands[1].click()
       const shown=row.querySelector('.visitInfo:not([hidden])').textContent
-      expect(shown).to.include(tone==='bad'?returnLabel:'Back again').and.include('Final exit')
+      expect(shown).to.include(tone==='bad'?returnLabel:'Back again').and.include('Peak').and.include('Final exit')
       if(tone!=='bad')expect(row.textContent).not.to.include(returnLabel)
       bands[2].click()
       expect(row.querySelectorAll('.visitInfo:not([hidden])')).to.have.length(1)

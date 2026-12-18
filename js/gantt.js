@@ -32,7 +32,7 @@ function chartRows(){
   const visibleStart=row=>row.t.windows.find(w=>w.end>Date.UTC(year,0,1)).start
   return [...rows.values()].sort((a,b)=>visibleStart(a)-visibleStart(b))
 }
-function visitDetails(r,t,j,carried){
+function visitDetails(r,t,j,carried,peaks){
   const w=t.windows[j],previous=carried?null:t.windows[j-1],next=t.windows[j+1]
   const date=ms=>dateLabel.format(ms)
   const phase=focusMonth===null?null:phaseFor({windows:[w],peaks:w.peaks},year,focusMonth,r.tone)
@@ -45,7 +45,9 @@ function visitDetails(r,t,j,carried){
   const end=next?'This spell ends':j>0?'Final exit this cycle':'Ends'
   const back=next?' · Back '+date(next.start)+' · Final exit '+date(t.windows.at(-1).end):''
   return `<strong class="${r.tone}">${title}</strong>
-    ${gap?'<div>'+gap+'</div>':''}<div><b>${end} ${date(w.end)}</b>${back}</div>`
+    ${gap?'<div>'+gap+'</div>':''}
+    ${peaks.map(h=>`<div>◆ Peak ${date(h.ms)} · ${h.backwards?'retrograde':'direct'}</div>`).join('')}
+    <div><b>${end} ${date(w.end)}</b>${back}</div>`
 }
 function renderGantt(){
   const from=Date.UTC(year,0,1),until=Date.UTC(year+1,0,1)
@@ -64,7 +66,7 @@ function renderGantt(){
     const area=areas[r.area]
     const label=subtopic(r)
     const description=r.planet+' in '+zodiac[r.z]+(r.hit?' '+verbs[r.relation]+' natal '+r.body:'')
-    let panels=''
+    let panels='',markers=''
     const bars=t.windows.map((w,j)=>{
       if(w.end<=from||w.start>=until)return ''
       // A visit already underway on 1 January is carried over, even if
@@ -73,14 +75,16 @@ function renderGantt(){
       const returning=j>0&&!carried
       const classes=['band',r.tone,returning?'returning':'',carried?'before':'',w.end>until?'after':''].join(' ')
       const range=dateLabel.format(w.start)+' – '+dateLabel.format(w.end)
-      panels+=`<div class="visitInfo" hidden>${visitDetails(r,t,j,carried)}</div>`
+      const peaks=w.peaks.filter(h=>h.ms>=from&&h.ms<until)
+      markers+=peaks.map(h=>`<span aria-hidden="true" class="gPeak" style="left:${pct(h.ms)}%">◆</span>`).join('')
+      panels+=`<div class="visitInfo" hidden>${visitDetails(r,t,j,carried,peaks)}</div>`
       return `<button class="${classes}" aria-expanded="false" aria-label="${p}, ${label}, ${labels[r.tone]}, ${description}, ${returning?'return, ':carried?'ongoing, ':''}${range}" style="left:${pct(w.start)}%;width:${pct(w.end)-pct(w.start)}%"></button>`
     }).join('')
     if(!groups.has(area))groups.set(area,[])
     groups.get(area).push(`<div class="gRow ${p.toLowerCase()}">
       <button class="gLabel" aria-expanded="false"><strong>${label}</strong>${person==='Both'?' <span class="gName">'+p+'</span>':''}
       ${phase?'<em>'+phase+'</em>':''}</button>
-      <div class="track">${selection}${ticks}${bars}</div>
+      <div class="track">${selection}${ticks}${bars}${markers}</div>
       <div class="gInfo" hidden><div class="gPlanet">${description} · <b class="${r.tone}">${labels[r.tone]}</b></div>${panels}</div></div>`)
   }
   const rows=[...groups].map(([area,lines])=>
@@ -89,7 +93,7 @@ function renderGantt(){
   $('gantt').innerHTML=`
     <div class="flex"><h2>${person==='Both'?'Your shared timeline':person+'’s timeline'}</h2>
     <div class="key">${people().map(p=>'<b class="'+p.toLowerCase()+'">● '+p+'</b>').join('')}</div></div>
-    <div class="gLegend">${toneOrder.map(t=>'<span class="'+t+'">● '+labels[t]+'</span>').join('')}<span><i class="returning"></i> Return</span></div>
+    <div class="gLegend">${toneOrder.map(t=>'<span class="'+t+'">● '+labels[t]+'</span>').join('')}<span><i class="returning"></i> Return</span>${people().some(p=>natal[p])?'<span>◆ Personal peak</span>':''}</div>
     <p class="muted">Pick a month to filter this year’s highlights. Tap a bar to see when it ends and if it’s coming back.</p>
     ${focusMonth===null?'':'<h3>'+names[focusMonth]+' · '+year+'</h3>'}
     <div class="gScroll"><div class="gPlot">
