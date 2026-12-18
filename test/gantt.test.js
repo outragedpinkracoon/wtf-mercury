@@ -37,7 +37,7 @@ describe('Shared timeline',()=>{
     first.click()
     expect(shown()).to.include('This spell ends 25 May 2025').and.include('Back 1 Sept 2025')
     back.click()
-    expect(shown()).to.include(returnLabel).and.include('returned in retrograde').and.include('Final exit this cycle 14 Feb 2026')
+    expect(shown()).to.include('Back again').and.include('returned in retrograde').and.include('Final exit this cycle 14 Feb 2026')
     back.click()
     expect(row.querySelector('.gInfo').hidden).to.be.true
     row.querySelector('.gLabel').click()
@@ -58,12 +58,40 @@ describe('Shared timeline',()=>{
     expect(visits[0].textContent).to.include('Ongoing').and.include('30 Mar 2025').and.include('Back 22 Oct 2025')
     expect(visits[0].textContent).not.to.include(returnLabel)
     expect(row.textContent).not.to.match(/2011|2012/)
-    expect(visits[1].textContent).to.include(returnLabel).and.include('26 Jan 2026')
-    for(const [i,phase] of [[0,'Ongoing'],[2,'Ending'],[9,returnLabel]]){
+    expect(visits[1].textContent).to.include('Back again').and.include('26 Jan 2026')
+    for(const [i,phase] of [[0,'Ongoing'],[2,'Ending'],[9,'Back again']]){
       $('gantt').querySelector('[data-focus="'+i+'"]').click()
       expect(neptune().querySelector('.gLabel em').textContent).to.equal(phase)
     }
   })
+  for(const [tone,degree] of [['bad',40],['good',10],['mixed',130]]){
+    it('shows the correct '+tone+' wording on a real Mercury re-entry',()=>{
+      year=2025
+      person='Val'
+      natal.Val={Sun:degree}
+      render()
+      const pass=natalPasses(year,natal.Val)[6].find(h=>h.planet==='Mercury'&&h.target===130)
+      expect(pass.tone).to.equal(tone)
+      results.Val=[{...pass,hit:pass,area:4}]
+      renderGantt()
+      const row=[...$('gantt').querySelectorAll('.gRow')].find(el=>el.textContent.includes('Mercury in Leo'))
+      const bands=row.querySelectorAll('.band')
+      expect(bands).to.have.length(3)
+      expect(row.querySelectorAll('.returning')).to.have.length(2)
+      expect(parseFloat(bands[0].style.left)+parseFloat(bands[0].style.width)).to.be.below(parseFloat(bands[1].style.left))
+      bands[1].click()
+      const shown=row.querySelector('.visitInfo:not([hidden])').textContent
+      expect(shown).to.include(tone==='bad'?returnLabel:'Back again').and.include('Final exit')
+      if(tone!=='bad')expect(row.textContent).not.to.include(returnLabel)
+      bands[2].click()
+      expect(row.querySelectorAll('.visitInfo:not([hidden])')).to.have.length(1)
+      row.querySelector('.gLabel').click()
+      row.querySelector('.gLabel').click()
+      expect(row.querySelectorAll('.visitInfo:not([hidden])')).to.have.length(3)
+      $('gantt').querySelector('[data-focus="7"]').click()
+      expect($('gantt').querySelector('.gLabel em').textContent).to.equal(tone==='bad'?returnLabel:'Back again')
+    })
+  }
   it('labels each part of Creativity once under one heading for Chris in 2025',()=>{
     year=2025
     person='Chris'

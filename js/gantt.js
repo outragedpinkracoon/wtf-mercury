@@ -35,13 +35,13 @@ function chartRows(){
 function visitDetails(r,t,j,carried){
   const w=t.windows[j],previous=carried?null:t.windows[j-1],next=t.windows[j+1]
   const date=ms=>dateLabel.format(ms)
-  const phase=focusMonth===null?null:phaseFor({...t,windows:[w]},year,focusMonth)
-  const title=previous?returnLabel:phase||(carried?'Ongoing':next?'First visit':'This visit')
+  const phase=focusMonth===null?null:phaseFor({windows:[w],peaks:w.peaks},year,focusMonth,r.tone)
+  const title=previous?returnText(r.tone):phase||(carried?'Ongoing':next?'First visit':'This visit')
   const returnMotion=previous&&movement(r.planet,w.start)<0?' in retrograde':''
   const gap=previous?(r.hit
     ?r.planet+' moved out of range on '+date(previous.end)+' and came back within 1° on '+date(w.start)+'.'
     :r.planet+' left '+zodiac[r.z]+' on '+date(previous.end)+' and returned'+returnMotion+' on '+date(w.start)+'.')
-    :phase===returnLabel?'A retrograde pass repeats the same angle during this visit.':carried?'':'Started '+date(w.start)+'.'
+    :carried?'':'Started '+date(w.start)+'.'
   const end=next?'This spell ends':j>0?'Final exit this cycle':'Ends'
   const back=next?' · Back '+date(next.start)+' · Final exit '+date(t.windows.at(-1).end):''
   return `<strong class="${r.tone}">${title}</strong>
@@ -59,7 +59,7 @@ function renderGantt(){
   const selection=focusMonth===null?'':`<i class="selectedColumn" style="left:${pct(Date.UTC(year,focusMonth,1))}%;right:${100-pct(Date.UTC(year,focusMonth+1,1))}%"></i>`
   const groups=new Map()
   for(const {p,r,t} of chartRows()){
-    const phase=focusMonth===null?'':phaseFor(t,year,focusMonth)
+    const phase=focusMonth===null?'':phaseFor(t,year,focusMonth,r.tone)
     if(phase===null)continue
     const area=areas[r.area]
     const label=subtopic(r)

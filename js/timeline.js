@@ -104,7 +104,7 @@ function yearStrip(t,i){
 }
 function timing(r,i){
   const t=transitFor(r)
-  const phase=phaseFor(t,year,i)
+  const phase=phaseFor(t,year,i,r.tone)
   const last=t.windows[t.windows.length-1]
   const date=ms=>dateLabel.format(ms)
   const current=r.window||t.current
