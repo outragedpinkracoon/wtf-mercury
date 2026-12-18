@@ -1,0 +1,6 @@
+.DS_Store
+backups/
+*.zip
+.env
+.env.*
+private/
