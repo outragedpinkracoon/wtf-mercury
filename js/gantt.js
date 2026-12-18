@@ -56,13 +56,10 @@ function renderGantt(){
   const ready=people().filter(p=>natal[p])
   const missing=people().filter(p=>!natal[p])
   const prompts=missing.map(p=>`<button data-birth="${p}" aria-haspopup="dialog">＋ Add ${p}’s birth details</button>`).join(' ')
-  if(!ready.length){
-    $('gantt').innerHTML=`<h2>Personal timeline</h2>
-      <p>Add a birth date, time and UK town to see when each influence starts, peaks and ends.</p>
-      <div class="key">${prompts}</div>
-      <p class="muted">Your chart stays in this tab and clears on refresh.</p>`
-    return
-  }
+  const overview=!ready.length
+  const shown=overview?people():ready
+  const available=overview&&Object.keys(natal).find(p=>natal[p])
+  const switchChart=available?`<button data-person="${available}">Show ${available}’s timeline</button>`:''
   const from=Date.UTC(year,0,1),until=Date.UTC(year+1,0,1)
   const pct=ms=>100*(Math.min(until,Math.max(from,ms))-from)/(until-from)
   const axis=names.map((n,i)=>{
@@ -73,6 +70,31 @@ function renderGantt(){
   const ticks=names.map((_,i)=>'<i class="tick" style="left:'+pct(Date.UTC(year,i,1))+'%"></i>').join('')
   const selection=focusMonth===null?'':`<i class="selectedColumn" style="left:${pct(Date.UTC(year,focusMonth,1))}%;right:${100-pct(Date.UTC(year,focusMonth+1,1))}%"></i>`
   const groups=new Map()
+  // The overview plots calendar selections by month, never sign durations.
+  if(overview){
+    const picksByTopic=new Map()
+    names.forEach((name,i)=>{
+      for(const p of shown){
+        const r=results[p][i]
+        const key=[p,r.area,r.planet].join('/')
+        if(!picksByTopic.has(key))picksByTopic.set(key,{p,r,months:[]})
+        picksByTopic.get(key).months.push(i)
+      }
+    })
+    for(const {p,r,months} of picksByTopic.values()){
+      if(focusMonth!==null&&!months.includes(focusMonth))continue
+      const area=areas[r.area],label=subtopic(r)
+      const blocks=months.map(i=>{
+        const left=pct(Date.UTC(year,i,1)),right=pct(Date.UTC(year,i+1,1))
+        const tone=results[p][i].tone
+        return `<button class="band ${tone}" data-pick="${i}" aria-label="Open ${names[i]}, ${p}, ${label}, ${labels[tone]}" style="left:${left}%;width:${right-left}%"></button>`
+      }).join('')
+      if(!groups.has(area))groups.set(area,[])
+      groups.get(area).push(`<div class="gRow ${p.toLowerCase()}">
+        <div class="gLabel"><strong>${label}</strong>${person==='Both'?' <span class="gName">'+p+'</span>':''}</div>
+        <div class="track">${selection}${ticks}${blocks}</div></div>`)
+    }
+  }
   const contacts=chartRows()
   for(const {p,r,t} of contacts){
     const phase=focusMonth===null?'':phaseFor(t,year,focusMonth,r.tone)
@@ -106,11 +128,11 @@ function renderGantt(){
     `<div class="gArea"><h3>${area}</h3>${lines.join('')}</div>`
   ).join('')
   $('gantt').innerHTML=`
-    <div class="flex"><h2>${ready.length===2?'Your shared timeline':ready[0]+'’s timeline'}</h2>
-    <div class="key">${ready.map(p=>'<b class="'+p.toLowerCase()+'">● '+p+'</b>').join('')}</div></div>
-    ${prompts}
-    <div class="gLegend">${toneOrder.map(t=>'<span class="'+t+'">● '+labels[t]+'</span>').join('')}<span><i class="returning"></i> Return</span><span>◆ Peak</span></div>
-    <p class="muted">Calendar highlights within 1° of a birth-chart contact. Pick a month to filter or tap a bar for dates.</p>
+    <div class="flex"><h2>${overview?'Monthly highlights':ready.length===2?'Your shared timeline':ready[0]+'’s timeline'}</h2>
+    <div class="key">${shown.map(p=>'<b class="'+p.toLowerCase()+'">● '+p+'</b>').join('')}</div></div>
+    ${switchChart}${prompts}
+    <div class="gLegend">${toneOrder.map(t=>'<span class="'+t+'">● '+labels[t]+'</span>').join('')}${overview?'':'<span><i class="returning"></i> Return</span><span>◆ Peak</span>'}</div>
+    <p class="muted">${overview?'Each block opens a calendar pick. Add birth details for personal dates and peaks. Charts clear on refresh.':'Calendar highlights within 1° of a birth-chart contact. Pick a month to filter or tap a bar for dates.'}</p>
     ${focusMonth===null?'':'<h3>'+names[focusMonth]+' · '+year+'</h3>'}
     <div class="gScroll"><div class="gPlot">
       <div class="gAxis"><div><button data-focus="all" aria-pressed="${focusMonth===null}">Full year</button></div><div class="scale">${axis}</div></div>
@@ -120,6 +142,16 @@ function renderGantt(){
 $('gantt').onclick=e=>{
   const add=e.target.closest('[data-birth]')
   if(add){$('birth'+add.dataset.birth).click();return}
+  const pick=e.target.closest('[data-pick]')
+  if(pick){
+    month=Number(pick.dataset.pick)
+    $('calendarTab').click()
+    render()
+    const active=document.querySelector('.when[aria-expanded=true]')
+    active.focus({preventScroll:true})
+    active.scrollIntoView({block:'start'})
+    return
+  }
   const row=e.target.closest('.gRow')
   if(row && e.target.closest('button')){
     const info=row.querySelector('.gInfo')

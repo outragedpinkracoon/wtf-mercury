@@ -17,12 +17,47 @@ describe('Personal timeline',()=>{
   })
   it('offers birth details instead of plotting sign-only stays',()=>{
     expect(chartRows()).to.be.empty
-    expect($('gantt').querySelector('.band')).to.be.null
+    expect($('gantt').querySelectorAll('[data-pick]')).to.have.length(24)
+    expect($('gantt').querySelector('.gPeak,.returning,.visitInfo')).to.be.null
     expect($('gantt').querySelectorAll('[data-birth]')).to.have.length(2)
     $('gantt').querySelector('[data-birth="Val"]').click()
     expect($('birth').open).to.be.true
     expect(target).to.equal('Val')
     $('birth').close()
+  })
+  it('opens the corresponding month from a fresh timeline',()=>{
+    $('gantt').querySelector('[data-focus="3"]').click()
+    $('gantt').querySelector('[data-pick="3"]').click()
+    expect(month).to.equal(3)
+    expect($('calendarView').hidden).to.be.false
+    expect($('grid').querySelector('.reading h2').textContent).to.equal('April 2025')
+  })
+  it('shows the submitted chart even with a different person selected',()=>{
+    const oldSign=suns.Val,oldRising=rising.Val
+    const oldTitle=$('signsVal').textContent,oldButton=$('birthVal').querySelector('b').textContent
+    try{
+      document.querySelector('#people [data-person="Chris"]').click()
+      $('birthVal').click()
+      $('birthday').value='1970-01-01'
+      $('birthtime').value='12:00'
+      $('town').value='York'
+      $('town').dispatchEvent(new Event('input'))
+      $('birthForm').requestSubmit()
+      expect($('birth').open).to.be.false
+      expect(person).to.equal('Val')
+      expect($('gantt').querySelector('[data-pick]')).to.be.null
+      expect($('gantt').hidden).to.be.false
+      expect($('gantt').querySelector('.gRow.val .band')).to.exist
+      document.querySelector('#people [data-person="Chris"]').click()
+      $('gantt').querySelector('[data-person="Val"]').click()
+      expect($('gantt').querySelector('.gRow.val .band')).to.exist
+    }finally{
+      $('birth').close()
+      suns.Val=oldSign
+      $('Val').value=rising.Val=oldRising
+      $('signsVal').textContent=oldTitle
+      $('birthVal').querySelector('b').textContent=oldButton
+    }
   })
   it('plots only the supplied chart, with exact peaks and no sign fallback',()=>{
     natal.Val=birthSigns(new Date(0),52,0).degrees

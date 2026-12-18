@@ -84,5 +84,9 @@ $('birthForm').onsubmit=e=>{
   $('birth'+target).querySelector('b').textContent='Recalculate signs ↗'
   resetBirth()
   $('birth').close()
+  // A single-person filter must not hide the chart just calculated.
+  if(person!=='Both')person=target
+  if(timelineOpen)focusMonth=null
   render()
+  if(timelineOpen)$('views').scrollIntoView({block:'start'})
 }
