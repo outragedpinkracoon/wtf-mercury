@@ -44,7 +44,7 @@ function recordMotion(months,y,planet){
   const samples=[]
   for(let i=-2;i<=368;i++){
     const ms=Date.UTC(y,0,i,12)
-    const lon=longitude(planet,ms)
+    const lon=dailyLongitude(planet,ms)
     samples.push({ms,lon,z:Math.floor(lon/30)})
   }
   months.paths.push({planet,samples})
@@ -52,7 +52,10 @@ function recordMotion(months,y,planet){
     const d=new Date(ms)
     if(d.getUTCFullYear()!==y)return
     const item=months[d.getUTCMonth()].get(planet+z)
-    if(item)item.events.push({type,day:d.getUTCDate()})
+    if(item){
+      item.events.push({type,day:d.getUTCDate()})
+      if(type==='enters'||type==='backs into')item.anchor=ms+60000
+    }
   }
   for(let i=2;i<samples.length;i++){
     const a=samples[i-2],b=samples[i-1],c=samples[i]
@@ -60,7 +63,7 @@ function recordMotion(months,y,planet){
     const d=new Date(c.ms)
     if(d.getUTCFullYear()===y){
       const map=months[d.getUTCMonth()],key=planet+c.z
-      if(!map.has(key))map.set(key,{planet,z:c.z,days:0,events:[],backwards:step<0})
+      if(!map.has(key))map.set(key,{planet,z:c.z,anchor:c.ms,days:0,events:[],backwards:step<0})
       const item=map.get(key)
       item.days++
     }
@@ -153,7 +156,7 @@ function highlight(p,positions,passes=[]){
     if(slow.has(planet)&&!ingress)continue
     const entryPoints=ingress?(slow.has(planet)?80:40):0
     const score=(turn?60:0)+entryPoints+(relation?6:0)+days
-    if(!best||score>best.score)best={...item,area,relation,tone,score,entryPoints,turn}
+    if(!best||score>best.score)best={...item,source:item,area,relation,tone,score,entryPoints,turn}
   }
   return best
 }

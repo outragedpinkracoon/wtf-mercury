@@ -30,6 +30,7 @@ scripts = [
   File.read('vendor/astronomy-engine.js'),
   "const readings = #{inline_json(readings)};\nconst areas = #{inline_json(areas)};\nconst planets = #{inline_json(planets)};",
   File.read('js/calculations.js'),
+  File.read('js/transits.js'),
   File.read('js/app.js'),
   File.read('js/timeline.js')
 ]

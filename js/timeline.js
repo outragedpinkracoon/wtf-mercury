@@ -32,11 +32,44 @@ const current=()=>year+'-'+String((month??0)+1).padStart(2,'0')+'-01'
 const inMonth=i=>shownEvents().filter(m=>m.date.startsWith(String(year))&&Number(m.date.slice(5,7))===i+1)
 const people=()=>person==='Both'?['Val','Chris']:[person]
 const sign=t=>symbols[t]
+function yearStrip(t,i){
+  const from=Date.UTC(year,0,1),to=Date.UTC(year+1,0,1)
+  const pct=ms=>Math.max(0,Math.min(100,100*(ms-from)/(to-from)))
+  const bands=t.windows.filter(w=>w.start<to&&w.end>from).map(w=>
+    `<i style="left:${pct(w.start)}%;width:${pct(w.end)-pct(w.start)}%"></i>`).join('')
+  const peaks=t.peaks.filter(h=>h.ms>=from&&h.ms<to).map(h=>
+    `<b style="left:${pct(h.ms)}%"></b>`).join('')
+  const months=names.map((name,n)=>`<span class="${n===i?'selected':''}">${name[0]}</span>`).join('')
+  return `<div class="yearStrip" aria-hidden="true">${months}${bands}${peaks}</div>`
+}
+function timing(r,i){
+  const t=transitFor(r)
+  const phase=phaseFor(t,year,i)
+  const last=t.windows[t.windows.length-1]
+  const date=ms=>dateLabel.format(ms)
+  const later=t.current!==last
+  const title=later?'This spell ends':r.hit?'When does this end?':'When does '+r.planet+' leave '+zodiac[r.z]+'?'
+  const rows=t.windows.map(w=>{
+    const active=w.start<Date.UTC(year,i+1,1)&&w.end>Date.UTC(year,i,1)
+    const peaks=w.peaks.map(peak=>{
+      const n=t.peaks.indexOf(peak)+1
+      const label=t.peaks.length>1?'Pass '+n+' of '+t.peaks.length:'Exact'
+      return `<div class="peak">◆ ${label} · ${date(peak.ms)} · ${peak.backwards?'retrograde':'direct'}</div>`
+    }).join('')
+    return `<div class="visit${active?' active':''}">${date(w.start)} – ${date(w.end)}${peaks}</div>`
+  }).join('')
+  const note=r.hit?'Within '+orbDegrees+'° of the aspect':'Time in this sign, not a personal forecast'
+  return `<div class="timing"><strong>${phase}</strong>
+    <div>${title} <b>${date(t.current.end)}</b></div>
+    ${later?'<div>Final exit <b>'+date(last.end)+'</b></div>':''}
+    ${yearStrip(t,i)}
+    ${rows}<div class="timingNote">${note} · UTC${t.windows.length>1?' · Gaps are inactive.':''}</div></div>`
+}
 function story(p,i){
   const r=results[p][i]
   return `<div><strong class="${r.tone}">${sign(r.tone)} ${p} · ${escapeText(areas[r.area])}</strong>
     <div class="placement">${escapeText(placement(p,r))}</div>
-    <p>${escapeText(reading(p,i))}</p></div>`
+    <p>${escapeText(reading(p,i))}</p>${timing(r,i)}</div>`
 }
 function aspectText(h){
   const d=new Date(h.ms)
@@ -98,8 +131,9 @@ const open=i===month,events=inMonth(i)
 return `<div class="line month"><button class="when" data-month="${i}" aria-label="${name} ${year}" aria-expanded="${open}">${name.slice(0,3)}${events.length?'<i>●</i>':''}</button>
 ${people().map(p=>{
 const {tone,area}=results[p][i]
-const topic=areas[area]
-return `<button class="${tone}" aria-expanded="${open}" data-month="${i}" aria-label="${name}, ${p}, ${labels[tone]} for ${topic}"><b>${sign(tone)}</b>${topic}</button>`
+const topic=escapeText(areas[area])
+const phase=phaseFor(transitFor(results[p][i]),year,i)
+return `<button class="${tone}" aria-expanded="${open}" data-month="${i}" aria-label="${name}, ${p}, ${labels[tone]} for ${topic}, ${phase}"><b>${sign(tone)}</b><span class="monthTopic">${topic}<span class="phase">${phase}</span></span></button>`
 }).join('')}</div>
 ${open?`<div class="reading"><div class="flex"><h2>${name} ${year}</h2><button id="collapse">Close ×</button></div>
 <div class="pair">${people().map(p=>story(p,i)).join('')}</div>

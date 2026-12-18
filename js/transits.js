@@ -1,0 +1,106 @@
+// Group visits to a single longitude along a local arc, never a whole orbit.
+// All bounds are UTC. The one-degree orb is an editorial setting.
+const orbDegrees=1
+const dayMs=86400000
+const returnLabel="Oh for fuck’s sake, it’s back"
+const passageCache=new WeakMap()
+const dateLabel=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
+
+// Cache public sky positions only. Nearby calendar rows often share the same path.
+const dailyPositions=new Map()
+function dailyLongitude(planet,ms){
+  if(!dailyPositions.has(planet))dailyPositions.set(planet,new Map())
+  const cache=dailyPositions.get(planet)
+  if(!cache.has(ms))cache.set(ms,longitude(planet,ms))
+  return cache.get(ms)
+}
+
+function passages(planet,anchor,centre,radius,personal){
+  const distance=ms=>arc(centre,longitude(planet,ms))
+  const sample=ms=>arc(centre,dailyLongitude(planet,ms))
+  const noon=Math.floor(anchor/dayMs)*dayMs+dayMs/2
+  // Look beyond exits for a reversal. Stop well before a new orbit, or
+  // after a full annual retrograde season outside the window.
+  function edge(direction){
+    let outside=0
+    for(let i=1;i<=20000;i++){
+      const ms=noon+i*direction*dayMs
+      const d=Math.abs(sample(ms))
+      outside=d<=radius?0:outside+1
+      if(d>radius+30||outside>370)return ms
+    }
+    throw new Error('Unable to bracket transit')
+  }
+  const first=edge(-1), last=edge(1)
+  const windows=[]
+  let open=null
+  // Split at changes of direction so a near-station crossing is not counted
+  // as a continuous spell just because the two noon samples agree.
+  function segment(a,b,x,y){
+    if(x===y)return
+    const forward=y>x
+    const levels=personal?[-radius,0,radius]:[-radius,radius]
+    if(!forward)levels.reverse()
+    for(const level of levels){
+      if(forward?level<=x||level>y:level>=x||level<y)continue
+      const ms=crossing(a,b,t=>forward?distance(t)>=level:distance(t)<=level)
+      if(level===0){
+        if(open)open.peaks.push({ms,backwards:!forward})
+      }else if((level<0)===forward){
+        open={start:ms,peaks:[]}
+      }else if(open){
+        windows.push({...open,end:ms})
+        open=null
+      }
+    }
+  }
+  const stations=[]
+  for(let b=first+dayMs;b<last;b+=dayMs){
+    const x=sample(b-dayMs),y=sample(b),z=sample(b+dayMs)
+    if((y-x)*(z-y)<0){
+      stations.push(crossing(b-dayMs,b+dayMs,t=>movement(planet,t)*(z-y)>0))
+    }
+  }
+  let a=first,x=sample(a)
+  for(let b=first+dayMs;b<=last;b+=dayMs){
+    const y=sample(b)
+    while(stations.length && stations[0]<=b){
+      const ms=stations.shift(),d=distance(ms)
+      segment(a,ms,x,d)
+      a=ms
+      x=d
+    }
+    segment(a,b,x,y)
+    a=b
+    x=y
+  }
+  return windows
+}
+
+function transitFor(r){
+  const key=r.hit||r.source
+  if(passageCache.has(key))return passageCache.get(key)
+  const anchor=r.hit?r.ms:r.source.anchor
+  const windows=passages(r.planet,anchor,r.hit?r.target:r.z*30+15,r.hit?orbDegrees:15,!!r.hit)
+  const current=windows.find(w=>w.start<=anchor && anchor<=w.end)
+  if(!current)throw new Error('No transit around the selected date')
+  const transit={windows,current,peaks:windows.flatMap(w=>w.peaks)}
+  passageCache.set(key,transit)
+  return transit
+}
+
+function phaseFor(transit,y,m){
+  const from=Date.UTC(y,m,1),until=Date.UTC(y,m+1,1)
+  const within=ms=>ms>=from&&ms<until
+  const {windows,peaks}=transit
+  const active=windows.filter(w=>w.start<until&&w.end>from)
+  if(!active.length)return null
+  const back=windows.slice(1).some(w=>within(w.start)) ||
+    peaks.slice(1).some(peak=>peak.backwards&&within(peak.ms))
+  if(back)return returnLabel
+  const starts=active.some(w=>within(w.start)),ends=active.some(w=>within(w.end))
+  if(starts&&ends)return 'Starts & ends'
+  if(starts)return 'Starting'
+  if(ends)return 'Ending'
+  return 'Ongoing'
+}
