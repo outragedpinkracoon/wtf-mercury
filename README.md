@@ -24,3 +24,10 @@ under its MIT licence in `vendor/astronomy-engine.js`. UK locations are adapted
 from [GeoNames cities500 and admin2Codes](https://download.geonames.org/export/dump/)
 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The list was
 filtered to GB locations using Europe/London and coordinates rounded to four decimals.
+
+## Calendar checks
+
+After building, run `node test/calendar.cjs` from the project root to check
+the sign-only calendar, recurring themes and natal aspect calculations.
+Birth details are cleared after calculation. Natal degrees remain in memory
+until refresh. A sign selected manually changes the houses only.

@@ -44,8 +44,13 @@ button:disabled{opacity:.3;cursor:default}
 .good{color:var(--good)}.bad{color:var(--bad)}
 #verdict{margin-top:17px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 #verdict>div{padding:15px 17px;border-radius:12px;border-left:3px solid currentColor}
-#verdict .good{background:#183738}
-#verdict .bad{background:#422335}
+#verdict .annual{background:#211c38;border-color:#8973b4}
+#verdict .annual:only-child{grid-column:1/-1}
+#verdict .annual h2{font-size:21px}
+#verdict .annual .topicList{display:flex;flex-direction:column;gap:1px}
+#verdict .annual small{font:12px/1.5 system-ui;color:var(--muted);letter-spacing:0;text-transform:none}
+.mixed{color:var(--gold)}
+.month .mixed{background:#3c3030;border-left:3px solid var(--gold)}
 #verdict h2{font-size:clamp(22px,3vw,28px);color:inherit}
 #verdict strong{display:block;font-size:13px;margin-top:10px}
 #verdict .topicList{margin-top:7px;color:var(--ink)}

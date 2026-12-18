@@ -12,6 +12,7 @@ const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll(
 const shownEvents=()=>memories.filter(m=>person==='Both'||m.person==='Both'||m.person===person).sort((a,b)=>a.date.localeCompare(b.date))
 let person='Both',year=2025,month=null,editing=null
 
+const natal={}
 const suns={Val:0,Chris:7}
 let rising={Val:'',Chris:''}
 
@@ -75,6 +76,7 @@ $('birthForm').onsubmit=e=>{
   if(times.length>1&&!$('clock').value){checkClock();return}
   const [,lat,lon]=towns[Number($('place').value)]
   const signs=birthSigns(times[Number($('clock').value)],lat,lon)
+  natal[target]=signs.degrees
   suns[target]=signs.sun
   rising[target]=String(signs.asc)
   $(target).value=rising[target]

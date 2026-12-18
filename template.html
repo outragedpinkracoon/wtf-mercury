@@ -32,7 +32,7 @@
 </header>
 <section class="profiles" aria-labelledby="profilesTitle">
 <h2 id="profilesTitle">Who’s getting cosmically fucked?</h2>
-<p class="muted">Enter your birthday, birth time and UK birthplace to calculate your rising sign.</p>
+<p class="muted">Enter your birthday, birth time and UK birthplace to use your rising sign and natal planetary positions.</p>
 <div class="pair">
 <button id="birthVal" aria-haspopup="dialog"><span><strong class="val">Val</strong><span id="profileVal"></span></span><b>＋ Add birth details</b></button>
 <button id="birthChris" aria-haspopup="dialog"><span><strong class="chris">Chris</strong><span id="profileChris"></span></span><b>＋ Add birth details</b></button>
@@ -45,7 +45,7 @@
 <button id="add">＋ Life event</button>
 </div>
 <div id="verdict" aria-live="polite"></div>
-<div class="legend"><strong class="good">＋ Cosmic benefit</strong><strong class="bad">− Cosmic disaster</strong><span class="hint">Pick a month for the story.</span></div>
+<div class="legend"><strong class="good">＋ Support</strong><strong class="bad">− Friction</strong><strong class="mixed">± Mixed</strong><span class="hint">Pick a month for the story.</span></div>
 <div id="grid"></div>
 <button id="list">● Life events ↗</button>
 </section>
@@ -58,12 +58,14 @@
 <button id="calcVal">✦ Calculate Val’s signs</button>
 <label><span id="signsChris">Chris · Scorpio Sun</span><select id="Chris"></select></label>
 <button id="calcChris">✦ Calculate Chris’s signs</button>
-<p class="muted">Choices stay in this tab until you refresh.</p>
+<p class="muted">Refreshing clears signs you selected and all calculated positions. Changing the rising sign changes the houses only.</p>
 <h3>How it works</h3>
 <p>Astronomy Engine 2.1.19 calculates tropical positions as seen from Earth at noon UTC each day for Mercury through Pluto, excluding Earth.</p>
-<p>Each planet in a sign gets one point per day, 14 extra for entering it, 20 for reversing direction and 8 for a major whole-sign aspect. The highest score gets the month. Daily samples can pick up a change a day later than the estimated UTC date shown in the reading. Ties go to the first planet in order from the Sun.</p>
-<p>Your chosen sign starts the count of twelve life areas. Trines and sextiles get green. Squares and oppositions get red. For the same sign or no major aspect, Mercury, Venus and Jupiter get green and the rest get red.</p>
-<p>The annual summary lists the most frequent topics first. A topic can appear on both sides in different months. These are playful editorial rules, not predictions or measurements of how your year went.</p>
+<p>With birth details we look for exact angles to your natal Sun, Moon and eight planets. We check daily intervals and refine crossings to about a minute. The date is an estimate in UTC. Brief passes near a reversal can be missed.</p>
+<p>We give priority to contacts with your natal Sun through Mars, then to slower transiting planets, then to the Sun and Moon. Ties go to the earliest pass. Equally ranked support and friction in one house count as mixed.</p>
+<p>Without a natal hit we use broad sign comparisons. A direction change adds 60 points, entering a sign adds 40 (80 for Jupiter through Pluto), a major sign relationship adds 6, and each sampled day adds 1. Jupiter through Pluto stay in the background unless entering a sign.</p>
+<p>Trines and sextiles suggest support. Squares and oppositions suggest friction. Conjunctions and other combinations are mixed. These are symbolic prompts, never predictions.</p>
+<p>Only themes that feature in two or more monthly picks make the summary. The colour reflects a majority of those picks. No majority means mixed.</p>
 </dialog>
 <dialog id="birth">
 <form id="birthForm" autocomplete="off">
@@ -76,7 +78,7 @@
 <p class="muted" id="matches" aria-live="polite"></p>
 <label id="clockField" hidden>Which occurrence of this time?<select id="clock"><option value="">Choose one</option><option value="0">First, before clocks went back</option><option value="1">Second, after clocks went back</option></select></label>
 <p id="birthError" role="alert"></p>
-<p class="muted">Use the nearest listed town if yours is missing. The calculation runs offline. We clear these fields when you finish and keep only the signs until refresh.</p>
+<p class="muted">Use the nearest listed town if yours is missing. The calculation runs offline. We clear these fields when you finish and keep the calculated signs and planetary degrees in memory until refresh.</p>
 <div class="flex"><button type="button" id="cancelBirth">Cancel</button><button class="primary">Calculate signs</button></div>
 </form>
 </dialog>

@@ -12,7 +12,7 @@ end
 towns = JSON.parse(File.read('data/uk-towns.json'))
 readings = JSON.parse(File.read('data/interpretations.json'))
 planets = %w[Mercury Venus Mars Jupiter Saturn Uranus Neptune Pluto]
-areas = ['Confidence', 'Money', 'Communication', 'Home & security', 'Creativity',
+areas = ['Identity & self-expression', 'Money', 'Communication', 'Home & security', 'Creativity',
          'Workload', 'Relationships', 'Shared money', 'Travel', 'Career', 'Friendships', 'Rest']
 
 areas.product(planets).each do |area, planet|

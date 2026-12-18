@@ -17,8 +17,8 @@ function birthSigns(t,lat,lon){
   const theta=(Astronomy.SiderealTime(t)*15+lon)*rad
   const tilt=Astronomy.e_tilt(Astronomy.MakeTime(t)).tobl*rad
   const asc=(Math.atan2(Math.cos(theta),-Math.sin(theta)*Math.cos(tilt)-Math.tan(lat*rad)*Math.sin(tilt))/rad+360)%360
-  const signOf=body=>Math.floor(Astronomy.Ecliptic(Astronomy.GeoVector(body,t,true)).elon/30)
-  return {sun:signOf('Sun'),moon:signOf('Moon'),asc:Math.floor(asc/30)}
+  const degrees=Object.fromEntries(['Sun','Moon',...planets].map(body=>[body,longitude(body,+t)]))
+  return {sun:Math.floor(degrees.Sun/30),moon:Math.floor(degrees.Moon/30),asc:Math.floor(asc/30),degrees}
 }
 
 const skyCache=new Map()
@@ -47,6 +47,7 @@ function recordMotion(months,y,planet){
     const lon=longitude(planet,ms)
     samples.push({ms,lon,z:Math.floor(lon/30)})
   }
+  months.paths.push({planet,samples})
   function note(ms,z,type){
     const d=new Date(ms)
     if(d.getUTCFullYear()!==y)return
@@ -55,15 +56,13 @@ function recordMotion(months,y,planet){
   }
   for(let i=2;i<samples.length;i++){
     const a=samples[i-2],b=samples[i-1],c=samples[i]
-    const step=arc(b.lon,c.lon),turn=arc(a.lon,b.lon)*step<0
+    const step=arc(b.lon,c.lon)
     const d=new Date(c.ms)
     if(d.getUTCFullYear()===y){
       const map=months[d.getUTCMonth()],key=planet+c.z
-      if(!map.has(key))map.set(key,{planet,z:c.z,days:0,entry:false,turn:false,events:[],backwards:step<0})
+      if(!map.has(key))map.set(key,{planet,z:c.z,days:0,events:[],backwards:step<0})
       const item=map.get(key)
       item.days++
-      if(b.z!==c.z)item.entry=true
-      if(turn)item.turn=true
     }
   }
   for(let i=2;i<samples.length;i++){
@@ -83,23 +82,92 @@ function recordMotion(months,y,planet){
 function sky(y){
   if(!skyCache.has(y)){
     const months=names.map(()=>new Map())
+    months.paths=[]
     for(const planet of planets)recordMotion(months,y,planet)
     skyCache.set(y,months)
   }
   return skyCache.get(y)
 }
-function highlight(p,positions){
-  const base=rising[p]===''?suns[p]:Number(rising[p])
+// Direction of an aspect is an editorial cue, never a property of a planet.
+const aspects = [
+  [0,'conjunction','mixed'], [60,'sextile','good'], [90,'square','bad'],
+  [120,'trine','good'], [180,'opposition','bad']
+]
+const slow = new Set(['Jupiter','Saturn','Uranus','Neptune','Pluto'])
+function baseSign(p){
+  return rising[p]==='' ? suns[p] : Number(rising[p])
+}
+
+// Find actual passes rather than re-awarding points for every day inside a sign.
+// All target angles are multiples of 30°. The daily step is well under 15°.
+function natalPasses(y,chart){
+  const months=names.map(()=>[])
+  for(const {planet,samples} of sky(y).paths){
+    for(let i=1;i<samples.length;i++){
+      const a=samples[i-1], b=samples[i]
+      const step=arc(a.lon,b.lon)
+      for(const [body,degree] of Object.entries(chart)){
+        const offset=30*Math.round(arc(degree,a.lon)/30)
+        const aspect=aspects.find(([angle])=>angle===Math.abs(offset))
+        if(!aspect)continue
+        const target=(degree+offset+360)%360
+        const distance=arc(a.lon,target)
+        if(!step || distance/step<0 || distance/step>=1)continue
+        const ms=crossing(a.ms,b.ms,t=>arc(target,longitude(planet,t))*step>=0)
+        const date=new Date(ms)
+        if(date.getUTCFullYear()!==y)continue
+        const [angle,relation,tone]=aspect
+        const personal=['Sun','Moon','Mercury','Venus','Mars'].includes(body)
+        // Personal targets first, then less frequent passes. No bonus for red.
+        const score=(personal?20:0)+(slow.has(planet)?10:0)+(['Sun','Moon'].includes(body)?3:0)
+        months[date.getUTCMonth()].push({planet,body,degree,target,angle,relation,tone,
+          score,ms,z:Math.floor(target/30),backwards:step<0})
+      }
+    }
+  }
+  return months
+}
+
+function highlight(p,positions,passes=[]){
+  const base=baseSign(p)
+  if(passes.length){
+    const ranked=[...passes].sort((a,b)=>b.score-a.score||a.ms-b.ms)
+    const hit=ranked[0]
+    const area=(hit.z-base+12)%12
+    const counter=ranked.find(h=>h.z===hit.z && h.score===hit.score && hit.tone!=='mixed' && h.tone!=='mixed' && h.tone!==hit.tone)
+    const item=positions.get(hit.planet+hit.z)
+    return {...hit,area,events:item?.events||[],hit,counter,
+      tone:counter?'mixed':hit.tone}
+  }
+
+  // Sign-only mode. A station in a slow planet's long stay is background.
   let best
   for(const item of positions.values()){
-    const {planet,z,days,entry,turn}=item
+    const {planet,z,days,events}=item
     const area=(z-base+12)%12
     const angle=Math.min(area,12-area)
     const relation=['same sign',null,'sextile','square','trine',null,'opposition'][angle]
-    const tone=angle===0||!relation?(['Mercury','Venus','Jupiter'].includes(planet)?'good':'bad'):
-      (angle===2||angle===4?'good':'bad')
-    const score=days+14*entry+20*turn+8*Boolean(relation)
-    if(!best||score>best.score)best={...item,score,area,relation,tone}
+    const tone=angle===2||angle===4?'good':angle===3||angle===6?'bad':'mixed'
+    const ingress=events.some(e=>e.type==='enters'||e.type==='backs into')
+    const turn=events.some(e=>e.type.startsWith('turns'))
+    if(slow.has(planet)&&!ingress)continue
+    const entryPoints=ingress?(slow.has(planet)?80:40):0
+    const score=(turn?60:0)+entryPoints+(relation?6:0)+days
+    if(!best||score>best.score)best={...item,area,relation,tone,score,entryPoints,turn}
   }
   return best
+}
+
+// Keep derived personal data in memory only. Replacing a chart releases its cache.
+const passCache=new WeakMap()
+function picks(p,y){
+  const chart=natal[p]
+  let hits
+  if(chart){
+    if(!passCache.has(chart))passCache.set(chart,new Map())
+    const cache=passCache.get(chart)
+    if(!cache.has(y))cache.set(y,natalPasses(y,chart))
+    hits=cache.get(y)
+  }
+  return sky(y).map((positions,i)=>highlight(p,positions,hits?.[i]))
 }
