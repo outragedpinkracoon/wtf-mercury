@@ -38,6 +38,7 @@ scripts = [
   File.read('js/calculations.js'),
   File.read('js/transits.js'),
   File.read('js/app.js'),
+  File.read('js/gantt.js'),
   File.read('js/timeline.js')
 ]
 

@@ -198,6 +198,7 @@ for(const p of Object.keys(suns)){
   $('profile'+p).textContent=zodiac[suns[p]]+' Sun'+(rising[p]===''?'':' · '+zodiac[rising[p]]+' rising')+(natal[p]?' · Natal aspects':' · Sign only')
 }
 results=Object.fromEntries(Object.keys(suns).map(p=>[p,picks(p,year)]))
+if(timelineOpen)renderGantt()
 renderVerdict()
 $('yearText').textContent=year
 $('prev').disabled=year===1900
@@ -224,6 +225,8 @@ const row=document.querySelector('.when[aria-expanded=true]')
 if(row&&row.getBoundingClientRect().bottom+340>innerHeight)row.scrollIntoView({block:'start'})
 }
 function viewEvent(m){
+timelineOpen=false
+setViewVisibility()
 year=Number(m.date.slice(0,4));month=Number(m.date.slice(5,7))-1
 render();document.querySelector('.when[aria-expanded=true]').scrollIntoView({block:'start'})
 }

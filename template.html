@@ -39,14 +39,19 @@
 </div>
 </section>
 <section aria-label="Shared timeline">
+<div class="controls" id="views" aria-label="View" role="group">
+<button id="calendarTab" aria-pressed="true">Calendar</button><button id="timelineTab" aria-pressed="false">Timeline</button>
+</div>
 <div class="tools">
 <div id="year"><button id="prev" aria-label="Previous year">‹</button><span id="yearText"></span><button id="next" aria-label="Next year">›</button></div>
 <div class="controls" id="people"><button data-person="Both">Both of us</button><button data-person="Val"><span class="val">●</span> Val</button><button data-person="Chris"><span class="chris">●</span> Chris</button></div>
 <button id="add">＋ Life event</button>
 </div>
+<div id="gantt" hidden></div>
+<div id="calendarView">
 <div id="verdict" aria-live="polite"></div>
 <div class="legend"><strong class="good">＋ Support</strong><strong class="mixed">± Mixed</strong><strong class="bad">− Friction</strong><span class="hint">Pick a month for the reading.</span></div>
-<div id="grid"></div>
+<div id="grid"></div></div>
 <button id="list">● Life events ↗</button>
 </section>
 <footer>Planet positions calculated offline with Astronomy Engine. Colours and stories are symbolic interpretations. <button id="method">How it works</button><br>UK towns adapted from <a href="https://www.geonames.org/" rel="noreferrer">GeoNames</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a></footer>
