@@ -44,7 +44,7 @@ describe('Shared timeline',()=>{
     expect(rows[0].querySelector('.gMeaning').textContent).to.equal(timelineMeanings.Relationships.Affection.bad)
     expect(rows[0].querySelector('.gMeaning').textContent).to.include('taken for granted')
     expect(rows[0].querySelector('.visitInfo:not([hidden])').textContent).to.include('Back 25 Oct 2026')
-    expect(rows[0].textContent).not.to.include(reading('Val',7))
+    expect(rows[0].querySelectorAll('.gMeaning')).to.have.length(1)
   })
   it('explains Saturn’s two visits to Pisces separately and shows the final exit',()=>{
     year=2025
@@ -119,7 +119,7 @@ describe('Shared timeline',()=>{
       expect(row.querySelectorAll('.returning')).to.have.length(2)
       expect(parseFloat(bands[0].style.left)+parseFloat(bands[0].style.width)).to.be.below(parseFloat(bands[1].style.left))
       bands[1].click()
-      const topic=readings.Creativity.Mercury.label
+      const topic=subtopics.Creativity.Mercury
       expect(row.querySelector('.gMeaning').textContent).to.equal(timelineMeanings.Creativity[topic][tone])
       const shown=row.querySelector('.visitInfo:not([hidden])').textContent
       expect(shown).to.include(tone==='bad'?returnLabel:'Back again').and.include('Peak').and.include('Final exit')

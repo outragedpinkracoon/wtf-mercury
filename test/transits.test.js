@@ -92,7 +92,7 @@ describe('Overlapping influences',()=>{
   it('shows the interpretation immediately and expands the timeline on request',()=>{
     const panel=document.querySelector('.personStory')
     expect(panel.querySelector('.otherInfluences')).to.equal(null)
-    expect(panel.querySelector('summary .themeLine').textContent).to.equal(reading('Val',10))
+    expect(panel.querySelector('summary .themeLine').textContent).to.equal(reading(results.Val[10]).meaning)
     expect(panel.querySelector('.placement').textContent).to.include('Mercury')
     const details=panel.querySelector('details')
     details.querySelector('summary').click()
@@ -107,7 +107,7 @@ describe('Overlapping influences',()=>{
     expect(panel.querySelector('.placement').textContent).to.include('Jupiter enters Cancer')
     expect(panel.querySelector('.mainDates').open).to.be.false
     expect(panel.querySelector('summary .themeLine').textContent)
-      .to.include('More space or responsibility can bring more upkeep than expected.')
+      .to.equal(timelineMeanings['Home & security']['Putting down roots'].bad)
   })
   it('keeps charts closed and one headline per person',()=>{
     expect(document.querySelectorAll('.personStory .mainDates')).to.have.length(2)

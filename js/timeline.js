@@ -7,17 +7,10 @@ const houses=['first','second','third','fourth','fifth','sixth','seventh','eight
 const verbs={trine:'trines',square:'squares',opposition:'opposes',sextile:'sextiles',conjunction:'meets'}
 
 let results
-// Returning to a sign takes precedence over a later station in that month.
-// A short visit can include an entry AND an exit. Its opening still matters.
-function signPhase(r,same){
-  const has=type=>r.events.some(e=>e.type===type)
-  if(has('backs into'))return 'return'
-  if(has('turns retrograde in'))return 'retrograde'
-  if(has('turns direct in'))return 'direct'
-  if(has('enters'))return 'entry'
-  if(has('leaves'))return 'exit'
-  if(r.backwards)return 'retrograde'
-  return same?'continuing':'entry'
+function reading(r){
+  const area=areas[r.area]
+  const topic=subtopics[area][r.planet]
+  return {label:escapeText(topic),meaning:escapeText(timelineMeanings[area][topic][r.tone])}
 }
 
 function placement(p,r){
@@ -37,57 +30,6 @@ function placement(p,r){
   return rising[p]===''?position:position+' · '+houses[area]+' house'
 }
 
-// Replay the year's contacts so opening months in a different order
-// never changes the wording. Prefer an unused pairing and a fresh ending.
-function natalReading(months,i,lastEnding){
-  const used=new Set()
-  let line
-  for(const r of months.slice(0,i+1)){
-    if(!r.hit){lastEnding=null;continue}
-    const copy=readings[areas[r.area]][r.planet]
-    const target=natalThemes[r.body]
-    const later='later'+r.tone[0].toUpperCase()+r.tone.slice(1)
-    const themes=[copy.opening,copy.followUp]
-    const endings=[target[r.tone],target[later]]
-    // Use the motion at exact contact, not a station elsewhere in the month.
-    if(r.backwards){themes.reverse();endings.reverse()}
-    if(endings[0]===lastEnding)endings.reverse()
-    const options=endings.flatMap(end=>themes.map(theme=>({end,text:theme+' '+end})))
-    const choice=options.find(option=>!used.has(option.text))||options[0]
-    lastEnding=choice.end
-    line=choice.text
-    used.add(line)
-  }
-  return {line,lastEnding}
-}
-
-function reading(p,i){
-  const r=results[p][i]
-  if(r.hit){
-    const january=results[p][0]
-    let ending
-    if(january.hit){
-      const previous=picks(p,year-1)
-      const december=previous[11]
-      if(december.body===january.body && december.tone===january.tone)
-        ending=natalReading(previous,11).lastEnding
-    }
-    return natalReading(results[p],i,ending).line
-  }
-  const prev=i?results[p][i-1]:picks(p,year-1)[11]
-  const same=prev.area===r.area && prev.planet===r.planet
-  const earlier=results[p].slice(0,i)
-  const copy=readings[areas[r.area]][r.planet]
-  const phase=signPhase(r,same)
-  const again=earlier.some(h=>!h.hit&&h.planet===r.planet&&h.z===r.z&&signPhase(h,false)===phase)
-  if(phase==='return')return copy.review
-  if(phase==='retrograde')return (again?copy.followUp:copy.opening)+' '+copy.review
-  if(phase==='direct')return (again?copy.opening:copy.followUp)+' '+copy.direct
-  if(phase==='exit')return copy.direct
-  const theme=phase==='continuing'||again?copy.followUp:copy.opening
-  const emphasis=r.tone==='mixed'?copy.good+' '+copy.bad:copy[r.tone]
-  return theme+' '+emphasis
-}
 const current=()=>year+'-'+String((month??0)+1).padStart(2,'0')+'-01'
 const inMonth=i=>shownEvents().filter(m=>m.date.startsWith(String(year))&&Number(m.date.slice(5,7))===i+1)
 const people=()=>person==='Both'?['Val','Chris']:[person]
@@ -130,18 +72,16 @@ function shortDate(ms){
   const d=new Date(ms)
   return d.getUTCFullYear()===year?d.getUTCDate()+' '+names[d.getUTCMonth()].slice(0,3):dateLabel.format(ms)
 }
-function subtopic(r){
-  return escapeText(readings[areas[r.area]][r.planet].label)
-}
 function story(p,i){
   const r=results[p][i]
+  const {label,meaning}=reading(r)
   const t=transitFor(r)
   return `<div class="personStory">
     <details class="mainDates"><summary>
       <span class="personName ${p.toLowerCase()}">${p}</span>
-      <span class="mainTopic ${r.tone}">${sign(r.tone)} ${subtopic(r)}</span>
+      <span class="mainTopic ${r.tone}">${sign(r.tone)} ${label}</span>
       <span class="placement">${escapeText(placement(p,r))}</span>
-      <span class="themeLine">${escapeText(reading(p,i))}</span>
+      <span class="themeLine">${meaning}</span>
       <span class="openReading">Until ${shortDate(t.current.end)} <span class="readMore">Show timeline</span><span class="readLess">Hide timeline</span></span>
     </summary>
       ${timing(r,i)}

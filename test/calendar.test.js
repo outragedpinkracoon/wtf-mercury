@@ -69,7 +69,7 @@ describe('Calendar rules',()=>{
         expect(r.hit).to.exist
         expect(new Date(r.ms).getUTCMonth()).to.equal(i)
         expect(Math.abs(arc(longitude(r.planet,r.ms),r.degree))).to.be.closeTo(r.angle,0.002)
-        expect(reading('Val',i)).not.to.include('undefined')
+        expect(reading(r).meaning).not.to.include('undefined')
         expect(evidence('Val',i)).to.include('natal '+r.body)
       }
     }
@@ -81,39 +81,31 @@ describe('Calendar rules',()=>{
     expect([sep.area,oct.area]).to.eql([6,6])
     expect(placement('Val',sep)).to.equal('Mercury enters Libra')
     expect(placement('Val',oct)).to.equal('Mercury returns to Libra in retrograde and turns direct')
-    expect(reading('Val',8)).to.include(readings.Relationships.Mercury.bad)
-    expect(reading('Val',9)).to.equal(readings.Relationships.Mercury.review)
+    expect(reading(sep).meaning).to.equal(timelineMeanings.Relationships.Understanding.bad)
+    expect(reading(oct).meaning).to.equal(reading(sep).meaning)
   })
-  function checkVariety(){
-    let last
-    for(year=2025;year<=2038;year++){
-      results.Val=picks('Val',year)
-      const seen=new Set()
-      for(let i=0;i<12;i++){
-        const line=reading('Val',i)
-        const end=line.split('. ').pop()
-        expect(end,year+' month '+(i+1)).not.to.equal(last)
-        expect(seen.has(line),year+' '+line).to.be.false
-        seen.add(line)
-        last=end
+  for(const personal of [false,true]){
+    it('matches calendar and timeline explanations for '+(personal?'natal contacts':'sign visits'),()=>{
+      person='Val'
+      if(personal)natal.Val=birthSigns(new Date(0),52,0).degrees
+      year=2026
+      render()
+      for(const [i,r] of results.Val.entries()){
+        const panel=document.createElement('div')
+        panel.innerHTML=story('Val',i)
+        const expected=timelineMeanings[areas[r.area]][subtopics[areas[r.area]][r.planet]][r.tone]
+        expect(panel.querySelector('.themeLine').textContent).to.equal(expected)
+        const saved=results.Val
+        try{
+          results.Val=[r]
+          renderGantt()
+          expect($('gantt').querySelector('.gMeaning').textContent).to.equal(expected)
+        }finally{
+          results.Val=saved
+        }
       }
-    }
+    })
   }
-  it('varies sign readings within each year and across adjacent months',function(){
-    this.timeout(15000)
-    for(let sign=0;sign<12;sign++){
-      rising.Val=String(sign)
-      checkVariety()
-    }
-  })
-  it('varies natal contacts even when they repeat across the year boundary',function(){
-    this.timeout(15000)
-    for(let j=0;j<3;j++){
-      rising.Val=String(j)
-      natal.Val=birthSigns(new Date(Date.UTC(1970+j*10,0,1)),52,0).degrees
-      checkVariety()
-    }
-  })
   afterEach(()=>{
     delete natal.Val
     rising.Val=''

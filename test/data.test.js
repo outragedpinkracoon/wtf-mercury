@@ -19,25 +19,22 @@ describe('Places and readings',()=>{
     expect($('place').options.length).to.equal(0)
   })
   for(const [area,topic] of areas.entries()){
-    it(topic+' · covers every planet, tone and follow-up',()=>{
-      const saved=results.Val
+    it(topic+' · covers every planet and tone',()=>{
       try{
         for(const planet of planets){
           const pick={planet,area,z:area,events:[],tone:'good'}
-          results.Val=[{area:-1},pick,pick]
-          const copy=readings[topic][planet]
-          expect(reading('Val',1)).to.equal(copy.opening+' '+copy.good)
-          pick.tone='bad'
-          expect(reading('Val',2)).to.equal(copy.followUp+' '+copy.bad)
-          pick.tone='mixed'
-          expect(reading('Val',1)).to.equal(copy.opening+' '+copy.good+' '+copy.bad)
+          const label=subtopics[topic][planet]
+          for(const tone of ['good','bad','mixed']){
+            const expected=timelineMeanings[topic][label][tone]
+            expect(expected).to.be.a('string').and.not.empty
+            expect(reading({...pick,tone})).to.eql({label:escapeText(label),meaning:escapeText(expected)})
+          }
           rising.Val=''
           expect(placement('Val',pick)).not.to.include('house')
           rising.Val='0'
           expect(placement('Val',pick)).to.include('house')
         }
       }finally{
-        results.Val=saved
         rising.Val=''
       }
     })
