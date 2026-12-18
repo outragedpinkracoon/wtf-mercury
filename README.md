@@ -8,6 +8,9 @@ The generated file works offline and is ignored by Git. Edit the sources below.
 - `css/style.css` controls the appearance.
 - `data/interpretations.json` groups readings by topic and planet. Edit
   `opening` for the first or retrograde reading and `followUp` for the next phase.
+  Use `good` and `bad` for possible ease and friction. Mixed readings show both.
+  Keep the themes specific and the circumstances open. Avoid assuming events,
+  relationships or employment, and leave out instructions and homework.
 - `data/uk-towns.json` contains town and district names, latitude and longitude.
 - `js/calculations.js` calculates UK birth times, signs and transit scores.
 - `js/app.js` handles settings, town search and the birth form.
@@ -27,7 +30,22 @@ filtered to GB locations using Europe/London and coordinates rounded to four dec
 
 ## Calendar checks
 
-After building, run `node test/calendar.cjs` from the project root to check
-the sign-only calendar, recurring themes and natal aspect calculations.
-Birth details are cleared after calculation. Natal degrees remain in memory
-until refresh. A sign selected manually changes the houses only.
+Run `ruby build.rb` and open `tests.html` in your browser. On macOS:
+
+```sh
+ruby build.rb
+open tests.html
+```
+
+The report lists passing and failing checks. Click a test title to see its code.
+Refresh after editing JS or tests. Rebuild after changing the template or data.
+The build generates a local fixture in `test/fixture.js` using the same markup
+and data as the calendar. The test page runs the real JS against that fixture.
+
+- `test/calculations.test.js` covers UK time changes and planetary positions.
+- `test/calendar.test.js` checks scoring, summaries, filters and natal aspects.
+- `test/data.test.js` checks towns, form clearing and the interpretation library.
+
+The test page uses local browser builds of Mocha 10.8.2 and Chai 4.5.0.
+Chai 4 exposes the global used by these scripts. Licences are in `vendor/`.
+These test libraries are excluded from the standalone calendar.

@@ -1,62 +1,42 @@
 const planetStyle={Mercury:'a conversation',Venus:'a closer connection',Mars:'a burst of energy',Jupiter:'a bigger opportunity',Saturn:'a firm boundary',Uranus:'a sudden change',Neptune:'a new vision',Pluto:'a shift in power'}
 
 const bodyTheme={Sun:'your sense of self',Moon:'your emotional needs',Mercury:'how you communicate',Venus:'what you value',Mars:'your drive',Jupiter:'your ambitions',Saturn:'your responsibilities',Uranus:'your independence',Neptune:'your imagination',Pluto:'your need for control'}
-const focus=[
-  ['Try out a side of yourself you rarely show.','Whose expectations are you trying to live up to?','A new role might feel exciting and a bit bloody awkward at first.'],
-  ['Take another look at a skill you could charge for.','Which regular cost is squeezing out the things you enjoy?','A treat can be worth it and still need a spending limit.'],
-  ['Say the thing you’ve been rehearsing in the shower.','Check what was actually agreed before firing off that email.','An honest conversation can clear the air and stir things up.'],
-  ['Make one corner of the place feel properly yours.','Which household responsibility is taking more time than you have?','Changing your space can bring relief and a mountain of admin.'],
-  ['Give the weird idea an afternoon to get somewhere.','What would you make if your inner critic took a day off?','Try a rough draft before committing to the whole project.'],
-  ['Try a shortcut that gives you your lunch break back.','Which “quick favour” has become a second bloody job?','A new routine might save time once you’ve learnt the ropes.'],
-  ['Tell someone what’s working between you.','Where could a one-to-one agreement use clearer boundaries?','A compromise can work for both people and still need tweaking.'],
-  ['Compare notes on a shared goal worth saving for.','Are you both clear about who’s paying for what?','Pooling resources can help if everyone has a say.'],
-  ['Give that long-postponed trip an actual date.','Check the small print before committing to an itinerary.','Leave room for a detour and a change of plan.'],
-  ['Put your name forward for something a little bigger.','Does the extra responsibility come with any actual authority?','A new opportunity might be worth a few awkward questions.'],
-  ['Make a plan with someone who gets your particular brand of weird.','Which group obligations have quietly stopped being fun?','A changing social circle can feel lonely and liberating.'],
-  ['Claim an evening for doing absolutely sod all.','Who keeps getting first dibs on your downtime?','An empty diary can feel strange before it feels restful.']
-]
 const symbols={good:'+',bad:'−',mixed:'±'}
 const labels={good:'Support',bad:'Friction',mixed:'Mixed'}
-function personalLine(r,previous){
-  const {planet,z,area,body,relation,tone}=r
-  const same=previous.area===area
-  const action={trine:'trines',square:'squares',opposition:'opposes',sextile:'sextiles',conjunction:'meets'}[relation]
-  const lead=planet+' in '+zodiac[z]+' '+action+' your natal '+body+'. '
-  const line=focus[area][{good:0,bad:1,mixed:2}[tone]]
-  const {opening,followUp}=readings[areas[area]][planet]
-  // The original house copy has a sign-based slant. Only reuse it when
-  // it fits the aspect, otherwise keep the question open.
-  const natural=[2,4,8,10].includes(area)?'good':[3,6,9].includes(area)?'bad':'mixed'
-  if(tone===natural && (tone!=='mixed'||area===0))return lead+(same?followUp:opening)
-  return lead+line
-}
+const houses=['first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth','eleventh','twelfth']
+const verbs={trine:'trines',square:'squares',opposition:'opposes',sextile:'sextiles',conjunction:'meets'}
 
 let results
+function placement(p,r){
+  const {planet,z,area,events,hit}=r
+  const turn=events.find(e=>e.type.startsWith('turns'))
+  const event=turn||events.find(e=>e.type!=='leaves')||events[0]
+  const position=hit?planet+' in '+zodiac[z]+' '+verbs[r.relation]+' your natal '+r.body:
+    planet+' '+(event?.type||(r.backwards?'retrograde in':'in'))+' '+zodiac[z]
+  // A Sun sign alone cannot establish an ascendant or a natal house.
+  return rising[p]===''?position:position+' · '+houses[area]+' house'
+}
 function reading(p,i){
   const r=results[p][i]
-  const prev=i?results[p][i-1]:picks(p,year-1)[11]
-  if(r.hit)return personalLine(r,prev)
-  const {planet,z,area,events}=r
-  const repeat=prev.area===area
-  const same=repeat&&prev.planet===planet
-  const turn=events.find(e=>e.type.startsWith('turns'))
-  const action=turn||events.find(e=>e.type!=='leaves')||events[0]
-  let lead=planet+' '+(action?action.type:r.backwards?'is retrograde in':same?'is still in':'is in')+' '+zodiac[z]
-  if(repeat&&!same)lead=areas[area]+' again. '+lead
-  const {opening,followUp}=readings[areas[area]][planet]
-  const revisiting=action?.type==='turns retrograde in'||action?.type==='backs into'
-  const developing=action?.type==='turns direct in'||action?.type==='leaves'||same
-  const line=developing&&!revisiting?followUp:opening
-  return lead+'. '+(r.tone==='mixed'&&area!==0?focus[area][2]:line)
+  const previous=i?results[p][i-1]:picks(p,year-1)[11]
+  const same=previous.area===r.area && previous.planet===r.planet
+  const turn=r.events.find(e=>e.type.startsWith('turns'))
+  const movesOn=turn?turn.type==='turns direct in':
+    same||r.events.some(e=>e.type==='leaves')
+  const copy=readings[areas[r.area]][r.planet]
+  const themes=movesOn?copy.followUp:copy.opening
+  const emphasis=r.tone==='mixed'?copy.good+' '+copy.bad:copy[r.tone]
+  return themes+' '+emphasis
 }
 const current=()=>year+'-'+String((month??0)+1).padStart(2,'0')+'-01'
 const inMonth=i=>shownEvents().filter(m=>m.date.startsWith(String(year))&&Number(m.date.slice(5,7))===i+1)
 const people=()=>person==='Both'?['Val','Chris']:[person]
 const sign=t=>symbols[t]
 function story(p,i){
-const {tone}=results[p][i]
-const summary=reading(p,i)
-return `<div><strong class="${tone}">${sign(tone)} ${p}</strong><p>${escapeText(summary)}</p></div>`
+  const r=results[p][i]
+  return `<div><strong class="${r.tone}">${sign(r.tone)} ${p} · ${escapeText(areas[r.area])}</strong>
+    <div class="placement">${escapeText(placement(p,r))}</div>
+    <p>${escapeText(reading(p,i))}</p></div>`
 }
 function aspectText(h){
   const d=new Date(h.ms)

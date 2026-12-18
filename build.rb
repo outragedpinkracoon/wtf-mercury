@@ -16,7 +16,7 @@ areas = ['Identity & self-expression', 'Money', 'Communication', 'Home & securit
          'Workload', 'Relationships', 'Shared money', 'Travel', 'Career', 'Friendships', 'Rest']
 
 areas.product(planets).each do |area, planet|
-  %w[opening followUp].each do |field|
+  %w[opening followUp good bad].each do |field|
     line = readings.dig(area, planet, field)
     abort "Missing #{field} for #{area} / #{planet}" unless line.is_a?(String) && !line.strip.empty?
   end
@@ -51,3 +51,12 @@ Tempfile.create(['.build-', '.html'], '.') do |file|
   File.rename(file.path, 'index.html')
 end
 puts "Built index.html (#{towns.size} towns, #{areas.size * planets.size} reading pairs)"
+
+# Local files cannot reliably fetch JSON. Supply the same page elements and
+# data to tests.html, which loads the actual JS sources directly.
+markup = html.split('<body>', 2).last.split('<script>', 2).first
+File.write('test/fixture.js', <<~JS)
+  document.getElementById('fixture').innerHTML = #{inline_json(markup)};
+  #{scripts[1]}
+JS
+puts 'Built test/fixture.js for tests.html'

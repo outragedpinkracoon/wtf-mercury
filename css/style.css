@@ -113,3 +113,4 @@ footer a{color:var(--gold)}
 .profiles strong{font:20px Georgia}
 .profiles span{display:block;color:var(--muted);font-size:13px}
 .profiles b{color:var(--gold);font-weight:500}
+.reading .placement{font:19px/1.35 Georgia;color:var(--ink);margin:6px 0}

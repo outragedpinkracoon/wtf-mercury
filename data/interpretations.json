@@ -1,410 +1,602 @@
 {
   "Identity & self-expression": {
     "Mercury": {
-      "opening": "That idea you keep prefacing with “this might be stupid” deserves another hearing.",
-      "followUp": "Try pitching the idea without the three-minute apology."
+      "opening": "Self-image and the words you use to describe yourself.",
+      "followUp": "How much of yourself you choose to share.",
+      "good": "It may feel easier to speak in your own voice.",
+      "bad": "Other people’s labels can be bloody hard to shake."
     },
     "Venus": {
-      "opening": "Which bits of your style would you keep if nobody else got a vote?",
-      "followUp": "Wear the thing you love on a perfectly ordinary Tuesday."
+      "opening": "Personal style, attraction and self-acceptance.",
+      "followUp": "The difference between feeling liked and feeling comfortable in your skin.",
+      "good": "There’s room to enjoy what makes you distinctive.",
+      "bad": "Approval can start to feel like a measure of your worth."
     },
     "Mars": {
-      "opening": "Having to prove yourself can turn a tiny challenge into a bloody endurance test.",
-      "followUp": "Pick one thing worth standing your ground over. Let the rest go."
+      "opening": "Independence, physical energy and self-assertion.",
+      "followUp": "The urge to act on your own terms.",
+      "good": "You may feel bolder about taking up space.",
+      "bad": "Having to prove yourself can get exhausting."
     },
     "Jupiter": {
-      "opening": "An old ambition might be more within reach than you remember.",
-      "followUp": "Put your name forward. Let somebody else fret about the shortlist."
+      "opening": "Self-belief and a broader sense of what’s possible.",
+      "followUp": "Ambition and the freedom to change your mind.",
+      "good": "An unfamiliar side of yourself might feel worth exploring.",
+      "bad": "Big expectations can leave little room for doubt."
     },
     "Saturn": {
-      "opening": "A skill you’ve worked bloody hard at might deserve a bigger place in how you see yourself.",
-      "followUp": "Count what you’ve actually learnt before declaring yourself a fraud."
+      "opening": "Self-respect, discipline and the standards you live by.",
+      "followUp": "The kind of person you’re becoming through practice.",
+      "good": "Confidence can grow from hard-won experience.",
+      "bad": "Self-criticism may drown out any sense of progress."
     },
     "Uranus": {
-      "opening": "An identity you once loved might be starting to itch.",
-      "followUp": "Try dropping one label you’ve outgrown and see what fits instead."
+      "opening": "Individuality and the need to break out of familiar roles.",
+      "followUp": "Freedom to experiment with how you present yourself.",
+      "good": "You may feel less obliged to fit anyone’s idea of you.",
+      "bad": "Even familiar labels can feel uncomfortably tight."
     },
     "Neptune": {
-      "opening": "Try imagining who you’d be without the job title or the family role. What feels freeing, and what feels a bit wobbly?",
-      "followUp": "Give yourself a day to decide what you want before asking the group chat."
+      "opening": "Imagination, sensitivity and a more fluid sense of identity.",
+      "followUp": "Where your own wishes end and other people’s expectations begin.",
+      "good": "You might see possibilities beyond the roles you know.",
+      "bad": "It can be hard to tell which expectations are actually yours."
     },
     "Pluto": {
-      "opening": "Who gets to decide which version of you is acceptable?",
-      "followUp": "Notice where you still ask permission to take up space."
+      "opening": "Personal power and the parts of yourself you tend to hide.",
+      "followUp": "Who gets a say in how you define yourself.",
+      "good": "Old assumptions about who you are may loosen their grip.",
+      "bad": "Being seen clearly can feel surprisingly exposing."
     }
   },
   "Money": {
     "Mercury": {
-      "opening": "There might be a forgotten refund or an invoice worth chasing.",
-      "followUp": "Send the polite little “just following up” email. Again, if necessary."
+      "opening": "Prices, priorities and the value of your time.",
+      "followUp": "The detail behind everyday financial decisions.",
+      "good": "It may be easier to put a figure on what matters.",
+      "bad": "Too many moving parts can make the sums feel slippery."
     },
     "Venus": {
-      "opening": "Which little luxuries actually earn their place in your budget?",
-      "followUp": "Enjoy the treat you genuinely love. The rest can stay in the basket."
+      "opening": "Comfort, pleasure and what feels worth paying for.",
+      "followUp": "The pull of quality, beauty and convenience.",
+      "good": "You may get clearer about what brings lasting satisfaction.",
+      "bad": "Wanting something and valuing it can get hopelessly tangled."
     },
     "Mars": {
-      "opening": "An urgent purchase could eat the money you’d earmarked for something fun.",
-      "followUp": "Check which expenses really need sorting today."
+      "opening": "Earning power, spending impulses and financial independence.",
+      "followUp": "The drive to make your own decisions about resources.",
+      "good": "You may feel more willing to ask for your fair share.",
+      "bad": "Pressure to act quickly can make costs harder to judge."
     },
     "Jupiter": {
-      "opening": "A skill you take for granted might be worth more than you think.",
-      "followUp": "Find out what other people charge for the work you do."
+      "opening": "Material security and the urge to expand your options.",
+      "followUp": "How much feels like enough.",
+      "good": "You may notice resources you’ve been undervaluing.",
+      "bad": "Optimism can stretch a budget further than the bloody numbers allow."
     },
     "Saturn": {
-      "opening": "Fixed costs might be squeezing the life out of your fun money.",
-      "followUp": "Which regular payment is still earning its keep?"
+      "opening": "Financial limits, commitments and long-term security.",
+      "followUp": "The cost of keeping things steady.",
+      "good": "Clearer priorities can make restrictions easier to manage.",
+      "bad": "Fixed costs may feel particularly heavy."
     },
     "Uranus": {
-      "opening": "An unpredictable income or surprise expense could make budgeting a pain in the arse.",
-      "followUp": "Look for the bit of your budget with enough wiggle room for a surprise."
+      "opening": "Financial freedom and changing material needs.",
+      "followUp": "The trade-off between flexibility and predictability.",
+      "good": "An unconventional use of resources might make more sense.",
+      "bad": "Uncertainty about costs or income can be unsettling."
     },
     "Neptune": {
-      "opening": "Free trials and tiny recurring charges can get remarkably expensive.",
-      "followUp": "See which mystery payments have quietly made themselves at home."
+      "opening": "Generosity, ideals and the emotional meaning of money.",
+      "followUp": "The gap between what something promises and what it’s worth.",
+      "good": "Your spending priorities may come closer to your values.",
+      "bad": "Hidden costs and fuzzy estimates can be a pain in the arse."
     },
     "Pluto": {
-      "opening": "What would you be afraid to lose if your income changed?",
-      "followUp": "Separate the cost of feeling secure from the cost of keeping up appearances."
+      "opening": "Ownership, scarcity and control over resources.",
+      "followUp": "The link between money and personal autonomy.",
+      "good": "You may feel more able to define security for yourself.",
+      "bad": "Fear of losing control can give money disproportionate weight."
     }
   },
   "Communication": {
     "Mercury": {
-      "opening": "That message in drafts might already say exactly what you mean.",
-      "followUp": "You’ve rewritten it enough. Send the bloody message."
+      "opening": "Curiosity, language and the exchange of ideas.",
+      "followUp": "How your meaning comes across to others.",
+      "good": "Complex thoughts may be easier to put into words.",
+      "bad": "Mental overload can make even simple exchanges feel like hard work."
     },
     "Venus": {
-      "opening": "A little warmth could take the sting out of an awkward conversation.",
-      "followUp": "Start with something you genuinely appreciate about the other person."
+      "opening": "Diplomacy, tone and finding common ground.",
+      "followUp": "How affection or appreciation comes across.",
+      "good": "There may be more ease in saying something delicate.",
+      "bad": "Keeping things pleasant can get in the way of being clear."
     },
     "Mars": {
-      "opening": "There’s a useful point buried in that gloriously furious first draft.",
-      "followUp": "Lead with the point. Save the colourful adjectives for your mates."
+      "opening": "Assertiveness, mental energy and speaking your mind.",
+      "followUp": "The courage to disagree and the pace of your thinking.",
+      "good": "Less inclination to put up with bullshit.",
+      "bad": "Impatience can make it difficult to hear another point of view."
     },
     "Jupiter": {
-      "opening": "A bigger audience might actually enjoy that niche obsession of yours.",
-      "followUp": "Explain it to a newcomer. You might be a bloody good teacher."
+      "opening": "Learning, lively debate and wider perspectives.",
+      "followUp": "How you explain what you believe.",
+      "good": "Big ideas may be easier to share.",
+      "bad": "Enthusiasm can leave precious little space for detail."
     },
     "Saturn": {
-      "opening": "Putting it in writing could clear up who agreed to what.",
-      "followUp": "Turn that rambling discussion into three decisions and a date."
+      "opening": "Careful wording, concentration and serious conversations.",
+      "followUp": "The weight of promises and the limits of what can be said.",
+      "good": "It may feel easier to hold a clear line of thought.",
+      "bad": "Fear of getting it wrong can slow everything down."
     },
     "Uranus": {
-      "opening": "A question nobody’s asked yet could change the entire conversation.",
-      "followUp": "Try explaining it with a sketch or a voice note instead."
+      "opening": "Original thinking and changes of perspective.",
+      "followUp": "The urge to challenge familiar assumptions.",
+      "good": "A surprising connection might make an old idea click.",
+      "bad": "Your thoughts may be moving faster than your words."
     },
     "Neptune": {
-      "opening": "A good metaphor might get across what the facts alone can’t.",
-      "followUp": "Tell the story behind the idea. Give people something they can picture."
+      "opening": "Intuition, imagery and sensitivity to tone.",
+      "followUp": "The difference between what’s said and what’s implied.",
+      "good": "A feeling may be easier to express through imagery.",
+      "bad": "Assumptions can creep into the gaps in a conversation."
     },
     "Pluto": {
-      "opening": "There’s mileage in asking why a subject keeps getting left off the agenda.",
-      "followUp": "Ask the follow-up question everyone politely skipped."
+      "opening": "Subtext, persuasion and the power of words.",
+      "followUp": "What feels safe to say out loud.",
+      "good": "You might find words for a difficult subject.",
+      "bad": "Reading between the lines can become bloody exhausting."
     }
   },
   "Home & security": {
     "Mercury": {
-      "opening": "Moving dates, repair quotes and household paperwork could be a right bloody tangle.",
-      "followUp": "Get the dates, costs and who’s doing what in writing. Especially that last bit."
+      "opening": "Housing plans, household admin and decisions about where to live.",
+      "followUp": "The details that make a living arrangement workable.",
+      "good": "Options for organising your space may become clearer.",
+      "bad": "Unclear information can make settling down feel difficult."
     },
     "Venus": {
-      "opening": "Making a place feel like yours could cost more than you’d bargained for.",
-      "followUp": "Before redecorating the whole place, work out which room actually feels wrong."
+      "opening": "Comfort, privacy and the atmosphere of your surroundings.",
+      "followUp": "What makes a place feel like yours.",
+      "good": "Small changes could bring a stronger sense of belonging.",
+      "bad": "The gap between comfort and cost may feel frustrating."
     },
     "Mars": {
-      "opening": "Repairs, packing or physical work around the house could swallow your weekend.",
-      "followUp": "Which job actually needs doing before the place feels liveable?"
+      "opening": "Physical space, domestic activity and the urge to get things moving.",
+      "followUp": "How much energy goes into maintaining your surroundings.",
+      "good": "You may have more drive to tackle practical changes.",
+      "bad": "Upkeep or disruption at home can take a surprising amount out of you."
     },
     "Jupiter": {
-      "opening": "More space sounds lovely until you factor in the cost and upkeep.",
-      "followUp": "Check whether a bigger place would give you more freedom or just more bloody rooms to clean."
+      "opening": "Space, roots and the possibility of living differently.",
+      "followUp": "The balance between room to grow and feeling settled.",
+      "good": "A broader idea of home might feel liberating.",
+      "bad": "More space or responsibility can bring more upkeep than expected."
     },
     "Saturn": {
-      "opening": "Property upkeep or family responsibilities could be taking a hefty bite out of your time.",
-      "followUp": "Which household or care duties need a proper rota instead of you quietly doing the lot?"
+      "opening": "Housing, family responsibilities and the foundations of security.",
+      "followUp": "The practical work involved in keeping life stable.",
+      "good": "Steady routines may make your surroundings feel more dependable.",
+      "bad": "Property or care responsibilities could take a hefty bite out of your time."
     },
     "Uranus": {
-      "opening": "A change of address or living arrangements could unsettle your routine.",
-      "followUp": "What would make a temporary or unfamiliar place feel like home?"
+      "opening": "Independence, relocation and changes to living arrangements.",
+      "followUp": "The freedom to shape your surroundings differently.",
+      "good": "An unconventional setup might feel more like home.",
+      "bad": "Unpredictability can make it hard to put down roots."
     },
     "Neptune": {
-      "opening": "Unclear housing plans can leave you feeling like you’re living out of a suitcase.",
-      "followUp": "Get one firm answer about where you’ll be staying and for how long."
+      "opening": "Belonging, nostalgia and the longing for a safe retreat.",
+      "followUp": "The difference between an ideal home and what feels safe in practice.",
+      "good": "Imagination may help you picture a more restful space.",
+      "bad": "Uncertainty about where you belong can feel disorientating."
     },
     "Pluto": {
-      "opening": "Old family patterns could be shaping what you need to feel safe at home.",
-      "followUp": "Which rules from the house you grew up in have no business in yours?"
+      "opening": "Family history, privacy and deeply held ideas about safety.",
+      "followUp": "The influence of your roots on what you need now.",
+      "good": "You may feel freer to define home on your own terms.",
+      "bad": "Old patterns around security can be stubborn as hell."
     }
   },
   "Creativity": {
     "Mercury": {
-      "opening": "Dig out the weird little project you abandoned. It might have been ahead of its time.",
-      "followUp": "The idea’s had enough time in drafts. Show someone the gloriously odd little thing."
+      "opening": "Ideas, storytelling and creative curiosity.",
+      "followUp": "Giving shape to something you’ve imagined.",
+      "good": "It may feel easier to put a playful idea into words.",
+      "bad": "Overthinking can take the fun out of experimenting."
     },
     "Venus": {
-      "opening": "Revisit the colours, music or materials you love just for the pleasure of it.",
-      "followUp": "Make something beautiful with absolutely no plan to monetise it."
+      "opening": "Taste, pleasure and making things for the sheer joy of it.",
+      "followUp": "What you find beautiful or absorbing.",
+      "good": "Your own preferences may feel worth indulging.",
+      "bad": "The wish to be liked can crowd out your own taste."
     },
     "Mars": {
-      "opening": "An unfinished project might benefit from a short, messy sprint.",
-      "followUp": "Set a timer and make the gloriously rough first version."
+      "opening": "Creative courage, play and the impulse to make something.",
+      "followUp": "The energy behind taking a creative risk.",
+      "good": "You may feel less self-conscious about having a go.",
+      "bad": "Impatience with the result can spoil the pleasure of making it."
     },
     "Jupiter": {
-      "opening": "That idea you dismissed as ridiculous might deserve a bigger canvas.",
-      "followUp": "Give the ambitious version a go before you cut it down to size."
+      "opening": "Creative ambition, humour and the appetite for discovery.",
+      "followUp": "How far an idea could grow.",
+      "good": "There might be more room for outrageous ideas.",
+      "bad": "Grand expectations can make a small beginning feel inadequate."
     },
     "Saturn": {
-      "opening": "A bit of structure could rescue a hobby from the bottom of the list.",
-      "followUp": "Give the project a regular slot in your week. Even twenty minutes counts."
+      "opening": "Craft, persistence and the discipline behind creative work.",
+      "followUp": "The slow pleasure of developing a skill.",
+      "good": "Practice may feel rewarding in its own right.",
+      "bad": "Your inner critic may have a frankly ridiculous amount to say."
     },
     "Uranus": {
-      "opening": "The odd combination of two unrelated hobbies might be the interesting bit.",
-      "followUp": "Try the technique you’re fairly sure you’re doing wrong."
+      "opening": "Experimentation, originality and breaking creative conventions.",
+      "followUp": "The appeal of trying something outside your usual style.",
+      "good": "Unlikely combinations might suddenly make sense.",
+      "bad": "Novelty can make it difficult to stay with one idea."
     },
     "Neptune": {
-      "opening": "A half-remembered dream could make a brilliant starting point.",
-      "followUp": "Get the image down before you try to explain it."
+      "opening": "Fantasy, inspiration and emotional expression.",
+      "followUp": "Turning an impression into something tangible.",
+      "good": "Images or feelings may come more readily than explanations.",
+      "bad": "The gap between imagination and execution can be frustrating."
     },
     "Pluto": {
-      "opening": "A subject you keep circling could be worth exploring in your own work.",
-      "followUp": "Make the version you’d hesitate to show anybody. You can keep it private."
+      "opening": "Creative intensity and the urge to explore difficult material.",
+      "followUp": "How much of yourself you put into what you make.",
+      "good": "You may find unexpected freedom in honest expression.",
+      "bad": "Personal stakes can make sharing feel exposing."
     }
   },
   "Workload": {
     "Mercury": {
-      "opening": "A better handover could spare you a week of chasing missing details.",
-      "followUp": "Write the instructions once and reclaim your inbox."
+      "opening": "Organisation, attention and everyday admin.",
+      "followUp": "How information moves between tasks.",
+      "good": "A clearer sequence could save a surprising amount of effort.",
+      "bad": "Constant switching can make concentration bloody difficult."
     },
     "Venus": {
-      "opening": "A small swap of daily tasks might suit everyone better.",
-      "followUp": "Trade the job you hate for one somebody else dreads."
+      "opening": "Cooperation, comfort and the rhythm of daily life.",
+      "followUp": "The balance between useful effort and enjoyment.",
+      "good": "Some responsibilities may feel easier to share.",
+      "bad": "Trying to accommodate everyone can crowd out your own needs."
     },
     "Mars": {
-      "opening": "Every task looks urgent when the whole bloody list is on fire.",
-      "followUp": "Pick one actual deadline before you volunteer for another emergency."
+      "opening": "Energy, urgency and the pace of everyday demands.",
+      "followUp": "What deserves your effort and what can wait.",
+      "good": "Decisive action might cut through a backlog.",
+      "bad": "Everything can feel equally bloody urgent."
     },
     "Jupiter": {
-      "opening": "There might be a smarter way to handle a growing pile of work.",
-      "followUp": "Teach someone the shortcut that saves you half an hour every day."
+      "opening": "Expanding responsibilities and ways of working more effectively.",
+      "followUp": "The difference between a useful opportunity and another obligation.",
+      "good": "You may spot a simpler way to manage more.",
+      "bad": "Enthusiasm can outrun your actual capacity."
     },
     "Saturn": {
-      "opening": "Repetitive chores and routine admin could be eating your evenings.",
-      "followUp": "Which recurring job could happen half as often without civilisation collapsing?"
+      "opening": "Duty, repetition and sustainable routines.",
+      "followUp": "The limits of what you can keep doing consistently.",
+      "good": "Structure could make a heavy load more manageable.",
+      "bad": "Routine responsibilities may leave little breathing room."
     },
     "Uranus": {
-      "opening": "A last-minute timetable change could wreck a carefully planned day.",
-      "followUp": "Leave some room between commitments for the inevitable plot twist."
+      "opening": "Flexibility and changes to familiar routines.",
+      "followUp": "The need for more control over your time.",
+      "good": "A different method could free up some energy.",
+      "bad": "Interruptions may make a steady rhythm difficult."
     },
     "Neptune": {
-      "opening": "A vague brief could turn a tiny task into a never-ending bloody saga.",
-      "followUp": "Ask what “finished” actually looks like before doing another round."
+      "opening": "Unclear priorities and sensitivity to the demands around you.",
+      "followUp": "Where responsibility begins and ends.",
+      "good": "A gentler pace might bring more clarity.",
+      "bad": "Vague expectations can turn a small task into a whole bloody saga."
     },
     "Pluto": {
-      "opening": "Being the only one who knows how to do something can become a trap.",
-      "followUp": "Who else needs the instructions so you can take a day off?"
+      "opening": "Control, intensity and the distribution of everyday labour.",
+      "followUp": "The hidden cost of being indispensable.",
+      "good": "You may see where your effort makes the biggest difference.",
+      "bad": "Letting go of responsibility can feel surprisingly risky."
     }
   },
   "Relationships": {
     "Mercury": {
-      "opening": "Two people can hear “we agreed” and remember wildly different arrangements.",
-      "followUp": "Spell out what each of you actually agreed to do."
+      "opening": "Understanding, negotiation and one-to-one communication.",
+      "followUp": "How clearly each person’s expectations come across.",
+      "good": "There may be more room for an honest exchange.",
+      "bad": "Different interpretations of the same words could cause friction."
     },
     "Venus": {
-      "opening": "Keeping things pleasant could be costing you an honest conversation.",
-      "followUp": "Say what you’d like before offering to meet halfway."
+      "opening": "Affection, reciprocity and the wish to feel valued.",
+      "followUp": "The balance between closeness and compromise.",
+      "good": "Mutual appreciation might come more easily.",
+      "bad": "Being agreeable can come at the expense of being honest."
     },
     "Mars": {
-      "opening": "A difference of opinion could turn into a competition over who gets the last word.",
-      "followUp": "What would count as a decent outcome for both of you?"
+      "opening": "Assertiveness, attraction and independence in close connections.",
+      "followUp": "How different needs compete for space.",
+      "good": "It may feel easier to say what you want directly.",
+      "bad": "Differences of pace or priorities can feel sharper."
     },
     "Jupiter": {
-      "opening": "Big promises are easy when nobody’s checked their diary.",
-      "followUp": "Compare what you can each realistically commit to."
+      "opening": "Generosity, shared beliefs and room to grow together.",
+      "followUp": "The scope of what two people can offer each other.",
+      "good": "Different perspectives could open up new possibilities.",
+      "bad": "Expectations can grow faster than commitments allow."
     },
     "Saturn": {
-      "opening": "A partnership may need clearer ground rules about time and responsibility.",
-      "followUp": "Revisit the commitment that felt fair when you first made it."
+      "opening": "Trust, commitment and the boundaries of partnership.",
+      "followUp": "What makes a connection dependable over time.",
+      "good": "Consistency may feel more meaningful than grand gestures.",
+      "bad": "Unequal responsibilities can weigh heavily."
     },
     "Uranus": {
-      "opening": "One person’s need for freedom could clash with the other’s need for a plan.",
-      "followUp": "Which parts of the arrangement need to stay flexible?"
+      "opening": "Individuality and the freedom to relate on your own terms.",
+      "followUp": "The balance between spontaneity and reliability.",
+      "good": "There’s scope for a less conventional kind of connection.",
+      "bad": "A need for space can pull against a need for certainty."
     },
     "Neptune": {
-      "opening": "It’s easy to fall for someone’s potential and forget to check their track record.",
-      "followUp": "Compare what was promised with what actually happened."
+      "opening": "Empathy, idealisation and emotional boundaries.",
+      "followUp": "The difference between seeing potential and seeing clearly.",
+      "good": "It may feel easier to understand another point of view.",
+      "bad": "Hope can fill in details you don’t actually know."
     },
     "Pluto": {
-      "opening": "Who has the casting vote when you both want different things?",
-      "followUp": "Notice whose preferences keep becoming the default."
+      "opening": "Intensity, trust and the balance of influence.",
+      "followUp": "How much freedom each person has to disagree.",
+      "good": "A deeper understanding of unspoken needs is possible.",
+      "bad": "Control can become a sore point."
     }
   },
   "Shared money": {
     "Mercury": {
-      "opening": "An old bill could hold the answer to who’s already paid what.",
-      "followUp": "Put the split in writing while everyone still remembers the numbers."
+      "opening": "Joint costs, financial agreements and access to information.",
+      "followUp": "How clearly shared obligations are understood.",
+      "good": "Unpicking the figures may feel more straightforward.",
+      "bad": "Missing detail can make a fair split hard to judge."
     },
     "Venus": {
-      "opening": "A fairer split might leave room for something you both enjoy.",
-      "followUp": "Decide together which shared treats deserve a place in the budget."
+      "opening": "Fairness, generosity and the value of different contributions.",
+      "followUp": "How giving and receiving feel in practice.",
+      "good": "An arrangement that suits different priorities may be easier to imagine.",
+      "bad": "A wish to keep the peace can obscure what feels fair."
     },
     "Mars": {
-      "opening": "An unexpected joint expense could put everyone under pressure to decide quickly.",
-      "followUp": "Agree who gets to approve a big purchase before the next one crops up."
+      "opening": "Financial independence and competing claims on resources.",
+      "followUp": "Who has the freedom to make decisions about shared costs.",
+      "good": "You might feel more able to state your limits.",
+      "bad": "Urgency can make negotiation a pain in the arse."
     },
     "Jupiter": {
-      "opening": "Pooling resources might put a shared goal within reach.",
-      "followUp": "Work out what each person can comfortably contribute."
+      "opening": "Pooling resources, mutual support and shared ambitions.",
+      "followUp": "The scale of what feels manageable together.",
+      "good": "Cooperation may widen your options.",
+      "bad": "Generosity can turn into overcommitment."
     },
     "Saturn": {
-      "opening": "A long-running repayment or shared commitment could be limiting your options.",
-      "followUp": "Check when the commitment ends and whose name is on it."
+      "opening": "Long-term obligations, financial limits and accountability.",
+      "followUp": "How responsibility is divided over time.",
+      "good": "A clear agreement could bring a stronger sense of security.",
+      "bad": "The weight of a commitment may feel particularly real."
     },
     "Uranus": {
-      "opening": "A change in someone’s income could throw out the usual split.",
-      "followUp": "Which shared expenses could flex if one person earned less?"
+      "opening": "Financial flexibility and changes in mutual dependence.",
+      "followUp": "How easily shared arrangements can adapt.",
+      "good": "An alternative way of sharing costs could feel freeing.",
+      "bad": "Unpredictability can make planning together difficult."
     },
     "Neptune": {
-      "opening": "A gift, a loan or a favour? Fuzzy terms can get bloody expensive.",
-      "followUp": "Clear up whether anyone expects that money back."
+      "opening": "Generosity, trust and unspoken expectations about money.",
+      "followUp": "The line between a favour and an obligation.",
+      "good": "Compassion could make room for different circumstances.",
+      "bad": "Unclear terms may be a source of uncertainty."
     },
     "Pluto": {
-      "opening": "Paying the bigger share can come with unspoken expectations about control.",
-      "followUp": "Check who has access to the figures and who gets a say."
+      "opening": "Financial power, dependence and access to resources.",
+      "followUp": "How much say comes with each contribution.",
+      "good": "Greater transparency could support a sense of autonomy.",
+      "bad": "Money can get tangled up with control."
     }
   },
   "Travel": {
     "Mercury": {
-      "opening": "Dust off the trip you talked yourself out of. Check the dates before you pack.",
-      "followUp": "Get the map back out. That “one day” trip could use an actual date."
+      "opening": "Curiosity, travel plans and the appeal of unfamiliar ideas.",
+      "followUp": "The practical details of exploring further afield.",
+      "good": "Different routes or ways of learning may come into focus.",
+      "bad": "A tangle of information could make choices feel harder."
     },
     "Venus": {
-      "opening": "A place you loved might be worth another visit with someone whose company you enjoy.",
-      "followUp": "Plan a whole afternoon around finding somewhere lovely for lunch."
+      "opening": "Pleasure, culture and the pull of unfamiliar surroundings.",
+      "followUp": "The experiences that make exploring feel worthwhile.",
+      "good": "A change of scene could feel especially rewarding.",
+      "bad": "Comfort and curiosity might be pulling in different directions."
     },
     "Mars": {
-      "opening": "A more active trip might be just the change of pace you fancy.",
-      "followUp": "Pick a route that gets you out of the car and into the scenery."
+      "opening": "Adventure, independence and the urge to get moving.",
+      "followUp": "How much freedom you want to explore at your own pace.",
+      "good": "You may feel more willing to venture beyond the familiar.",
+      "bad": "Delays or restrictions can feel especially bloody irritating."
     },
     "Jupiter": {
-      "opening": "Look beyond the usual destinations. What would you love to learn while you’re away?",
-      "followUp": "Build the trip around a class, a festival or a local guide."
+      "opening": "Exploration, learning and a wider view of the world.",
+      "followUp": "How experience changes what you believe is possible.",
+      "good": "There’s a stronger appetite for discovery.",
+      "bad": "The urge to see everything can leave little room to take it in."
     },
     "Saturn": {
-      "opening": "A little planning could make a long journey feel manageable.",
-      "followUp": "Sort the boring paperwork and leave room for a proper day off."
+      "opening": "Distance, planning and the commitment involved in exploration.",
+      "followUp": "The practical limits of a longer journey or course of study.",
+      "good": "Preparation could make something ambitious feel achievable.",
+      "bad": "Time or logistical constraints may feel restrictive."
     },
     "Uranus": {
-      "opening": "The alternative route might be far more interesting than the obvious one.",
-      "followUp": "Leave a gap in the itinerary for a gloriously impractical detour."
+      "opening": "Spontaneity, unusual destinations and changing perspectives.",
+      "followUp": "The freedom to alter course.",
+      "good": "An unexpected direction could be part of the appeal.",
+      "bad": "A strong need for flexibility can make fixed plans feel stifling."
     },
     "Neptune": {
-      "opening": "A place you’ve only seen in a film could inspire a very real escape.",
-      "followUp": "Find the spot on a map and see what’s actually nearby."
+      "opening": "Wanderlust, imagination and the lure of escape.",
+      "followUp": "What a change of scene represents to you.",
+      "good": "A place or an idea might stir a fresh sense of wonder.",
+      "bad": "An idealised destination can be hard to measure against reality."
     },
     "Pluto": {
-      "opening": "Going back somewhere important could change how you remember it.",
-      "followUp": "Revisit the place on your own terms this time."
+      "opening": "Journeys, deeply held beliefs and experiences that alter perspective.",
+      "followUp": "The effect of seeing familiar assumptions from a different angle.",
+      "good": "A different outlook could loosen an old certainty.",
+      "bad": "Having your worldview challenged can feel uncomfortable."
     }
   },
   "Career": {
     "Mercury": {
-      "opening": "A muddled brief or an unanswered application could leave your next move in limbo.",
-      "followUp": "Chase the decision. Get a name and a date for the next step."
+      "opening": "Direction, reputation and how you describe what you do.",
+      "followUp": "How clearly your aims come across to others.",
+      "good": "It might feel easier to articulate what you’re good at.",
+      "bad": "Unclear expectations can make the next step hard to see."
     },
     "Venus": {
-      "opening": "Being liked at work and getting recognised for your contribution can be very different things.",
-      "followUp": "Put your name on the work you did. Yes, even the invisible bits."
+      "opening": "Recognition, creative values and the wish to be appreciated.",
+      "followUp": "What makes achievement feel personally worthwhile.",
+      "good": "There may be more harmony between your values and your ambitions.",
+      "bad": "Approval can feel like a poor substitute for fulfilment."
     },
     "Mars": {
-      "opening": "Competition for a role could make every meeting feel like a bloody audition.",
-      "followUp": "Decide which opportunity is actually worth fighting for."
+      "opening": "Ambition, professional direction and the need for autonomy.",
+      "followUp": "The drive to make progress and have a say in where you’re heading.",
+      "good": "There’s energy for pursuing what matters to you.",
+      "bad": "Slow progress or limits on your authority could feel particularly bloody frustrating."
     },
     "Jupiter": {
-      "opening": "A bigger title could come with an absurdly long list of expectations.",
-      "followUp": "Ask what support comes with the extra responsibility."
+      "opening": "Opportunity, visibility and the scale of your ambitions.",
+      "followUp": "How much space you want your public role to occupy.",
+      "good": "A wider range of paths might feel within reach.",
+      "bad": "Bigger expectations can bring pressure to prove yourself."
     },
     "Saturn": {
-      "opening": "Slow progress towards a promotion can make years of work feel invisible.",
-      "followUp": "Ask exactly what the next step requires and who signs it off."
+      "opening": "Responsibility, authority and long-term achievement.",
+      "followUp": "The recognition that comes with experience.",
+      "good": "There may be satisfaction in seeing your skills mature.",
+      "bad": "Slow recognition can make sustained effort feel thankless."
     },
     "Uranus": {
-      "opening": "A change of direction at work could make a carefully mapped career path look shaky.",
-      "followUp": "Which of your skills would travel well to a different role?"
+      "opening": "Independence and changing ideas about success.",
+      "followUp": "The freedom to choose a less conventional direction.",
+      "good": "Skills you’ve taken for granted may have unexpected uses.",
+      "bad": "A familiar path could feel restrictive or uncertain."
     },
     "Neptune": {
-      "opening": "A dream job can look suspiciously vague up close.",
-      "followUp": "Ask what an ordinary Tuesday in the role would actually involve."
+      "opening": "Purpose, vocation and the search for meaningful work.",
+      "followUp": "The gap between an ideal and its everyday reality.",
+      "good": "A different idea of fulfilment may begin to take shape.",
+      "bad": "It can be hard to tell which ambitions are really yours."
     },
     "Pluto": {
-      "opening": "Office politics can decide who gets heard long before the meeting starts.",
-      "followUp": "Work out who really makes the decision before pitching the idea again."
+      "opening": "Influence, status and the power to shape your direction.",
+      "followUp": "Who gets to define what success looks like.",
+      "good": "You might feel more ownership of your ambitions.",
+      "bad": "Power dynamics can make recognition a loaded subject."
     }
   },
   "Friendships": {
     "Mercury": {
-      "opening": "That friend you keep meaning to text? This is your excuse.",
-      "followUp": "Send an actual time and place before “we should catch up” turns into another year."
+      "opening": "Conversation, shared interests and staying connected.",
+      "followUp": "The give and take of keeping in touch.",
+      "good": "Reconnecting or finding common ground may feel easier.",
+      "bad": "Different communication styles can lead to crossed wires."
     },
     "Venus": {
-      "opening": "A shared pleasure could bring an old friend back into your orbit.",
-      "followUp": "Invite the person who loves the same gloriously niche thing you do."
+      "opening": "Affection, inclusion and the pleasure of good company.",
+      "followUp": "What makes you feel welcome in a group.",
+      "good": "Shared tastes could make it easier to find your people.",
+      "bad": "Wanting to fit in can make your own preferences harder to hear."
     },
     "Mars": {
-      "opening": "A group project might just need somebody to get it moving.",
-      "followUp": "Make the first move and give everyone a small job to pick from."
+      "opening": "Initiative, loyalty and the energy behind collective goals.",
+      "followUp": "Where your own priorities meet those of a group.",
+      "good": "There may be more confidence in rallying people around an idea.",
+      "bad": "Competing priorities can test your patience."
     },
     "Jupiter": {
-      "opening": "A wider circle could introduce you to people who share your enthusiasm.",
-      "followUp": "Go along to the meetup, even if you only know one person."
+      "opening": "Wider circles, shared hopes and a sense of possibility.",
+      "followUp": "The kinds of communities you want to be part of.",
+      "good": "Different perspectives might expand your sense of belonging.",
+      "bad": "Social commitments can get out of hand surprisingly quickly."
     },
     "Saturn": {
-      "opening": "A dependable friend might mean more than a hundred lively group chats.",
-      "followUp": "Put a regular catch-up in the diary with the person who shows up."
+      "opening": "Loyalty, time and the responsibilities of friendship.",
+      "followUp": "Which connections feel dependable over time.",
+      "good": "Steady support might mean more than a busy social life.",
+      "bad": "Obligation can take the joy out of keeping in touch."
     },
     "Uranus": {
-      "opening": "An unlikely introduction could turn into a surprisingly good friendship.",
-      "followUp": "Invite someone from outside your usual crowd."
+      "opening": "Individuality, unconventional connections and changing social needs.",
+      "followUp": "The freedom to belong without having to blend in.",
+      "good": "You may feel more at home with people who think differently.",
+      "bad": "Familiar group expectations can feel a bit suffocating."
     },
     "Neptune": {
-      "opening": "A shared cause could help you find people who really get you.",
-      "followUp": "Look for a local project that could use a spare pair of hands."
+      "opening": "Empathy, shared ideals and sensitivity to group moods.",
+      "followUp": "The emotional boundaries between you and your wider circle.",
+      "good": "A common cause could bring a deeper sense of connection.",
+      "bad": "Taking on everyone else’s feelings can be draining."
     },
     "Pluto": {
-      "opening": "One honest conversation could deepen a friendship you thought was mostly banter.",
-      "followUp": "Make space for the long version when you ask how they are."
+      "opening": "Trust, influence and the politics of belonging.",
+      "followUp": "How safe it feels to speak honestly in a group.",
+      "good": "There’s scope for a deeper kind of solidarity.",
+      "bad": "Unspoken loyalties can make group dynamics bloody complicated."
     }
   },
   "Rest": {
     "Mercury": {
-      "opening": "Getting tomorrow’s list out of your head could buy you a quieter night.",
-      "followUp": "Write it down, shut the notebook and let tomorrow deal with it."
+      "opening": "Mental activity, private thoughts and the need for quiet.",
+      "followUp": "What helps your mind slow down.",
+      "good": "Putting a feeling into words may make it easier to switch off.",
+      "bad": "A busy mind can make quiet time feel anything but restful."
     },
     "Venus": {
-      "opening": "A little comfort might make it easier to switch off.",
-      "followUp": "Bring back the lazy Sunday. You were onto something there."
+      "opening": "Comfort, solitude and the pleasure of doing very little.",
+      "followUp": "What makes time alone feel nourishing.",
+      "good": "There may be more enjoyment in simple comforts.",
+      "bad": "The wish to please others can eat into private time."
     },
     "Mars": {
-      "opening": "A busy day can leave you knackered and still too wired to switch off.",
-      "followUp": "Give yourself a gap between the last job and bedtime."
+      "opening": "Restlessness and the need to release pent-up energy.",
+      "followUp": "The balance between activity and recovery.",
+      "good": "A change of pace could help you unwind.",
+      "bad": "It’s possible to feel knackered and still be too wired to switch off."
     },
     "Jupiter": {
-      "opening": "There may be more room for a proper break than your diary suggests.",
-      "followUp": "Keep the free afternoon free. Resist the urge to improve yourself."
+      "opening": "Perspective, reflection and space away from everyday demands.",
+      "followUp": "What becomes clearer when you have time to yourself.",
+      "good": "A little distance might make things feel more manageable.",
+      "bad": "Even downtime can start to feel like another bloody project."
     },
     "Saturn": {
-      "opening": "Being permanently on duty could be swallowing your downtime.",
-      "followUp": "Set a finishing time that applies to unpaid work too."
+      "opening": "Limits, privacy and the discipline of protecting your time.",
+      "followUp": "How much room responsibility leaves for recovery.",
+      "good": "A firmer boundary could make rest feel more possible.",
+      "bad": "A sense of duty may make it hard to switch off."
     },
     "Uranus": {
-      "opening": "Unexpected interruptions can make a quiet evening feel like a luxury.",
-      "followUp": "Which notifications really need permission to wake you up?"
+      "opening": "Freedom from interruptions and the need for a different rhythm.",
+      "followUp": "How much predictability helps you unwind.",
+      "good": "A break from routine could feel refreshing.",
+      "bad": "Unexpected demands can make quiet time difficult to protect."
     },
     "Neptune": {
-      "opening": "An hour of scrolling can look suspiciously like rest until you put the phone down.",
-      "followUp": "Try one quiet evening without a second screen competing for attention."
+      "opening": "Sleep, imagination and sensitivity to your surroundings.",
+      "followUp": "The difference between escape and genuine rest.",
+      "good": "Solitude might give your imagination more room to wander.",
+      "bad": "It may be harder to tell what actually restores your energy."
     },
     "Pluto": {
-      "opening": "An old worry could be claiming the entire 3 am slot.",
-      "followUp": "Give that worry a little daylight and see what still needs your attention."
+      "opening": "Private fears, emotional intensity and the need to retreat.",
+      "followUp": "What comes to the surface when things go quiet.",
+      "good": "You may find space to process something at your own pace.",
+      "bad": "Persistent thoughts can make switching off feel like hard work."
     }
   }
 }
