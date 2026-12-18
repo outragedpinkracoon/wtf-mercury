@@ -12,6 +12,9 @@ The generated file works offline and is ignored by Git. Edit the sources below.
   Use `good` and `bad` for possible ease and friction. Mixed readings show both.
   Keep the themes specific and the circumstances open. Avoid assuming events,
   relationships or employment, and leave out instructions and homework.
+- `data/timeline.json` explains each timeline sub-area in everyday language.
+  Look up the life area, then the label, then `good`, `bad` or `mixed`.
+  These explanations are independent of the monthly calendar readings.
 - `data/natal.json` supplies two endings per tone for each natal planet.
   The calendar pairs these with the topic themes in chronological order.
 - `data/uk-towns.json` contains town and district names, latitude and longitude.

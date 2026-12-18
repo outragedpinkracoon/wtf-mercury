@@ -191,6 +191,7 @@ footer a{color:var(--gold)}
 .gLabel span{font-size:10px}
 .gLabel .gName{font-size:12px;margin-left:4px}
 .gInfo{grid-column:1/-1;padding:12px 14px;background:#0d0d20;color:var(--ink);font-size:14px}
+.gMeaning{max-width:65ch;margin:4px 0 12px;line-height:1.5}
 .gPlanet{color:var(--muted);font-size:13px}
 .visitInfo{margin-top:6px}
 .visitInfo:not([hidden])~.visitInfo:not([hidden]){border-top:1px solid var(--line);padding-top:8px}

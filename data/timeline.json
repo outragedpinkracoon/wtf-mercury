@@ -1,0 +1,506 @@
+{
+  "Identity & self-expression": {
+    "Self-image": {
+      "good": "You might feel more at ease with how others see you. The way you present yourself could feel closer to who you are.",
+      "bad": "You might be more conscious of the impression you make. It could be harder to trust your own view of yourself when you’re unsure what others think.",
+      "mixed": "You might enjoy being seen in a new light while wondering how much of yourself you’re comfortable showing."
+    },
+    "Self-acceptance": {
+      "good": "You might feel kinder towards the parts of yourself you usually criticise. It could be easier to appreciate who you are today.",
+      "bad": "You might be quicker to notice your shortcomings than your strengths. Giving yourself the same understanding you offer others could feel harder.",
+      "mixed": "You might feel proud of who you’re becoming and still struggle to be patient with the parts of yourself you’d like to change."
+    },
+    "Assertiveness": {
+      "good": "You might find it easier to say what you want clearly and calmly. Standing your ground could feel more comfortable.",
+      "bad": "You might feel caught between keeping the peace and making yourself heard. Frustration could build when you hold back.",
+      "mixed": "You might feel clearer about your own needs and less certain about how firmly to express them."
+    },
+    "Confidence": {
+      "good": "You might feel more willing to trust your abilities. A little uncertainty could feel easier to live with while you find your feet.",
+      "bad": "You might doubt yourself more readily or feel unusually sensitive to criticism. Even familiar challenges could feel intimidating.",
+      "mixed": "You might feel ready to stretch yourself while still looking to others for reassurance that you’re up to it."
+    },
+    "Self-discipline": {
+      "good": "You might find it easier to follow through on intentions that matter to you. Steady effort could feel rewarding in its own right.",
+      "bad": "You might put yourself under pressure to meet demanding standards. Small lapses could feel more discouraging than usual.",
+      "mixed": "You might appreciate the sense of direction that discipline gives you while wishing you could be more forgiving with yourself."
+    },
+    "Individuality": {
+      "good": "You might feel more comfortable letting your differences show. Expressing your own tastes and opinions could feel especially satisfying.",
+      "bad": "You might feel restricted by other people’s expectations or more aware of the pressure to fit in.",
+      "mixed": "You might want to stand out on your own terms and still feel a strong need to belong."
+    },
+    "Sensitivity": {
+      "good": "You might feel more in tune with your emotional responses. It could be easier to recognise what brings you comfort and what unsettles you.",
+      "bad": "You might absorb more of the mood around you than usual. It could take longer to shake off feelings that you’d normally let pass.",
+      "mixed": "You might feel especially open to kindness and more easily hurt by signs of disapproval."
+    },
+    "Personal power": {
+      "good": "You might feel more in charge of the direction your life takes. Trusting your own judgement could matter more than having other people’s approval.",
+      "bad": "You might feel particularly sensitive to being overruled or pushed in a direction you haven’t chosen. Regaining control could feel urgent.",
+      "mixed": "You might feel drawn to taking charge of your own choices while feeling the weight of being responsible for them."
+    }
+  },
+  "Money": {
+    "Spending priorities": {
+      "good": "You might have a clearer sense of what feels worth spending money on. Your choices could feel more in keeping with what matters to you.",
+      "bad": "You might find it harder to tell what deserves your money most. Competing priorities could leave you second-guessing your choices.",
+      "mixed": "You might feel drawn to what would make life more enjoyable now while wanting to keep money available for later."
+    },
+    "Treating yourself": {
+      "good": "You might find it easier to enjoy spending a little on yourself. Pleasure could feel like a perfectly good reason in its own right.",
+      "bad": "You might feel guilty about spending on yourself or more tempted to look for comfort in buying things. Satisfaction could be harder to find.",
+      "mixed": "You might feel you deserve a bit of indulgence and still feel uneasy about allowing yourself that pleasure."
+    },
+    "Earning power": {
+      "good": "You might feel more confident about the value of your time and abilities. Asking for what feels fair could come more naturally.",
+      "bad": "You might be more aware of a gap between what you put in and what you feel you get back. Feeling undervalued could weigh on you.",
+      "mixed": "You might feel ambitious about earning more while questioning how much of your time and energy you want to give in return."
+    },
+    "Financial growth": {
+      "good": "You might feel more hopeful about improving your finances. Even gradual progress could give you a stronger sense of possibility.",
+      "bad": "You might feel impatient with how slowly your financial prospects seem to be improving. It could be harder to appreciate the progress you’re making.",
+      "mixed": "You might feel optimistic about the potential to have more and cautious about how much you can count on."
+    },
+    "Long-term security": {
+      "good": "You might feel more settled about your financial future. Thinking ahead could bring a sense of reassurance.",
+      "bad": "You might be more preoccupied with whether you’ll have enough in the future. It could be hard to feel secure even when things seem manageable now.",
+      "mixed": "You might find comfort in preparing for the future while feeling reluctant to give up too much enjoyment in the present."
+    },
+    "Financial freedom": {
+      "good": "You might feel more able to make money choices on your own terms. Having a say in how you use what’s yours could feel especially rewarding.",
+      "bad": "You might feel hemmed in by financial obligations. Having limited room to choose for yourself could feel particularly frustrating.",
+      "mixed": "You might long for more freedom over your money and value the reassurance of knowing exactly where it’s going."
+    },
+    "Generosity": {
+      "good": "You might feel more open to sharing what you have. Giving within your means could feel warm and satisfying.",
+      "bad": "You might feel pressure to give more than you’re comfortable with. It could be harder to tell where generosity ends and obligation begins.",
+      "mixed": "You might genuinely want to give while feeling more protective of what you need for yourself."
+    },
+    "Ownership": {
+      "good": "You might feel a deeper appreciation for the things you call your own. Having something that’s yours could bring a sense of stability.",
+      "bad": "You might feel unusually protective of your belongings or anxious about losing what you’ve worked for.",
+      "mixed": "You might take comfort in owning things that matter to you while feeling weighed down by looking after them."
+    }
+  },
+  "Communication": {
+    "Sharing ideas": {
+      "good": "You might find it easier to put your thoughts into words. Letting others in on what you’re thinking could feel enjoyable and natural.",
+      "bad": "You might feel self-conscious about explaining yourself or frustrated that what you mean seems to get lost along the way.",
+      "mixed": "You might feel eager to share what’s on your mind and a little exposed once others know what you think."
+    },
+    "Finding common ground": {
+      "good": "You might find it easier to notice where your views overlap with someone else’s. Differences could feel less threatening to the conversation.",
+      "bad": "You might feel you have to soften your views to keep things friendly. Finding agreement could feel like giving up too much of your own position.",
+      "mixed": "You might appreciate another point of view and still feel strongly about the parts you disagree with."
+    },
+    "Speaking up": {
+      "good": "You might feel more comfortable raising difficult subjects. Saying what needs to be said could come more naturally.",
+      "bad": "You might worry about how your words will land. Holding back could leave you feeling unheard or increasingly frustrated.",
+      "mixed": "You might feel a sense of relief at being honest alongside some unease about the response."
+    },
+    "Learning": {
+      "good": "You might feel more curious and receptive to unfamiliar ideas. Making sense of something new could feel especially rewarding.",
+      "bad": "You might feel overwhelmed by how much there is to take in. Being a beginner could test your patience more than usual.",
+      "mixed": "You might enjoy following your curiosity in several directions while wishing you understood one subject more deeply."
+    },
+    "Concentration": {
+      "good": "You might find it easier to stay with a thought long enough to understand it fully. Close attention could feel satisfying.",
+      "bad": "You might feel mentally scattered or find it harder to pick up a train of thought once you lose it.",
+      "mixed": "You might feel deeply absorbed in the details of a subject and less aware of how they fit together."
+    },
+    "New perspectives": {
+      "good": "You might feel more open to reconsidering familiar ideas. A different way of looking at things could feel refreshing.",
+      "bad": "You might feel defensive when your assumptions are challenged. Letting go of a familiar explanation could feel unsettling.",
+      "mixed": "You might be intrigued by a different point of view while feeling less certain about what you believe yourself."
+    },
+    "Reading the mood": {
+      "good": "You might feel more attuned to what people mean beyond the words they use. Picking up on tone could help you feel more connected.",
+      "bad": "You might find yourself reading more into someone’s tone than usual. Uncertainty about what they really mean could be tiring.",
+      "mixed": "You might be quick to sense a change in mood and less sure whether it has anything to do with you."
+    },
+    "Persuasion": {
+      "good": "You might feel more confident making a case for something you care about. It could be easier to see what would help someone understand your position.",
+      "bad": "You might feel a strong need to convince others that you’re right. Disagreement could feel more personal than usual.",
+      "mixed": "You might enjoy a lively exchange of views while finding it difficult to let a point go unresolved."
+    }
+  },
+  "Home & security": {
+    "Household decisions": {
+      "good": "You might feel clearer about what would make home life work better for you. Everyday choices could feel easier to settle.",
+      "bad": "You might feel weighed down by decisions about home life or frustrated by how little say you feel you have.",
+      "mixed": "You might know what you’d like to change at home while feeling attached to the way things are."
+    },
+    "Comfort": {
+      "good": "You might find it easier to feel cosy and at ease in your surroundings. Home could feel especially welcoming.",
+      "bad": "You might be more sensitive to the things that make your surroundings feel uncomfortable. Settling down at home could take more effort.",
+      "mixed": "You might find comfort in what’s familiar at home and still feel a strong desire for a change of surroundings."
+    },
+    "Personal space": {
+      "good": "You might feel more comfortable establishing your own boundaries. Finding a balance between spending time with others and having space to yourself could come more naturally.",
+      "bad": "You might feel a stronger need for independence and personal space. Other people’s demands or expectations could feel more intrusive than usual, leaving you feeling restricted or overwhelmed.",
+      "mixed": "You might find yourself wanting both connection and solitude. Balancing your own needs with the needs of others could require more thought than usual."
+    },
+    "Putting down roots": {
+      "good": "You might feel more drawn to building a lasting connection with a place. Imagining a future there could bring a sense of security.",
+      "bad": "You might feel unsettled about where you belong in the longer term. It could be harder to picture somewhere feeling permanent.",
+      "mixed": "You might want the stability of putting down roots while feeling reluctant to close off other possibilities."
+    },
+    "Family duties": {
+      "good": "You might find it easier to give time and care to family without losing sight of your own needs. Being relied on could feel meaningful.",
+      "bad": "You might feel more burdened by what you believe your family expects of you. Saying no could bring up guilt or resentment.",
+      "mixed": "You might take pride in being someone family can depend on while wishing you felt less responsible for everyone."
+    },
+    "Living arrangements": {
+      "good": "You might feel that the way you live suits you well. Finding a rhythm that suits you could come more naturally.",
+      "bad": "You might feel constrained by the way you live. The compromises involved could be harder to accept than usual.",
+      "mixed": "You might appreciate the practical benefits of your living situation while wishing it gave you more freedom."
+    },
+    "Belonging": {
+      "good": "You might feel more accepted for who you are. A sense of being at home with people or in a place could come more easily.",
+      "bad": "You might feel out of place or unsure where you fit. A longing for familiarity and acceptance could feel stronger than usual.",
+      "mixed": "You might feel connected to more than one place or group of people and unsure where you feel most at home."
+    },
+    "Privacy": {
+      "good": "You might feel comfortable choosing how much of your private life to share. Keeping some things to yourself could feel reassuring.",
+      "bad": "You might feel more exposed than you’d like. Other people’s interest in your private life could feel intrusive or difficult to manage.",
+      "mixed": "You might welcome a chance to confide in someone while wanting parts of your home life to stay private."
+    }
+  },
+  "Creativity": {
+    "Ideas": {
+      "good": "You might find it easier to imagine different ways of making something. Playing with possibilities could feel rewarding before you’ve settled on a favourite.",
+      "bad": "You might feel short of fresh ideas or unusually critical of the ones that come to mind. It could be hard to give a promising thought a chance.",
+      "mixed": "You might feel full of creative possibilities and reluctant to choose just one to follow."
+    },
+    "Enjoyment": {
+      "good": "You might find it easier to lose yourself in something you enjoy. Making time for fun could feel more natural.",
+      "bad": "You might feel pressure to be good at the things you do for pleasure. That could make it harder to relax and enjoy them.",
+      "mixed": "You might love the freedom of doing something for fun and still care a great deal about how it turns out."
+    },
+    "Courage": {
+      "good": "You might feel more willing to express yourself creatively, even when you’re unsure of the result. Being seen trying could feel less daunting.",
+      "bad": "You might feel more vulnerable to judgement about what you create. Worry about looking foolish could hold you back.",
+      "mixed": "You might feel excited about letting people see what you can do and nervous about revealing something personal."
+    },
+    "Ambition": {
+      "good": "You might feel inspired to aim higher with something you love doing. The thought of developing your talent could feel energising.",
+      "bad": "You might feel a discouraging gap between what you want to create and what you feel capable of right now.",
+      "mixed": "You might feel drawn to a bigger creative challenge while wanting to keep the pleasure of creating at your own pace."
+    },
+    "Discipline": {
+      "good": "You might find satisfaction in returning to a creative interest regularly. Patience with the slower parts of learning a skill could come more easily.",
+      "bad": "You might feel under pressure to make every creative effort count. Being strict with yourself could make it harder to get started.",
+      "mixed": "You might appreciate how regular practice helps you improve while missing the freedom to follow your mood."
+    },
+    "Experimentation": {
+      "good": "You might feel more playful and willing to try unfamiliar ways of doing things. Surprises could be part of the pleasure.",
+      "bad": "You might feel frustrated by the uncertainty of trying something new. Giving up control over the result could feel especially uncomfortable.",
+      "mixed": "You might be curious about what would happen if you did things differently and attached to the methods you already trust."
+    },
+    "Inspiration": {
+      "good": "You might feel more moved by what you see, hear or imagine. Turning those feelings into something of your own could come more naturally.",
+      "bad": "You might feel disconnected from what usually inspires you. It could be frustrating to struggle to express something you feel deeply.",
+      "mixed": "You might feel stirred by a vivid creative vision while feeling unsure how to bring it to life."
+    },
+    "Intensity": {
+      "good": "You might find it deeply satisfying to give your full attention to something you’re creating. Getting absorbed in it could feel energising.",
+      "bad": "You might find it hard to let go of imperfections in what you make. The urge to get everything right could become exhausting.",
+      "mixed": "You might love how completely a creative interest absorbs you and wish it were easier to switch off."
+    }
+  },
+  "Workload": {
+    "Organisation": {
+      "good": "You might feel more on top of what needs doing. Putting things in order could leave you with a clearer head.",
+      "bad": "You might feel overwhelmed by the effort of keeping track of everything. Even familiar tasks could seem difficult to organise.",
+      "mixed": "You might find reassurance in having a clear plan and feel daunted by seeing everything that needs doing at once."
+    },
+    "Cooperation": {
+      "good": "You might find it easier to work alongside others. Making use of each other’s strengths could feel natural and satisfying.",
+      "bad": "You might feel out of step with the people you’re working with. Depending on someone else’s way of doing things could test your patience.",
+      "mixed": "You might enjoy having someone to work with and still prefer to do certain things your own way."
+    },
+    "Pace": {
+      "good": "You might find a pace that feels both productive and sustainable. It could be easier to sense when to push on and when to ease off.",
+      "bad": "You might feel rushed or struggle to catch your breath between demands. Even a manageable amount of work could feel pressing.",
+      "mixed": "You might feel an urge to get through things quickly while knowing you’d feel better taking a little more time."
+    },
+    "Taking on more": {
+      "good": "You might feel ready to stretch yourself. Extra responsibility could feel interesting and well within your abilities.",
+      "bad": "You might feel pulled in too many directions or under pressure to say yes when you already feel stretched.",
+      "mixed": "You might welcome a fresh challenge and feel unsure how much more you have the energy for."
+    },
+    "Routine": {
+      "good": "You might find comfort in a familiar rhythm. Getting through everyday responsibilities could take less mental effort.",
+      "bad": "You might feel stuck doing the same things over and over. The predictability of your day could feel draining.",
+      "mixed": "You might appreciate how much easier a routine makes life while craving more variety in your day."
+    },
+    "Flexibility": {
+      "good": "You might feel more comfortable changing your approach as you go. Adjusting to shifting demands could come more easily.",
+      "bad": "You might find it tiring to keep adapting to what’s needed. A lack of predictability could leave you feeling unsettled.",
+      "mixed": "You might enjoy the freedom to rearrange your day and still want clearer boundaries around when you’re available."
+    },
+    "Setting priorities": {
+      "good": "You might have a clearer sense of what deserves your attention. Letting less important things wait could feel easier.",
+      "bad": "You might feel as though everything needs your attention at once. Choosing where to start could bring up doubt or guilt.",
+      "mixed": "You might feel clear about what matters most to you and still feel pulled towards what others consider urgent."
+    },
+    "Sharing the load": {
+      "good": "You might feel more comfortable asking for help and trusting others to do their share. Responsibility could feel lighter.",
+      "bad": "You might feel you’re carrying more than your fair share, especially the effort of remembering and planning what needs doing.",
+      "mixed": "You might feel relieved at the thought of sharing responsibility and uneasy about letting go of control over how things get done."
+    }
+  },
+  "Relationships": {
+    "Understanding": {
+      "good": "You might find it easier to put your feelings into words with someone close. Feeling heard and making sense of each other could come more naturally.",
+      "bad": "You might feel misunderstood or find it hard to see where someone close is coming from. Having to explain yourself could feel especially tiring.",
+      "mixed": "You might understand someone’s point of view and still feel they haven’t quite understood yours."
+    },
+    "Affection": {
+      "good": "You might find it easier to give and receive affection. Feeling appreciated, wanted and emotionally connected could come more naturally.",
+      "bad": "You might feel taken for granted, less appreciated or frustrated that you’re putting more effort into a relationship than you’re getting back. Small signs of rejection could sting more than usual.",
+      "mixed": "You might want more closeness while also needing some space. How you express affection and how someone else receives it might not quite match."
+    },
+    "Independence": {
+      "good": "You might feel more confident making choices for yourself while staying close to someone. Trusting your own judgement could feel easier.",
+      "bad": "You might feel torn between what you want and what you think someone close expects of you. Having to justify your choices could feel frustrating.",
+      "mixed": "You might want to make up your own mind while still caring deeply about someone else’s approval."
+    },
+    "Growing together": {
+      "good": "You might feel more hopeful about the direction a relationship is taking. Imagining a future that leaves room for both of you to grow could feel easier.",
+      "bad": "You might feel out of step with someone close or worry that you’re starting to want different things from the future.",
+      "mixed": "You might feel excited about where you could go together and unsure whether you’re both ready for the same changes."
+    },
+    "Commitment": {
+      "good": "You might feel more secure about what you can count on in a relationship. Making promises to each other could feel reassuring.",
+      "bad": "You might feel more sensitive to uncertainty about where you stand. The expectations that come with commitment could feel heavier than usual.",
+      "mixed": "You might want the reassurance of a lasting commitment and feel cautious about what it would ask of you."
+    },
+    "Personal freedom": {
+      "good": "You might find it easier to make room for your own interests alongside a close relationship. Time apart could feel comfortable.",
+      "bad": "You might feel restricted by expectations about how much time or attention you should give someone. Having time to yourself could feel especially important.",
+      "mixed": "You might want more freedom to do your own thing and miss the closeness of sharing everyday experiences."
+    },
+    "Empathy": {
+      "good": "You might find it easier to sense what someone close is feeling. Responding with warmth and understanding could come more naturally.",
+      "bad": "You might feel so caught up in someone else’s emotions that it becomes difficult to tell what you need yourself.",
+      "mixed": "You might feel deeply for someone while also needing a little distance from what they’re going through."
+    },
+    "Balance of power": {
+      "good": "You might feel more able to express your wishes and give equal weight to someone else’s. Making decisions together could feel fairer.",
+      "bad": "You might be more sensitive to whose wishes carry the most weight. Feeling overruled or taken for granted could bring up resentment.",
+      "mixed": "You might want a stronger say in the relationship while feeling uneasy about changing the balance between you."
+    }
+  },
+  "Shared money": {
+    "Agreements": {
+      "good": "You might find it easier to talk openly about shared costs. Feeling clear about what each person can expect could bring relief.",
+      "bad": "You might feel uneasy about what you’ve agreed to or unsure whether everyone understands their responsibilities in the same way.",
+      "mixed": "You might appreciate having clear terms and still want room to reconsider them as needs change."
+    },
+    "Fairness": {
+      "good": "You might feel more able to recognise what each person contributes. Finding a balance that feels fair could come more naturally.",
+      "bad": "You might feel especially sensitive to unequal contributions or worry that what you put in isn’t fully appreciated.",
+      "mixed": "You might see the appeal of splitting things equally and still feel that different circumstances deserve more consideration."
+    },
+    "Competing needs": {
+      "good": "You might find it easier to take your own financial needs seriously while making room for someone else’s priorities.",
+      "bad": "You might feel your needs come second when money decisions involve someone else. Having to compete for a share could feel upsetting.",
+      "mixed": "You might understand why something matters to someone else and feel reluctant to put your own priorities on hold."
+    },
+    "Pooling resources": {
+      "good": "You might feel more positive about what you could achieve by combining resources. Working towards a shared goal could feel encouraging.",
+      "bad": "You might feel exposed when your money is tied up with someone else’s. Losing track of what belongs to whom could feel unsettling.",
+      "mixed": "You might value the security of sharing what you have and want to keep some money entirely your own."
+    },
+    "Commitments": {
+      "good": "You might feel more settled about financial responsibilities you share. Knowing what you can count on from each other could bring reassurance.",
+      "bad": "You might feel weighed down by what you owe or anxious about being responsible for someone else’s share.",
+      "mixed": "You might value what a shared financial commitment makes possible and feel tied down by how long it lasts."
+    },
+    "Financial flexibility": {
+      "good": "You might feel more at ease adjusting shared spending as your needs change. Finding a workable compromise could feel easier.",
+      "bad": "You might feel boxed in by how much shared money is already spoken for. Even a small change could feel difficult to accommodate.",
+      "mixed": "You might welcome more freedom to change shared plans while wanting the reassurance of keeping some things fixed."
+    },
+    "Trust": {
+      "good": "You might feel more comfortable being honest about money with someone else. Sharing financial concerns could feel less exposing.",
+      "bad": "You might feel uneasy about what you don’t know about shared finances. Relying on someone else’s judgement could feel harder than usual.",
+      "mixed": "You might trust someone’s intentions and still want a clearer understanding of how your shared money is being used."
+    },
+    "Financial control": {
+      "good": "You might feel more confident having a say in how shared money is managed. Taking part in decisions could feel empowering.",
+      "bad": "You might feel closely scrutinised over spending or shut out of decisions that affect you financially.",
+      "mixed": "You might welcome a bigger say over shared money while feeling reluctant to carry more of the worry that comes with it."
+    }
+  },
+  "Travel": {
+    "Planning": {
+      "good": "You might feel more confident making plans to get away. Thinking through the details could add to the pleasure of looking forward to it.",
+      "bad": "You might feel overwhelmed by the decisions involved in going somewhere. Uncertainty about the details could make it harder to look forward to the experience.",
+      "mixed": "You might feel reassured by knowing what to expect and still want the freedom to change your mind along the way."
+    },
+    "Pleasure": {
+      "good": "You might feel more able to enjoy a change of scenery. Taking in unfamiliar sights and sounds at your own pace could feel especially satisfying.",
+      "bad": "You might put pressure on yourself to enjoy time away. High expectations could make it harder to appreciate what feels good in the moment.",
+      "mixed": "You might delight in the novelty of being away while missing the ease of familiar comforts."
+    },
+    "Adventure": {
+      "good": "You might feel braver about venturing beyond familiar surroundings. A little uncertainty could add to the excitement.",
+      "bad": "You might feel uneasy about how far you’re willing to venture outside your comfort zone. Pressure to be adventurous could take away some of the pleasure.",
+      "mixed": "You might feel drawn to the thrill of the unfamiliar and want the reassurance of knowing you can turn back."
+    },
+    "Exploration": {
+      "good": "You might feel more curious about places and ways of life beyond your own. Discovering something unfamiliar could feel especially rewarding.",
+      "bad": "You might feel restless with familiar surroundings or frustrated by how much of the world feels beyond your reach.",
+      "mixed": "You might feel eager to see as much as possible and equally drawn to staying long enough to get to know a place."
+    },
+    "Practical limits": {
+      "good": "You might feel more at ease choosing how far to go and how much to take on. A trip that fits your circumstances could feel genuinely appealing.",
+      "bad": "You might feel frustrated by the gap between where you’d like to go and what feels possible with the time, money or energy available to you.",
+      "mixed": "You might feel relieved at the thought of keeping things manageable and disappointed about what that could leave out."
+    },
+    "Spontaneity": {
+      "good": "You might feel more comfortable deciding where to go as the mood takes you. Leaving a little to chance could feel freeing.",
+      "bad": "You might feel unsettled by uncertainty when you’re away from familiar surroundings. Adapting on the spot could take more energy than usual.",
+      "mixed": "You might love the idea of setting off on impulse and still feel more comfortable with a plan to fall back on."
+    },
+    "Escapism": {
+      "good": "Even the thought of a change of scenery might help you put everyday concerns aside. A little distance could feel refreshing.",
+      "bad": "You might feel a strong urge to get away from everyday pressures. It could be hard to imagine feeling at ease wherever you are.",
+      "mixed": "The thought of getting away might lift your spirits and make you more aware of what feels hard to face at home."
+    },
+    "Changing beliefs": {
+      "good": "You might feel more open to letting unfamiliar experiences change how you see the world. Questioning old assumptions could feel liberating.",
+      "bad": "You might feel unsettled by views that challenge beliefs you’ve long relied on. It could be harder to feel sure of where you stand.",
+      "mixed": "You might feel drawn to a different way of seeing the world while still finding comfort in beliefs you grew up with."
+    }
+  },
+  "Career": {
+    "Reputation": {
+      "good": "You might feel more confident that the way others see your work reflects what you’re good at. Being known for those strengths could feel rewarding.",
+      "bad": "You might worry more about how others judge your abilities. You might feel you have to keep proving yourself.",
+      "mixed": "You might take pride in what you’re known for and wish others could see more of what you’re capable of."
+    },
+    "Recognition": {
+      "good": "You might feel more comfortable letting others see what you’ve achieved. Taking credit for your efforts could come more naturally.",
+      "bad": "You might feel overlooked or underappreciated. A lack of acknowledgement could make you question whether anyone notices what you contribute.",
+      "mixed": "You might want your efforts to be recognised while feeling uncomfortable being the centre of attention."
+    },
+    "Ambition": {
+      "good": "You might feel more confident about what you want to achieve in your working life. Aiming higher could feel exciting and within reach.",
+      "bad": "You might feel pressure to be further ahead than you are. Comparing your progress with other people’s could be especially discouraging.",
+      "mixed": "You might feel a strong desire to get ahead while questioning how much of your life you want to devote to work."
+    },
+    "Opportunities": {
+      "good": "You might feel more open to possibilities you hadn’t considered for your working life. It could be easier to see where your abilities might take you.",
+      "bad": "You might feel discouraged about the options available to you or doubtful about whether you’d be given a chance.",
+      "mixed": "You might feel excited about the prospect of a new direction and attached to what you already know and enjoy."
+    },
+    "Responsibility": {
+      "good": "You might feel more confident in your ability to handle responsibility. Being trusted with important decisions could feel satisfying.",
+      "bad": "You might feel the weight of other people’s expectations more strongly. Being held responsible for things outside your control could feel especially draining.",
+      "mixed": "You might take pride in being trusted with more and find it harder to leave those responsibilities behind when you switch off."
+    },
+    "Independence": {
+      "good": "You might feel more confident working on your own terms. Having room to use your judgement could bring out the best in you.",
+      "bad": "You might feel restricted by how much say others have over your work. Having to justify your approach could feel particularly frustrating.",
+      "mixed": "You might enjoy the freedom of making your own decisions and still want someone to turn to for guidance."
+    },
+    "Purpose": {
+      "good": "You might feel more connected to the reasons you do what you do. Seeing how your work fits your values could bring a sense of fulfilment.",
+      "bad": "You might question whether your work feels worthwhile. It could be harder to feel satisfied by achievements that mean little to you personally.",
+      "mixed": "You might care deeply about what your work contributes and feel less connected to what you do from day to day."
+    },
+    "Influence": {
+      "good": "You might feel more confident that your views carry weight. Helping shape the direction of a shared effort could feel rewarding.",
+      "bad": "You might feel you have little influence over decisions that affect your work. Getting people to take your views seriously could feel like a struggle.",
+      "mixed": "You might want your opinion to carry more weight and feel cautious about how your decisions could affect others."
+    }
+  },
+  "Friendships": {
+    "Staying in touch": {
+      "good": "You might feel more inclined to reach out to friends. Picking up a connection after time apart could feel easy and familiar.",
+      "bad": "You might feel you’re putting more effort into keeping friendships going than you’re getting back. Silence could feel particularly discouraging.",
+      "mixed": "You might enjoy feeling connected to friends and still find the expectation of being available tiring."
+    },
+    "Inclusion": {
+      "good": "You might feel more at ease taking part in a group. Feeling welcome and valued for who you are could come more naturally.",
+      "bad": "You might feel more sensitive to signs of being left out. Uncertainty about whether you’re wanted could make it harder to relax around friends.",
+      "mixed": "You might feel welcome in a group and still wonder how much of yourself you can comfortably share."
+    },
+    "Taking initiative": {
+      "good": "You might feel more confident bringing people together. Making the first move with friends could feel rewarding.",
+      "bad": "You might feel tired of being the one who gets things going. Having to risk a lukewarm response could feel more daunting than usual.",
+      "mixed": "You might enjoy bringing friends together and wish someone else would take the lead sometimes."
+    },
+    "Meeting people": {
+      "good": "You might feel more at ease getting to know someone new. Finding an interest in common could come more naturally.",
+      "bad": "You might feel self-conscious around unfamiliar people. The effort of making a good first impression could feel especially tiring.",
+      "mixed": "You might feel curious about making new connections and find yourself craving the ease of being with people who already know you."
+    },
+    "Loyalty": {
+      "good": "You might feel more secure in the friendships you can count on. Being there for each other could feel especially meaningful.",
+      "bad": "You might be more sensitive to doubts about who would stand by you. Feeling obliged to take someone’s side could also weigh on you.",
+      "mixed": "You might feel strongly about standing by a friend while wanting the freedom to disagree with them."
+    },
+    "Changing circles": {
+      "good": "You might feel more comfortable letting your social life change as your interests do. Different friendships could bring out sides of you that you enjoy.",
+      "bad": "You might feel unsettled by the thought of growing apart from friends. It could be harder to tell where you fit socially.",
+      "mixed": "You might feel drawn to new friendships and nostalgic for the familiarity of an older circle."
+    },
+    "Empathy": {
+      "good": "You might find it easier to tune in to how a friend is feeling. Offering comfort and accepting it in return could feel natural.",
+      "bad": "You might feel drained by the emotional weight of other people’s worries. You might wonder whether there’s room for your feelings too.",
+      "mixed": "You might value being someone friends confide in and feel unsure how much emotional support you have to give."
+    },
+    "Group dynamics": {
+      "good": "You might feel more comfortable finding your place among different personalities. Joining in without losing your own voice could feel easier.",
+      "bad": "You might feel caught between people or overshadowed by stronger personalities. Tension in a group could feel difficult to ignore.",
+      "mixed": "You might enjoy the energy of being part of a group and feel more yourself with some people than others."
+    }
+  },
+  "Rest": {
+    "Mental quiet": {
+      "good": "You might find it easier to let thoughts come and go without feeling you have to resolve them. Switching off could come more naturally.",
+      "bad": "You might feel mentally busy even when you have time to rest. It could be harder to let go of worries or unfinished thoughts.",
+      "mixed": "You might welcome a chance to let your mind wander and find it difficult to settle once your thoughts start flowing."
+    },
+    "Comfort": {
+      "good": "You might find it easier to let yourself relax. Simple pleasures could feel especially soothing and help you feel cared for.",
+      "bad": "You might long for comfort and find it harder to feel soothed by the things you usually enjoy. Letting yourself fully relax could take more time.",
+      "mixed": "You might enjoy a little indulgence and still feel a need for deeper rest."
+    },
+    "Restlessness": {
+      "good": "You might find it easier to release pent-up energy. A little movement could help you feel more settled and ready to rest.",
+      "bad": "You might feel too tired to do much and too restless to switch off. Slowing down could feel strangely uncomfortable.",
+      "mixed": "You might feel refreshed by keeping active and still sense that part of you needs to be still."
+    },
+    "Time to reflect": {
+      "good": "You might feel more able to make sense of your experiences. Looking back with a little distance could bring a sense of clarity.",
+      "bad": "You might find yourself going over the same thoughts without feeling any clearer. It could be harder to let go of what you wish you’d done differently.",
+      "mixed": "You might find it comforting to see how far you’ve come and feel tender about parts of the past that still matter to you."
+    },
+    "Protecting your time": {
+      "good": "You might feel more comfortable keeping time free for yourself. Letting other things wait while you rest could come more naturally.",
+      "bad": "You might feel guilty about taking time out or find it difficult to put your need for rest ahead of what others want from you.",
+      "mixed": "You might feel relieved to have time to yourself and uneasy about being less available to others."
+    },
+    "Changing routines": {
+      "good": "You might feel more open to finding different ways to unwind. Following your own energy levels could feel especially refreshing.",
+      "bad": "You might feel out of rhythm with your usual ways of resting. Uncertainty about when you’ll get to switch off could make it harder to relax.",
+      "mixed": "You might feel refreshed by a change of routine and still miss the reassurance of familiar habits."
+    },
+    "Sleep": {
+      "good": "You might feel more ready to let the day go when it’s time to sleep. Settling into a restful rhythm could come more naturally.",
+      "bad": "You might feel more alert than you’d like when you’re ready for sleep. Worrying about getting enough rest could make it harder to settle.",
+      "mixed": "You might feel a stronger need for sleep while wanting to hold on to the quiet time you have before drifting off."
+    },
+    "Time alone": {
+      "good": "You might find your own company especially refreshing. Having space to hear yourself think could help you feel more like yourself.",
+      "bad": "You might feel more aware of the difference between being alone and feeling lonely. Time on your own could feel less comforting than usual.",
+      "mixed": "You might crave solitude and still want to feel connected to someone. Both needs could feel equally important."
+    }
+  }
+}

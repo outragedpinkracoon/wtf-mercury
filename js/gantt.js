@@ -64,7 +64,9 @@ function renderGantt(){
     const phase=focusMonth===null?'':phaseFor(t,year,focusMonth,r.tone)
     if(phase===null)continue
     const area=areas[r.area]
-    const label=subtopic(r)
+    const topic=readings[area][r.planet].label
+    const label=escapeText(topic)
+    const meaning=timelineMeanings[area][topic][r.tone]
     const description=r.planet+' in '+zodiac[r.z]+(r.hit?' '+verbs[r.relation]+' natal '+r.body:'')
     let panels='',markers=''
     const bars=t.windows.map((w,j)=>{
@@ -91,7 +93,11 @@ function renderGantt(){
       <button class="gLabel" aria-expanded="false"><strong>${label}</strong>${person==='Both'?' <span class="gName">'+p+'</span>':''}
       ${phase?'<em>'+phase+'</em>':''}</button>
       <div class="track">${selection}${ticks}${bars}${markers}</div>
-      <div class="gInfo" hidden><div class="gPlanet">${description} · <b class="${r.tone}">${labels[r.tone]}</b></div>${panels}</div></div>`)
+      <div class="gInfo" hidden>
+        <b class="${r.tone}">${labels[r.tone]}</b>
+        <p class="gMeaning">${escapeText(meaning)}</p>
+        <div class="gPlanet">${description}</div>${panels}
+      </div></div>`)
   }
   const rows=[...groups].map(([area,{lines,lanes}])=>
     `<div class="gArea" style="--lanes:${lanes.length}">
