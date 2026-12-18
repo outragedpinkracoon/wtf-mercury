@@ -45,14 +45,12 @@
 <div class="tools">
 <div id="year"><button id="prev" aria-label="Previous year">‹</button><span id="yearText"></span><button id="next" aria-label="Next year">›</button></div>
 <div class="controls" id="people"><button data-person="Both">Both of us</button><button data-person="Val"><span class="val">●</span> Val</button><button data-person="Chris"><span class="chris">●</span> Chris</button></div>
-<button id="add">＋ Life event</button>
 </div>
 <div id="gantt" hidden></div>
 <div id="calendarView">
 <div id="verdict" aria-live="polite"></div>
 <div class="legend"><strong class="good">＋ Support</strong><strong class="mixed">± Mixed</strong><strong class="bad">− Friction</strong><span class="hint">Pick a month for the reading.</span></div>
 <div id="grid"></div></div>
-<button id="list">● Life events ↗</button>
 </section>
 <footer>Planet positions calculated offline with Astronomy Engine. Colours and stories are symbolic interpretations. <button id="method">How it works</button><br>UK towns adapted from <a href="https://www.geonames.org/" rel="noreferrer">GeoNames</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a></footer>
 </main>
@@ -90,16 +88,5 @@
 </form>
 </dialog>
 <!-- towns -->
-<dialog id="editor">
-<form id="form">
-<h2 id="formTitle">What happened?</h2>
-<label>When<input required type="date" id="when" min="1900-01-01" max="2100-12-31"></label>
-<label>Who<select id="who"><option>Both</option><option>Val</option><option>Chris</option></select></label>
-<label>What do you remember?<input id="memory" maxlength="120" required placeholder="The day I finally quit"></label>
-<p class="muted">Only kept in this tab until you refresh or close it.</p>
-<div class="flex"><button type="button" id="cancel">Cancel</button><button type="button" id="remove">Delete</button><button class="primary">Save event</button></div>
-</form>
-</dialog>
-<dialog id="eventList"><div class="flex"><h2>Real life</h2><button id="closeList">Close</button></div><p class="muted">Choose a memory to see the transits around it.</p><div id="events"></div></dialog>
 <!-- scripts -->
 </body></html>

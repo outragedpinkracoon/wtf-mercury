@@ -4,13 +4,8 @@ $('done').onclick=()=>$('settings').close()
 
 for(let i=1;i<270;i++) $('stars').insertAdjacentHTML('beforeend',`<i style="left:${i*37.13%100}%;top:${i*i*3.31%100}%;width:${1+i%2}px;aspect-ratio:1;opacity:${i%6/10}"></i>`)
 for(let j=-78;j<70;j+=3) $('bands').insertAdjacentHTML('beforeend',`<path d="M-80 ${j}q80 23 160 0" stroke-width="${j%5===0?4:1}" opacity=".27"/>`)
-let memories=[]
-const date=d=>new Date(d+'T00:00:00Z')
-const fmt=d=>date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
-
 const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const shownEvents=()=>memories.filter(m=>person==='Both'||m.person==='Both'||m.person===person).sort((a,b)=>a.date.localeCompare(b.date))
-let person='Both',year=2025,month=null,editing=null
+let person='Both',year=2025,month=null
 
 const natal={}
 const suns={Val:0,Chris:7}

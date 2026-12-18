@@ -30,8 +30,6 @@ function placement(p,r){
   return rising[p]===''?position:position+' · '+houses[area]+' house'
 }
 
-const current=()=>year+'-'+String((month??0)+1).padStart(2,'0')+'-01'
-const inMonth=i=>shownEvents().filter(m=>m.date.startsWith(String(year))&&Number(m.date.slice(5,7))===i+1)
 const people=()=>person==='Both'?['Val','Chris']:[person]
 const sign=t=>symbols[t]
 function yearStrip(t,i){
@@ -149,8 +147,8 @@ $('next').disabled=year===2100
 document.querySelectorAll('[data-person]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.person===person))
 $('grid').style.setProperty('--people',people().length)
 $('grid').innerHTML='<div class="line heading"><span>Month</span>'+people().map(p=>'<span>'+p+' <small>'+zodiac[rising[p]===''?suns[p]:rising[p]]+(rising[p]===''?' Sun':' rising')+'</small>'+'</span>').join('')+'</div>'+names.map((name,i)=>{
-const open=i===month,events=inMonth(i)
-return `<div class="line month"><button class="when" data-month="${i}" aria-label="${name} ${year}" aria-expanded="${open}">${name.slice(0,3)}${events.length?'<i>●</i>':''}</button>
+const open=i===month
+return `<div class="line month"><button class="when" data-month="${i}" aria-label="${name} ${year}" aria-expanded="${open}">${name.slice(0,3)}</button>
 ${people().map(p=>{
 const {tone,area}=results[p][i]
 const topic=escapeText(areas[area])
@@ -159,60 +157,24 @@ return `<button class="${tone}" aria-expanded="${open}" data-month="${i}" aria-l
 ${open?`<div class="reading"><div class="flex"><h2>${name} ${year}</h2><button id="collapse">Close ×</button></div>
 <div class="pair">${people().map(p=>story(p,i)).join('')}</div>
 ${debugDetails(i)}
-${events.map(m=>`<button class="memory" data-edit="${memories.indexOf(m)}">${fmt(m.date)} · ${m.person} · ${escapeText(m.text)} ${m.sample?'(sample)':''} ✎</button>`).join('')}
-<div><button class="memory" id="newMemory">＋ Add a memory</button></div></div>`:''}`
+</div>`:''}`
 }).join('')
 }
 function reveal(){
 const row=document.querySelector('.when[aria-expanded=true]')
 if(row&&row.getBoundingClientRect().bottom+340>innerHeight)row.scrollIntoView({block:'start'})
 }
-function viewEvent(m){
-timelineOpen=false
-setViewVisibility()
-year=Number(m.date.slice(0,4));month=Number(m.date.slice(5,7))-1
-render();document.querySelector('.when[aria-expanded=true]').scrollIntoView({block:'start'})
-}
 $('prev').onclick=()=>{year--;month=null;render()}
 $('next').onclick=()=>{year++;month=null;render()}
 document.addEventListener('click',e=>{
 const b=e.target.closest('button')
 if(!b)return
-const {person:p,month:i,event:m,edit}=b.dataset
+const {person:p,month:i}=b.dataset
 if(p){person=p;render()}
 if(i!==undefined||b.id==='collapse'){
 const n=i===undefined?month:Number(i)
 month=month===n?null:n
 render();document.querySelector('.when[data-month="'+n+'"]').focus({preventScroll:true});reveal()
 }
-if(m!==undefined){$('eventList').close();viewEvent(memories[m])}
-if(edit!==undefined)openEditor(memories[edit])
-if(b.id==='newMemory')openEditor(null)
 })
-function openEditor(m){
-editing=m
-$('formTitle').textContent=m?'Edit memory':'What happened?'
-$('when').value=m?.date||current()
-$('who').value=m?.person||person
-$('memory').value=m?.text||''
-$('remove').hidden=!m
-$('editor').showModal()
-}
-$('add').onclick=()=>openEditor(null)
-$('cancel').onclick=()=>$('editor').close()
-$('remove').onclick=()=>{memories=memories.filter(m=>m!==editing);$('editor').close();render()}
-$('form').onsubmit=e=>{
-e.preventDefault()
-if(!$('memory').value.trim())return
-const m={date:$('when').value,text:$('memory').value.trim(),person:$('who').value}
-if(editing)memories[memories.indexOf(editing)]=m
-else memories.push(m)
-if(m.person!==person)person='Both'
-$('editor').close();viewEvent(m)
-}
-$('list').onclick=()=>{
-$('events').innerHTML=shownEvents().map(m=>`<button data-event="${memories.indexOf(m)}">${fmt(m.date)} · ${m.person} · ${escapeText(m.text)}</button>`).join('')||'No memories yet.'
-$('eventList').showModal()
-}
-$('closeList').onclick=()=>$('eventList').close()
 render()

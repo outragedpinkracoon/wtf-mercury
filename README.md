@@ -15,10 +15,10 @@ The generated file works offline and is ignored by Git. Edit the sources below.
 - `js/calculations.js` calculates UK birth times, signs and transit scores.
 - `js/transits.js` follows sign visits and personal aspect windows (1° orb) across months and years.
 - `js/app.js` handles settings, town search and the birth form.
-- `js/timeline.js` renders the calendar, selects interpretations and manages memories.
+- `js/timeline.js` renders the calendar and selects interpretations for both views.
 - `build.rb` sets the topic and planet order, checks the data and bundles the page.
 
-Birth inputs and memories belong in the running app only. Refreshing clears them.
+Calculated birth charts stay in the current tab and clear on refresh.
 The source includes the two original display names and default Sun signs.
 
 ## Credits
