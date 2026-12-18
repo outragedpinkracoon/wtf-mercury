@@ -89,15 +89,16 @@ function transitFor(r){
   return transit
 }
 
-function phaseFor(transit,y,m){
+const returnText=tone=>tone==='bad'?returnLabel:'Back again'
+function phaseFor(transit,y,m,tone){
   const from=Date.UTC(y,m,1),until=Date.UTC(y,m+1,1)
   const within=ms=>ms>=from&&ms<until
   const {windows,peaks}=transit
   const active=windows.filter(w=>w.start<until&&w.end>from)
   if(!active.length)return null
-  const back=windows.slice(1).some(w=>within(w.start)) ||
-    peaks.slice(1).some(peak=>peak.backwards&&within(peak.ms))
-  if(back)return returnLabel
+  if(windows.slice(1).some(w=>within(w.start)))return returnText(tone)
+  // A second exact pass inside one continuous window isn't a re-entry.
+  if(peaks.slice(1).some(peak=>peak.backwards&&within(peak.ms)))return 'Repeat peak'
   const starts=active.some(w=>within(w.start)),ends=active.some(w=>within(w.end))
   if(starts&&ends)return 'Starts & ends'
   if(starts)return 'Starting'

@@ -18,6 +18,9 @@ The generated file works offline and is ignored by Git. Edit the sources below.
 - `js/calculations.js` calculates UK birth times, signs and transit scores.
 - `js/transits.js` follows sign visits and personal aspect windows (1° orb) across months and years.
 - `js/app.js` handles settings, town search and the birth form.
+- `js/gantt.js` shows personal calendar highlights within 1° of a natal aspect.
+  It checks the adjoining years for visits that cross New Year. A diamond
+  marks an exact contact and stripes mark a return during the displayed year.
 - `js/timeline.js` renders the calendar, selects interpretations and manages memories.
 - `build.rb` sets the topic and planet order, checks the data and bundles the page.
 

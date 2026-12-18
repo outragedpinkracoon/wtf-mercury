@@ -20,7 +20,8 @@ describe('When does this end?',()=>{
         expect(Math.abs(arc(130,longitude('Mercury',t)))).to.be.closeTo(1,0.002)
       }
     }
-    expect(phaseFor({windows,peaks},2025,7)).to.equal(returnLabel)
+    expect(phaseFor({windows,peaks},2025,7,'bad')).to.equal(returnLabel)
+    for(const tone of ['good','mixed'])expect(phaseFor({windows,peaks},2025,7,tone)).to.equal('Back again')
   })
   it('follows Saturn across New Year and its return to Pisces',()=>{
     const windows=passages('Saturn',Date.UTC(2025,0,1),345,15,false)
@@ -28,7 +29,7 @@ describe('When does this end?',()=>{
     expect(phaseFor(t,2025,0)).to.equal('Ongoing')
     expect(phaseFor(t,2025,4)).to.equal('Ending')
     expect(phaseFor(t,2025,6)).to.equal(null)
-    expect(phaseFor(t,2025,8)).to.equal(returnLabel)
+    expect(phaseFor(t,2025,8,'mixed')).to.equal('Back again')
     expect(phaseFor(t,2026,1)).to.equal('Ending')
   })
   it('shows both boundaries for a short window and handles 0° Aries',()=>{
@@ -45,7 +46,7 @@ describe('When does this end?',()=>{
   it('gives a repeated retrograde pass priority over an ongoing window',()=>{
     const windows=[{start:Date.UTC(2024,10,1),end:Date.UTC(2025,3,1)}]
     const peaks=[{ms:Date.UTC(2024,11,5)},{ms:Date.UTC(2025,0,10),backwards:true}]
-    expect(phaseFor({windows,peaks},2025,0)).to.equal(returnLabel)
+    expect(phaseFor({windows,peaks},2025,0,'bad')).to.equal('Repeat peak')
     expect(phaseFor({windows,peaks},2025,1)).to.equal('Ongoing')
   })
   it('shows just the topic in each cell and keeps dates in full readings',()=>{
