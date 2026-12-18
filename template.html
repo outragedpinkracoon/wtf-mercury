@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Cosmic Post-Mortem · Cosmically Unbothered</title>
+<!-- styles -->
+<body>
+<div id="stars"></div>
+<main>
+<nav><div class="brand">✦ Cosmically Unbothered</div><button class="tag" id="settingsBtn">Your signs ⚙</button></nav>
+<header>
+<small>The cosmic post-mortem</small>
+<h1>A year of luck<br><em>and fuckery.</em></h1>
+<p>Where did life give you a hand, and where did it give you the finger?</p>
+<svg id="planet" viewBox="0 0 340 235" fill="none" stroke="#ffda92" aria-hidden="true">
+<defs>
+<radialGradient id="orb" cx=".28" cy=".17" r=".87"><stop stop-color="#fff0c4"/><stop offset=".32" stop-color="#e3a584"/><stop offset=".68" stop-color="#945980"/><stop offset="1" stop-color="#271e49"/></radialGradient>
+<clipPath id="disc"><circle r="70"/></clipPath>
+<path id="star" d="M0-15Q1-1 10 0Q1 1 0 15Q-1 1-10 0Q-1-1 0-15" fill="#ffdf9d" stroke="none"/>
+</defs>
+<g transform="translate(170 117) rotate(-23)">
+<circle r="101" stroke-dasharray="1 5" opacity=".7"/><circle r="89" opacity=".24"/>
+<ellipse rx="160" ry="32" stroke-dasharray="2 5"/><ellipse rx="145" ry="26"/>
+<ellipse rx="128" ry="21" stroke-width="9" opacity=".55"/>
+<circle r="70" fill="url(#orb)"/>
+<g id="bands" clip-path="url(#disc)"></g>
+<path d="M-128 0a128 21 0 0 0 256 0" stroke-width="9" opacity=".8"/>
+<path d="M-140 0a140 25 0 0 0 280 0M-145 0a145 26 0 0 0 290 0M-115 0a115 18 0 0 0 230 0" stroke-width="1.6"/>
+<circle cx="91" cy="-43" r="6" fill="#ffda92"/>
+</g><use href="#star" x="53" y="63"/><use href="#star" x="282" y="162"/><use href="#star" transform="translate(301 141) scale(.45)"/><use href="#star" transform="translate(87 199) scale(.6)"/>
+</svg>
+</header>
+<section class="profiles" aria-labelledby="profilesTitle">
+<h2 id="profilesTitle">Who’s getting cosmically fucked?</h2>
+<p class="muted">Enter your birthday, birth time and UK birthplace to calculate your rising sign.</p>
+<div class="pair">
+<button id="birthVal" aria-haspopup="dialog"><span><strong class="val">Val</strong><span id="profileVal"></span></span><b>＋ Add birth details</b></button>
+<button id="birthChris" aria-haspopup="dialog"><span><strong class="chris">Chris</strong><span id="profileChris"></span></span><b>＋ Add birth details</b></button>
+</div>
+</section>
+<section aria-label="Shared timeline">
+<div class="tools">
+<div id="year"><button id="prev" aria-label="Previous year">‹</button><span id="yearText"></span><button id="next" aria-label="Next year">›</button></div>
+<div class="controls" id="people"><button data-person="Both">Both of us</button><button data-person="Val"><span class="val">●</span> Val</button><button data-person="Chris"><span class="chris">●</span> Chris</button></div>
+<button id="add">＋ Life event</button>
+</div>
+<div id="verdict" aria-live="polite"></div>
+<div class="legend"><strong class="good">＋ Cosmic benefit</strong><strong class="bad">− Cosmic disaster</strong><span class="hint">Pick a month for the story.</span></div>
+<div id="grid"></div>
+<button id="list">● Life events ↗</button>
+</section>
+<footer>Planet positions calculated offline with Astronomy Engine. Colours and stories are symbolic interpretations. <button id="method">How it works</button><br>UK towns adapted from <a href="https://www.geonames.org/" rel="noreferrer">GeoNames</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a></footer>
+</main>
+<dialog id="settings">
+<div class="flex"><h2>Your signs</h2><button id="done">Done</button></div>
+<p>Calculate your signs from a UK birthplace or pick a rising sign for Whole Sign houses.</p>
+<label><span id="signsVal">Val · Aries Sun</span><select id="Val"></select></label>
+<button id="calcVal">✦ Calculate Val’s signs</button>
+<label><span id="signsChris">Chris · Scorpio Sun</span><select id="Chris"></select></label>
+<button id="calcChris">✦ Calculate Chris’s signs</button>
+<p class="muted">Choices stay in this tab until you refresh.</p>
+<h3>How it works</h3>
+<p>Astronomy Engine 2.1.19 calculates tropical positions as seen from Earth at noon UTC each day for Mercury through Pluto, excluding Earth.</p>
+<p>Each planet in a sign gets one point per day, 14 extra for entering it, 20 for reversing direction and 8 for a major whole-sign aspect. The highest score gets the month. Daily samples can pick up a change a day later than the estimated UTC date shown in the reading. Ties go to the first planet in order from the Sun.</p>
+<p>Your chosen sign starts the count of twelve life areas. Trines and sextiles get green. Squares and oppositions get red. For the same sign or no major aspect, Mercury, Venus and Jupiter get green and the rest get red.</p>
+<p>The annual summary lists the most frequent topics first. A topic can appear on both sides in different months. These are playful editorial rules, not predictions or measurements of how your year went.</p>
+</dialog>
+<dialog id="birth">
+<form id="birthForm" autocomplete="off">
+<small>UK birth chart</small>
+<h2 id="birthTitle"></h2>
+<label>Birth date<input id="birthday" type="date" min="1900-01-01" required></label>
+<label>Local birth time<input id="birthtime" type="time" required></label>
+<label>UK town or city<input id="town" type="search" placeholder="Start typing a town" spellcheck="false" autocorrect="off" required></label>
+<label id="placeField" hidden>Confirm birthplace<select id="place" required></select></label>
+<p class="muted" id="matches" aria-live="polite"></p>
+<label id="clockField" hidden>Which occurrence of this time?<select id="clock"><option value="">Choose one</option><option value="0">First, before clocks went back</option><option value="1">Second, after clocks went back</option></select></label>
+<p id="birthError" role="alert"></p>
+<p class="muted">Use the nearest listed town if yours is missing. The calculation runs offline. We clear these fields when you finish and keep only the signs until refresh.</p>
+<div class="flex"><button type="button" id="cancelBirth">Cancel</button><button class="primary">Calculate signs</button></div>
+</form>
+</dialog>
+<!-- towns -->
+<dialog id="editor">
+<form id="form">
+<h2 id="formTitle">What happened?</h2>
+<label>When<input required type="date" id="when" min="1900-01-01" max="2100-12-31"></label>
+<label>Who<select id="who"><option>Both</option><option>Val</option><option>Chris</option></select></label>
+<label>What do you remember?<input id="memory" maxlength="120" required placeholder="The day I finally quit"></label>
+<p class="muted">Only kept in this tab until you refresh or close it.</p>
+<div class="flex"><button type="button" id="cancel">Cancel</button><button type="button" id="remove">Delete</button><button class="primary">Save event</button></div>
+</form>
+</dialog>
+<dialog id="eventList"><div class="flex"><h2>Real life</h2><button id="closeList">Close</button></div><p class="muted">Choose a memory to see the transits around it.</p><div id="events"></div></dialog>
+<!-- scripts -->
+</body></html>
