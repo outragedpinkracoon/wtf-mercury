@@ -127,35 +127,33 @@ describe('Overlapping influences',()=>{
     }
   })
 })
-describe('Published retrograde dates',()=>{
-  it('match the calculated UK dates',()=>{
-    const ukDay=ms=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(ms)
-    const backwards=ms=>movement('Mercury',ms)<0
-    const day=86400000,expected=[]
-    const years=[...document.querySelectorAll('#retrogrades h3')].map(h=>+h.textContent.match(/\d{4}/)[0])
-    let start=null
-    for(let ms=Date.UTC(years[0],0,1);ms<Date.UTC(years.at(-1)+1,0,31);ms+=day){
-      if(backwards(ms)===backwards(ms+day))continue
-      let from=ms,to=ms+day
-      while(to-from>30000){
-        const mid=(from+to)/2
-        if(backwards(mid)===backwards(from))from=mid
-        else to=mid
-      }
-      if(backwards(to))start=to
-      else if(start&&years.includes(+ukDay(start).slice(0,4))){
-        expected.push([ukDay(start),ukDay(to)])
-      }
-    }
-    const listed=[...document.querySelectorAll('#retrogrades li')].map(li=>
-      [...li.querySelectorAll('time')].map(t=>t.getAttribute('datetime')))
-    expect(listed).to.eql(expected)
+describe('Retrograde dates',()=>{
+  const listed=()=>[...$('retroYears').querySelectorAll('ul')].map(ul=>[...ul.children].map(li=>li.textContent))
+  const tagged=()=>[...$('retroYears').querySelectorAll('[data-tag]')].map(li=>li.dataset.tag+' '+li.textContent)
+  const years=()=>[...$('retroYears').querySelectorAll('h3')].map(h=>Number(h.textContent.match(/\d{4}/)[0]))
+  afterEach(()=>renderRetrogrades(Date.now()))
+  it('match the known UK dates for 2027 and 2028',()=>{
+    renderRetrogrades(Date.UTC(2026,11,31))
+    expect(years()).to.eql([2027,2028])
+    expect(listed()).to.eql([
+      ['9 Feb to 3 Mar','10 Jun to 4 Jul','7 Oct to 28 Oct'],
+      ['24 Jan to 14 Feb','21 May to 14 Jun','19 Sept to 11 Oct']])
+    expect(tagged()).to.eql(['Next 9 Feb to 3 Mar'])
   })
-  it('agree with the answer at the top of the page, whatever time it is viewed',()=>{
-    for(const hour of [0,16,23]){
-      const {retrograde,until}=mercuryStatus(Date.UTC(2026,11,31,hour))
-      expect(retrograde).to.be.false
-      expect(dateLabel.format(until)).to.equal('9 Feb 2027')
+  it('mark one that is happening now, and move on a year after the last one',()=>{
+    renderRetrogrades(Date.UTC(2027,5,20))
+    expect(tagged()).to.eql(['Now 10 Jun to 4 Jul'])
+    renderRetrogrades(Date.UTC(2028,10,1))
+    expect(years()).to.eql([2029,2030])
+  })
+  it('always have one current or next date that agrees with the yellow strip',()=>{
+    for(let y=2026;y<2040;y++)for(const m of [0,3,6,9,11]){
+      const now=Date.UTC(y,m,28)
+      const {next,years}=upcomingRetrogrades(now)
+      const {retrograde,until}=mercuryStatus(now)
+      expect(ukLong.format(retrograde?next.end:next.start)).to.equal(ukLong.format(until))
+      expect(next.start<=now).to.equal(retrograde)
+      for(const {spells} of years)expect(spells.length).to.be.within(3,4)
     }
   })
 })

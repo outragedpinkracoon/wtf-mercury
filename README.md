@@ -17,12 +17,8 @@ filled in. To use your own details, create `data/local.json` and rebuild:
 Both files are ignored by Git. Publish only `index.html`, `privacy.html`, `terms.html` and `share.png`.
 
 - `template.html` contains the page layout and three build placeholders.
-  It also lists the Mercury retrograde dates for search engines. Add a new year
-  to the list, and update the year in the page title and descriptions, each December.
-  `test/transits.test.js` checks the dates.
 - `share.png` is the preview image shown when someone shares a link. When it changes, raise the
-  number in `share.png?v=2` in `template.html` so apps fetch the new one. The `og:` tags are for people
-  seeing a shared link. The title and description above them are for search engines.
+  number in `share.png?v=2` in `template.html` so apps fetch the new one.
 - `css/style.css` controls the appearance. The build embeds the files in `fonts/`.
 - `data/interpretations.json` maps each life area and planet to a sub-area via
   `label`. The older monthly wording and `data/natal.json` are kept for reference.
@@ -32,7 +28,7 @@ Both files are ignored by Git. Publish only `index.html`, `privacy.html`, `terms
 - `data/uk-towns.json` contains town and district names, latitude and longitude.
 - `js/calculations.js` calculates UK birth times, signs and transit scores.
 - `js/transits.js` follows sign visits and personal aspect windows (1° orb) across months and years.
-- `js/mercury.js` draws Mercury, its moods and one-liners, and checks whether it’s retrograde today.
+- `js/mercury.js` draws Mercury, its moods and one-liners, and works out the retrograde dates.
 - `js/wheel.js` draws the year wheel, the month beside it and the wheel or list switch.
 - `privacy-template.html` is the privacy statement. Update it whenever stored data, hosting or contact details change.
 - `terms-template.html` is the disclaimer. The birth form and footer link to it.

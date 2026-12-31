@@ -50,15 +50,44 @@ function mercuryStatus(ms){
   }
   return {retrograde,until}
 }
+// UK dates, because a late-night change can fall on the next day in summer time.
+const ukFormat=options=>new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',day:'numeric',month:'short',...options})
+const ukShort=ukFormat(),ukLong=ukFormat({year:'numeric'})
+const ukYear=ms=>Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric'}).format(ms))
+
+// Every retrograde that starts in the given years, in order.
+function retrogrades(first,last){
+  const found=[]
+  let ms=Date.UTC(first,0,1),start=null
+  while(ukYear(ms)<=last||start!==null){
+    const {retrograde,until}=mercuryStatus(ms)
+    if(!retrograde)start=ukYear(until)<=last?until:null
+    else if(start!==null){
+      found.push({start,end:until})
+      start=null
+    }
+    ms=until
+  }
+  return found
+}
+// Show the year of the current or next retrograde, and the one after.
+function upcomingRetrogrades(now){
+  const thisYear=ukYear(now)
+  const all=retrogrades(thisYear-1,thisYear+2)
+  const next=all.find(({end})=>end>now)
+  const year=ukYear(next.start)
+  return {next,years:[year,year+1].map(y=>({year:y,spells:all.filter(({start})=>ukYear(start)===y)}))}
+}
+function renderRetrogrades(now){
+  const {next,years}=upcomingRetrogrades(now)
+  $('retroYears').innerHTML=years.map(({year,spells})=>`<div><h3><span>Mercury retrograde</span> ${year}</h3><ul>${spells.map(s=>
+    `<li${s===next?` data-tag="${s.start<=now?'Now':'Next'}"`:''}><b>${ukShort.format(s.start)} to ${ukShort.format(s.end)}</b></li>`).join('')}</ul></div>`).join('')
+}
 function renderHero(){
-  const {retrograde,until}=mercuryStatus(Date.now())
+  const now=Date.now()
+  const {retrograde,until}=mercuryStatus(now)
   $('heroMercury').innerHTML=mercurySvg(retrograde?'bad':'good')
   $('verdictNow').textContent=retrograde?'Yes.':'Nope.'
-  $('verdictUntil').textContent=(retrograde?'Expect nonsense until ':'Next one starts on ')+dateLabel.format(until)+'.'
-  // Point out the current or next spell in the published list. Its dates are UK dates.
-  const ukToday=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(Date.now())
-  const spells=[...document.querySelectorAll('#retrogrades li')]
-  const starts=li=>li.querySelector('time').getAttribute('datetime')
-  const spell=retrograde?spells.findLast(li=>starts(li)<=ukToday):spells.find(li=>starts(li)>=ukToday)
-  if(spell)spell.dataset.tag=retrograde?'Now':'Next'
+  $('verdictUntil').textContent=(retrograde?'Expect nonsense until ':'Next one starts on ')+ukLong.format(until)+'.'
+  renderRetrogrades(now)
 }
