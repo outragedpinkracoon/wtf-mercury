@@ -57,9 +57,9 @@ function fuckeryInYear(spells,now){
   return {mood:'mixed',title:`${plural(bad.length,'lot')} of fuckery in ${year}.`,
     detail:nextUp(first,'First up')}
 }
-function spellNotes({r,w}){
+function spellNotes({r,w},intro=''){
   return `${w.peaks.map(h=>'<p>◆ Strongest on '+dateLabel.format(h.ms)+'</p>').join('')}
-    <p class="nerdy">For the astrology nerds: ${r.planet} in ${zodiac[r.z]}${r.hit?' '+verbs[r.relation]+' natal '+r.body:''}</p>`
+    <p class="nerdy">${intro}${r.planet} in ${zodiac[r.z]}${r.hit?' '+verbs[r.relation]+' natal '+r.body:''}</p>`
 }
 // Returning fuckery gets a proper greeting. Other returns just say “Back”.
 const itsBack=({r,returning})=>returning&&r.tone==='bad'?'<span class="itsBack">Oh for fuck’s sake, it’s back</span>':''
@@ -89,7 +89,7 @@ function spellRow(s){
       <span class="what">${itsBack(s)}<b class="${r.tone}">${sign(r.tone)} ${label}</b>
       <span class="muted">${nameOf(p)} · ${escapeText(areas[r.area])} · ${length?plural(length,'day'):'Under a day'}</span></span>
     </summary>
-    <p>${meaning}</p>${next?`<p>Back again on ${shortDate(next.start)}.</p>`:''}${spellNotes(s)}
+    <p>${meaning}</p>${next?`<p>Back again on ${shortDate(next.start)}.</p>`:''}${spellNotes(s,'<b>Nerd version:</b> ')}
   </details>`
 }
 function renderEndings(){

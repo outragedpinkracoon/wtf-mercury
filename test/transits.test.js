@@ -46,7 +46,7 @@ describe('When does this end?',()=>{
       expect(topic.parentElement.getAttribute('aria-label')).to.match(/Good shit|Mixed|Fuckery/)
     }
     for(const p of people())for(let i=0;i<12;i++){
-      expect(story(p,i)).to.include('For the astrology nerds').and.not.include('undefined').and.not.include('>null<')
+      expect(story(p,i)).to.include('Nerd version:').and.not.include('undefined').and.not.include('>null<')
     }
   })
 })

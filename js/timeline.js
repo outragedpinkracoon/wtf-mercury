@@ -92,7 +92,7 @@ function story(p,i){
     <details class="mainDates"><summary>${from===to?from:from+' to '+to}<span>Why?</span></summary>
       <p class="because">${escapeText(because(p,r))}</p>
       ${timing(r,i)}
-      <p class="nerdy">For the astrology nerds: ${escapeText(placement(p,r))}</p>
+      <p class="nerdy"><b>Nerd version:</b> ${escapeText(placement(p,r))}</p>
     </details>
   </article>`
 }
