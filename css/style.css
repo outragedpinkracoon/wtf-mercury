@@ -66,8 +66,7 @@ h1 em{display:inline-block;background:var(--pink);color:var(--deep);padding:.02e
 .mercury .shade{fill:#d93d82}
 .mercury .crater{fill:#d93d82}
 .mercury :is(.wings,.eyes){fill:var(--cream)}
-.mercury .wings{stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
-.mercury .hat{fill:var(--good);stroke:var(--ink);stroke-width:3}
+.mercury .wings{stroke:var(--ink);stroke-width:4;stroke-linejoin:round}
 .mercury .pupils{fill:var(--ink);transform:var(--look,translate(-5px,3px));transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .mercury .face{fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
 .mercury .mouth{fill:var(--ink)}

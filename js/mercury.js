@@ -9,14 +9,16 @@ const faces={
   mixed:'<path d="M-44-24h30M14-40q16-9 30 2"/><path d="M-24 36q10-9 20 0t22-5"/>',
   bad:'<path d="M-48-38l36 15M48-38l-36 15"/><path d="M-27 45q27-24 54 0"/>'
 }
-const wing='<path d="M0 6C-10-30-42-56-82-52q4 14 16 18-10 2-14-1 4 16 18 18-8 4-12 2 8 18 32 18 18 8 42 3Z"/>'
+// Three chunky feathers, drawn from the root. The angle follows the mood: up, one of each, or drooping.
+const wing='<path d="M10 16C-4-12-28-44-72-50C-86-51-88-37-77-32C-88-29-85-15-73-14C-81-7-74 5-61 4C-42 20-14 26 10 16Z"/>'
+const wingAngles={good:[22,22],mixed:[20,-24],bad:[-26,-26]}
 function mercurySvg(mood){
+  const [left,right]=wingAngles[mood]
   return `<svg class="mercury ${mood}" viewBox="-150 -135 300 265" aria-hidden="true">
-    <g class="wings"><g transform="translate(-68 -52)">${wing}</g><g transform="translate(68 -52) scale(-1 1)">${wing}</g></g>
+    <g class="wings"><g transform="translate(-82 -26) rotate(${left}) scale(.8)">${wing}</g><g transform="translate(82 -26) scale(-1 1) rotate(${right}) scale(.8)">${wing}</g></g>
     <circle class="body" r="92"/>
     <path class="shade" d="M62-68A92 92 0 1 1-68 62A104 104 0 0 0 62-68Z"/>
     <g class="crater"><circle cx="-62" cy="28" r="11"/><circle cx="-44" cy="58" r="6"/><circle cx="66" cy="22" r="8"/></g>
-    <path class="hat" d="M-82-42A92 92 0 0 1 82-42Q0-68-82-42Z"/><circle class="hat" cy="-96" r="9"/>
     <g class="eyes"><circle cx="-28" cy="-3" r="19"/><circle cx="28" cy="-3" r="19"/></g>
     <g class="pupils"><circle cx="-28" cy="-3" r="9"/><circle cx="28" cy="-3" r="9"/></g>
     <g class="face">${faces[mood]}</g>

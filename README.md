@@ -18,7 +18,7 @@ Both files are ignored by Git. Publish only `index.html`, `privacy.html`, `terms
 
 - `template.html` contains the page layout and three build placeholders.
 - `share.png` is the preview image shown when someone shares a link. When it changes, raise the
-  number in `share.png?v=2` in `template.html` so apps fetch the new one.
+  number in `share.png?v=3` in `template.html` so apps fetch the new one.
 - `css/style.css` controls the appearance. The build embeds the files in `fonts/`.
 - `data/interpretations.json` maps each life area and planet to a sub-area via
   `label`. The older monthly wording and `data/natal.json` are kept for reference.
