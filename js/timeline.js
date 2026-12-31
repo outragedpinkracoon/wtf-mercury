@@ -19,7 +19,7 @@ function placement(p,r){
   const {planet,z,area,events,hit}=r
   const moves=events.map(e=>e.type)
   let position
-  if(hit)position=planet+' in '+zodiac[z]+' '+verbs[r.relation]+' your natal '+r.body
+  if(hit)position=planet+' in '+zodiac[z]+' '+verbs[r.relation]+(p==='you'?' your':' their')+' natal '+r.body
   else if(moves.includes('backs into')){
     position=planet+' returns to '+zodiac[z]+' in retrograde'
     if(moves.includes('turns direct in'))position+=' and turns direct'

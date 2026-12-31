@@ -87,6 +87,12 @@ describe('Overlapping influences',()=>{
     expect(details.open).to.be.true
     expect(details.querySelector('.timing').textContent).to.match(/\d{4}/)
   })
+  it('says whose birth chart it means on each person’s card',()=>{
+    const hit={planet:'Venus',body:'Sun',relation:'conjunction'}
+    const r={...results.you[0],...hit,hit}
+    expect(placement('you',r)).to.include('meets your natal Sun')
+    expect(placement('other',r)).to.include('meets their natal Sun')
+  })
   it('explains the red Jupiter in Cancer highlight before opening the timeline',()=>{
     month=5
     render()
