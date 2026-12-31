@@ -151,8 +151,6 @@ const views={calendar:'calendarView',timeline:'gantt',why:'whyView',good:'whyVie
 for(const view of Object.keys(views)){
   $(view+'Tab').onclick=()=>{
     if(view===activeView)return
-    // Take a month chosen in the timeline back to the other views.
-    if(activeView==='timeline'&&(month!==null||timingMonth!==defaultMonth()))month=timingMonth
     activeView=view
     for(const [key,id] of Object.entries(views)){
       $(id).hidden=id!==views[view]
@@ -160,7 +158,6 @@ for(const view of Object.keys(views)){
     }
     if(view==='timeline'){
       focusMonth=month
-      timingMonth=focusMonth??defaultMonth()
       renderGantt()
     }
     if(view==='calendar')render()

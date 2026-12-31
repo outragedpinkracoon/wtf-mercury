@@ -1,10 +1,10 @@
 // The chart expands calendar highlights to their complete visits.
 // One row can include several passes, separated by real gaps.
 let focusMonth=null
-function chartRows(){
+function visitRows(picked){
   const rows=new Map()
   for(const p of people()){
-    results[p].forEach(r=>{
+    picked[p].forEach(r=>{
       const t=transitFor(r)
       // Crossing times are refined to about a minute. Group visits
       // using the first day of the loop as its identifier.
@@ -14,8 +14,11 @@ function chartRows(){
       if(!rows.has(id))rows.set(id,{p,r,t})
     })
   }
+  return [...rows.values()]
+}
+function chartRows(){
   const visibleStart=row=>row.t.windows.find(w=>w.end>Date.UTC(year,0,1)).start
-  return [...rows.values()].sort((a,b)=>visibleStart(a)-visibleStart(b))
+  return visitRows(results).sort((a,b)=>visibleStart(a)-visibleStart(b))
 }
 function visitDetails(r,t,j,carried,peaks){
   const w=t.windows[j],previous=carried?null:t.windows[j-1],next=t.windows[j+1]
@@ -36,77 +39,96 @@ function visitDetails(r,t,j,carried,peaks){
 }
 // A calendar pick can span several months or return after a gap.
 // Keep each spell separate and compare actual instants before rounding to dates.
-let timingMonth=null
-function monthSpells(rows,from,until){
-  return rows.flatMap(({p,r,t})=>t.windows.map((w,j)=>({
-    p,r,w,next:t.windows[j+1],last:t.windows.at(-1),returning:j>0
-  }))).filter(({w})=>w.start<until&&w.end>from)
-    .sort((a,b)=>a.w.end-b.w.end)
+function spellsBetween(rows,from,until){
+  return rows.flatMap(({p,r,t})=>t.windows.map((w,j)=>({p,r,w,next:t.windows[j+1],returning:j>0})))
+    .filter(({w})=>w.start<until&&w.end>from)
+    .sort((a,b)=>a.w.start-b.w.start||a.w.end-b.w.end)
 }
+const daysBetween=(a,b)=>Math.floor(b/dayMs)-Math.floor(a/dayMs)
+const plural=(n,word)=>n+' '+word+(n===1?'':'s')
+// Name the person only when two people are showing.
+const nextUp=(s,lead)=>`${lead}${people().length>1?' for '+nameOf(s.p):''}: ${reading(s.r).label}, from <b>${shortDate(s.w.start)}</b> to <b>${shortDate(s.w.end)}</b>.`
 
-function monthTimeline(rows,i){
-  const from=Date.UTC(year,i,1),until=Date.UTC(year,i+1,1)
-  const spells=monthSpells(rows,from,until)
-  const friction=spells.filter(s=>s.r.tone==='bad')
-  const current=year===today.getFullYear()&&i===today.getMonth()
-  const ref=current?today.getTime():from
-  const active=friction.filter(({w})=>w.start<=ref&&ref<w.end)
-  const upcoming=friction.filter(({w})=>w.start>ref).sort((a,b)=>a.w.start-b.w.start)[0]
-  const first=active[0]||upcoming
-  const subject=s=>nameOf(s.p)+' · '+reading(s.r).label
-  const when=current?'today':'on 1 '+names[i].slice(0,3)
-  const ended=ms=>ms<today.getTime()
-  const exit=ms=>(ended(ms)?'Ended ':'Ends ')+shortDate(ms)
-  let answer='No fuckery this month.'
-  if(first){
-    const end=first.w.end
-    const last=active.at(-1)?.w.end
-    const title=subject(first)
-    if(active.length>1){
-      answer=`${active.length} lots of fuckery ${when}.<br>`
-      answer+=shortDate(end)===shortDate(last)?
-        `They all end on <strong>${shortDate(last)}</strong>.`:
-        `${title} ends first, on <strong>${shortDate(end)}</strong>. ${subject(active.at(-1))} ends last, on <strong>${shortDate(last)}</strong>.`
-    }else{
-      const start=active.length?'':(ended(first.w.start)?'Started ':'Starts ')+shortDate(first.w.start)+'. '
-      answer=`<span class="bad">− ${title}</span><br>${start}<strong>${exit(end)}</strong>.`
-    }
-    if(first.next)answer+=`<br>${active.length>1?title+' comes back':'Comes back'} on <strong>${shortDate(first.next.start)}</strong>. Sorry.`
-  }else if(friction.length)answer='This month’s fuckery ended on <strong>'+shortDate(friction.at(-1).w.end)+'</strong>.'
-  const mixed=spells.filter(({r,w})=>r.tone==='mixed'&&w.start<=ref&&w.end>ref)
-  if(!first&&mixed.length){
-    const end=mixed.at(-1).w.end
-    answer+=(mixed.length>1?' The last of the mixed stuff ':' Something mixed ')+(ended(end)?'ended':'ends')+' on <strong>'+shortDate(end)+'</strong>.'
+// One plain answer about fuckery at this moment: how long is left, or when more is due.
+function fuckeryNow(spells,now){
+  const bad=spells.filter(s=>s.r.tone==='bad')
+  const active=bad.filter(({w})=>w.start<=now&&now<w.end).sort((a,b)=>a.w.end-b.w.end)
+  const next=bad.filter(({w})=>w.start>now).sort((a,b)=>a.w.start-b.w.start)[0]
+  if(!active.length)return {
+    mood:'good',title:'No fuckery right now.',
+    detail:next?nextUp(next,'Next up'):'None on the way either. Enjoy it.'
   }
-  const pct=ms=>100*(Math.max(from,Math.min(ms,until))-from)/(until-from)
-  const lines=spells.map(s=>{
-    const {p,r,w,next,last,returning}=s
-    const overlaps=spells.filter(o=>o!==s&&o.w.start<w.end&&w.start<o.w.end)
-    const again=next?'. Back on '+shortDate(next.start)+', finally over on '+shortDate(last.end):''
-    return `<details class="spell">
-      <summary>
-        <span><span class="muted">${nameOf(p)} · ${areas[r.area]}${returning?' · Back again':''}</span>
-        <b class="${r.tone}">${sign(r.tone)} ${reading(r).label}</b></span>
-        <span class="duration ${r.tone}" aria-hidden="true"><i style="left:${pct(w.start)}%;width:${pct(w.end)-pct(w.start)}%"></i></span>
-        <span class="exit">${exit(w.end)}${next?'<br>Back '+shortDate(next.start):''}</span>
-      </summary>
-      <p>${reading(r).meaning}</p>
-      <p>${dateRange(w)}${again}</p>
-      ${w.peaks.map(h=>'<p>◆ Strongest on '+dateLabel.format(h.ms)+'</p>').join('')}
-      <p class="muted">For the astrology nerds: ${r.planet} in ${zodiac[r.z]}${r.hit?' '+verbs[r.relation]+' natal '+r.body:''}</p>
-      ${overlaps.length?'<h3>Going on at the same time</h3>'+overlaps.map(o=>{
-        const a=shortDate(Math.max(from,w.start,o.w.start))
-        const b=shortDate(Math.min(until,w.end,o.w.end)-1)
-        return `<p><span class="${o.r.tone}">${sign(o.r.tone)} ${subject(o)}</span> · ${a===b?a:a+' – '+b}</p>`
-      }).join(''):''}
-    </details>`
-  }).join('')
-  return `<div class="flex"><h2>When does it end?</h2>
-    <select id="timingMonth" aria-label="Timeline month">${names.map((name,n)=>`<option value="${n}" ${i===n?'selected':''}>${name}</option>`).join('')}</select></div>
-    <p class="answer" aria-live="polite">${answer}</p>
-    <p class="muted">Each bar shows the days it covers in ${names[i]}. Open a row to read more.</p>
-    <div class="scaleDates" aria-hidden="true"><span>1 ${names[i].slice(0,3)}</span><span>15</span><span>${shortDate(until-1)}</span></div>
-    ${lines||'<p>Nothing going on this month.</p>'}`
+  const end=active.at(-1).w.end
+  const left=daysBetween(now,end)
+  const after=!next?'':next.w.start<end
+    ?` More turns up on <b>${shortDate(next.w.start)}</b>. Sorry.`
+    :` Then you’re clear until <b>${shortDate(next.w.start)}</b>.`
+  return {
+    mood:'bad',title:left?plural(left,'more day')+' of fuckery.':'Last day of fuckery.',
+    detail:(active.length>1?'The last of it ends on ':(people().length>1?'For '+nameOf(active[0].p)+', ':'')+reading(active[0].r).label+' ends on ')+`<b>${shortDate(end)}</b>.`+after
+  }
+}
+function fuckeryInYear(spells,now){
+  const bad=spells.filter(s=>s.r.tone==='bad')
+  if(!bad.length)return {mood:'good',title:`No fuckery in ${year}.`,detail:'Not one bit.'}
+  if(year<new Date(now).getUTCFullYear()){
+    const end=Math.max(...bad.map(s=>s.w.end))
+    return end>now?{mood:'bad',title:`${year} isn’t done with you.`,detail:`The last of its fuckery ends on <b>${dateLabel.format(end)}</b>.`}
+      :{mood:'good',title:`You survived ${year}.`,detail:`The last of its fuckery ended on <b>${shortDate(end)}</b>.`}
+  }
+  const first=bad[0]
+  return {mood:'mixed',title:`${plural(bad.length,'lot')} of fuckery in ${year}.`,
+    detail:nextUp(first,'First up')}
+}
+function spellNotes({r,w}){
+  return `${w.peaks.map(h=>'<p>◆ Strongest on '+dateLabel.format(h.ms)+'</p>').join('')}
+    <p class="nerdy">For the astrology nerds: ${r.planet} in ${zodiac[r.z]}${r.hit?' '+verbs[r.relation]+' natal '+r.body:''}</p>`
+}
+function nowCard(s,now){
+  const {p,r,w,next}=s
+  const {label,meaning}=reading(r)
+  const left=daysBetween(now,w.end)
+  const done=100*(now-w.start)/(w.end-w.start)
+  return `<article class="personStory ${r.tone}">
+    <div class="storyTop"><b>${nameOf(p)}</b><b>${sign(r.tone)} ${labels[r.tone]}</b></div>
+    <h3 class="mainTopic">${label}</h3>
+    <p class="themeLine">${meaning}</p>
+    <div class="countdown"><strong>Ends ${shortDate(w.end)}</strong><b>${left?plural(left,'day')+' left':'Last day'}</b></div>
+    <div class="progress" aria-hidden="true"><i style="width:${done}%"></i></div>
+    <div class="progressEnds"><span>Started ${shortDate(w.start)}</span>${next?`<span>Back ${shortDate(next.start)}</span>`:''}</div>
+    <details class="mainDates"><summary>The nerdy bit</summary>${spellNotes(s)}</details>
+  </article>`
+}
+function spellRow(s){
+  const {p,r,w,next,returning}=s
+  const {label,meaning}=reading(r)
+  const length=daysBetween(w.start,w.end)
+  return `<details class="spell">
+    <summary>
+      <span class="starts"><small>${returning?'Back':w.start<today?'Started':'Starts'}</small> ${shortDate(w.start)}</span>
+      <span class="ends"><small>${w.end<today?'Ended':'Ends'}</small> ${shortDate(w.end)}</span>
+      <span class="what"><b class="${r.tone}">${sign(r.tone)} ${label}</b>
+      <span class="muted">${nameOf(p)} · ${escapeText(areas[r.area])} · ${length?plural(length,'day'):'Under a day'}</span></span>
+    </summary>
+    <p>${meaning}</p>${next?`<p>Back again on ${shortDate(next.start)}.</p>`:''}${spellNotes(s)}
+  </details>`
+}
+function endings(){
+  const now=today.getTime()
+  const live=year===today.getFullYear()
+  // Look into next year too, so December still has something to say.
+  const rows=visitRows(live?Object.fromEntries(people().map(p=>[p,[...results[p],...picks(p,year+1)]])):results)
+  const spells=spellsBetween(rows,live?now:Date.UTC(year,0,1),live?Infinity:Date.UTC(year+1,0,1))
+  const {mood,title,detail}=live?fuckeryNow(spells,now):fuckeryInYear(spells,now)
+  const active=live?spells.filter(({w})=>w.start<=now)
+    .sort((a,b)=>(b.r.tone==='bad')-(a.r.tone==='bad')||a.w.end-b.w.end):[]
+  const listed=live?spells.filter(({w})=>w.start>now).slice(0,6):spells
+  return `<div class="answer ${mood}">
+      <div class="answerMercury">${mercurySvg(mood)}</div>
+      <div><h2>${title}</h2><p>${detail}</p></div>
+    </div>
+    ${active.length?`<h3 class="endingsTitle">Going on now</h3><div class="nowCards">${active.map(s=>nowCard(s,now)).join('')}</div>`:''}
+    ${listed.length?`<h3 class="endingsTitle">${live?'Coming up':'Everything in '+year}</h3>${listed.map(spellRow).join('')}`:''}`
 }
 
 function renderGantt(){
@@ -166,7 +188,7 @@ function renderGantt(){
       ${lines.join('')}</div>`
   ).join('')
   $('gantt').innerHTML=`
-    ${monthTimeline(data,timingMonth??defaultMonth())}
+    ${endings()}
     <details class="more" ${expanded?'open':''}><summary>See the whole year on one chart</summary>
     <div class="gLegend">${toneOrder.map(t=>'<span class="'+t+'">● '+labels[t]+'</span>').join('')}<span><i class="returning"></i> Back again</span>${people().some(p=>natal[p])?'<span>◆ Strongest day</span>':''}</div>
     <p class="muted">Pick a month to narrow it down. Open a part of life, or a bar, for the details.</p>
@@ -175,12 +197,6 @@ function renderGantt(){
       <div class="gAxis"><div><button data-focus="all" aria-pressed="${focusMonth===null}">Full year</button></div><div class="scale">${axis}</div></div>
       ${rows||'<p>Nothing going on this month.</p>'}
     </div></div></details>`
-  $('timingMonth').onchange=e=>{
-    timingMonth=Number(e.target.value)
-    focusMonth=timingMonth
-    renderGantt()
-    $('timingMonth').focus({preventScroll:true})
-  }
 }
 $('gantt').onclick=e=>{
   const area=e.target.closest('.gArea')

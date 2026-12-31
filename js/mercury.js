@@ -25,7 +25,7 @@ function mercurySvg(mood){
 }
 
 const quips={
-  good:['Don’t get used to it.','Youre welcome.','Even I have good days.','Go on, enjoy it.'],
+  good:['Don’t get used to it.','You’re welcome.','Even I have good days.','Go on, enjoy it.'],
   mixed:['Bit of both, soz.','Could go either way.','Don’t look at me.','I contain multitudes.'],
   bad:['Not sorry.','Wasn’t me.','Have you tried Saturn?','It’s not personal. Well.']
 }

@@ -193,25 +193,31 @@ h1 em{display:inline-block;background:var(--pink);color:var(--deep);padding:.02e
 .emptyNote{text-align:center}
 
 /* When does it end? */
-#gantt{margin-top:32px}
-#gantt h2{font-size:clamp(34px,5vw,60px);letter-spacing:-.02em}
-.answer{margin:18px 0;padding:20px 24px;background:var(--cream);color:var(--deep);border-radius:22px;font-size:20px}
-.answer strong{white-space:nowrap;font-weight:800}
-.answer .bad{color:#b32508;font-weight:800}
+#gantt{margin:24px 0 -36px}
+.answer{display:grid;grid-template-columns:clamp(150px,20vw,250px) minmax(0,1fr);align-items:center;gap:20px clamp(20px,4vw,56px);padding:26px clamp(20px,4vw,52px);border-radius:28px;background:var(--cream);color:var(--deep)}
+.answer h2{font-size:clamp(38px,5.6vw,76px);line-height:.98;letter-spacing:-.025em}
+.answer p{font-size:clamp(18px,1.7vw,22px);line-height:1.4;margin-top:14px;max-width:44ch}
+.answer p b{white-space:nowrap;font-weight:800}
+.answerMercury{animation:bob 5s ease-in-out infinite alternate}
+#gantt .endingsTitle{font:600 26px/1.2 var(--small);letter-spacing:0;margin:36px 0 12px}
+.nowCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;align-items:start}
+.countdown{display:flex;justify-content:space-between;align-items:baseline;gap:2px 14px;flex-wrap:wrap;margin-bottom:8px}
+.countdown strong{font:600 26px/1.15 var(--small)}
+.progress{height:14px;border-radius:9px;background:#180a2d30}
+.progress i{display:block;position:relative;height:100%;min-width:14px;border-radius:9px;background:var(--deep)}
+.progress i::after{content:'';position:absolute;right:-5px;top:-5px;width:24px;height:24px;border:3px solid var(--deep);border-radius:50%;background:var(--pink)}
+.progressEnds{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin:9px 0 14px}
 .spell{border-top:1px solid var(--line)}
-.spell summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 140px 16px;align-items:center;gap:18px;padding:14px 4px;cursor:pointer;list-style:none}
+.spell summary{display:grid;grid-template-columns:140px 140px minmax(0,1fr) 16px;align-items:center;gap:18px;padding:12px 4px;cursor:pointer;list-style:none}
 .spell summary::-webkit-details-marker{display:none}
 .spell summary:hover{background:var(--lift)}
 .spell summary::after{content:'+';font-size:24px}
 .spell[open] summary::after{content:'−'}
-.spell summary b{display:block;font:600 25px/1.15 var(--small);letter-spacing:0}
-.duration{position:relative;height:16px;border-radius:9px;background:var(--deep)}
-.duration i{position:absolute;inset-block:0;min-width:4px;border-radius:9px;background:currentColor}
-.exit{text-align:right;font-weight:700}
-.spell p,.spell h3{margin:6px 4px;max-width:65ch}
+.what b{display:block;font:600 25px/1.15 var(--small);letter-spacing:0}
+.starts,.ends{font-weight:700;font-size:18px;line-height:1.3}
+:is(.starts,.ends) small{display:block;font-weight:500}
+.spell p{margin:6px 4px;max-width:65ch}
 .spell p:last-child{padding-bottom:18px}
-.spell h3{font-size:20px;margin-top:16px}
-.scaleDates{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin:16px 196px 6px calc(50% - 87px)}
 .more{border-top:2px solid var(--cream);margin-top:28px}
 .more>summary{padding:18px 0;font:600 24px/1.2 var(--small);cursor:pointer}
 #gantt .more h3{font-size:19px;margin:0}
@@ -286,15 +292,21 @@ dialog summary{cursor:pointer;font-weight:700}
 .two label{margin:0}
 
 /* Retrograde dates */
-#retrogrades{max-width:1360px;margin:auto;padding:52px var(--gutter)}
-#retrogrades h2{font-size:clamp(32px,4vw,52px);letter-spacing:-.02em}
-#retrogrades p{max-width:65ch;margin-top:12px}
-.retroYears{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px clamp(24px,5vw,72px);margin:28px 0 48px}
-#retrogrades h3{font:600 24px/1.2 var(--small);letter-spacing:0;margin-bottom:10px}
+#retrogrades{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:24px clamp(24px,5vw,72px);max-width:1360px;margin:auto;padding:40px var(--gutter);font-size:16px}
+#retrogrades h2{font:600 24px/1.2 var(--small);letter-spacing:0}
+#retrogrades p{margin-top:8px;max-width:60ch}
+#retrogrades summary{display:flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;cursor:pointer;list-style:none;color:var(--sun)}
+#retrogrades summary::-webkit-details-marker{display:none}
+#retrogrades summary::after{content:'+';font-size:22px;line-height:1}
+#retrogrades details[open] summary::after{content:'−'}
+#retrogrades summary h2{font:700 16px/1.3 Bricolage,sans-serif;text-decoration:underline;text-underline-offset:3px}
+#retrogrades details p{margin-top:4px;margin-bottom:10px}
+.retroYears{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px clamp(20px,3vw,40px)}
+#retrogrades h3{font:700 16px/1.5 Bricolage,sans-serif;letter-spacing:0;margin-bottom:6px}
 #retrogrades ul{list-style:none;padding:0}
-#retrogrades li{border-top:1px solid var(--line);padding:12px 0}
-#retrogrades li b{display:block;font-size:19px;color:var(--sun)}
-#retrogrades li span{color:var(--muted);font-size:15px}
+#retrogrades li{border-top:1px solid var(--line);padding:7px 0}
+#retrogrades li b{display:block;color:var(--sun)}
+#retrogrades li span{display:block;color:var(--muted);font-size:14px;line-height:1.3}
 
 footer{background:var(--deep);color:var(--muted);text-align:center;font-size:14px;padding:28px var(--gutter) 36px;border-top:1px solid var(--line)}
 #method{border:0;color:var(--sun);text-decoration:underline;padding-inline:8px}
@@ -320,7 +332,7 @@ dialog .check+.muted{margin-top:2px}
 .button:hover{background:var(--sun)}
 @media(max-width:600px){.promises{grid-template-columns:1fr 1fr}}
 
-.annual h3,.spell h3,#gantt .more h3,dialog h3,.reading .flex h2{font-family:var(--small);font-weight:600;letter-spacing:0}
+.annual h3,#gantt .more h3,dialog h3,.reading .flex h2{font-family:var(--small);font-weight:600;letter-spacing:0}
 
 @keyframes turn{to{transform:rotate(1turn)}}
 @keyframes bob{from{transform:translateY(-8px) rotate(-3deg)}to{transform:translateY(8px) rotate(2deg)}}
@@ -377,12 +389,16 @@ dialog .check+.muted{margin-top:2px}
   .monthTopic{font-stretch:75%;font-size:16px}
   .month .when{font-size:17px;padding:0}
   .heading{font-size:19px}
-  .answer{font-size:17px;padding:16px 18px}
-  .spell summary{grid-template-columns:minmax(0,1fr) auto 14px;gap:8px 12px}
-  .spell summary b{font-size:21px}
-  .duration{grid-area:2/1/3/-1;height:11px}
-  .exit{font-size:14px}
-  .scaleDates{margin:12px 4px 6px}
+  #retrogrades{grid-template-columns:minmax(0,1fr);padding-block:32px}
+  .answer{grid-template-columns:minmax(0,1fr);gap:8px;padding:18px 20px 24px;text-align:center}
+  .answerMercury{width:150px;margin:auto}
+  .answer p{margin-inline:auto}
+  .spell summary{grid-template-columns:1fr 1fr 16px;gap:4px 12px}
+  .what{grid-area:1/1/2/3}
+  .what b{font-size:22px}
+  .starts,.ends{font-size:16px}
+  :is(.starts,.ends) small{display:inline}
+  .spell summary::after{grid-area:1/3/3/4}
   .gPlot{--label:128px}
   #gantt .more h3{font-size:15px}
   .gLabel{padding-left:6px;font-size:14px}

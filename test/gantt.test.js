@@ -168,31 +168,61 @@ describe('Shared timeline',()=>{
   })
 })
 
-describe('Monthly timeline',()=>{
-  it('orders exits across people and keeps inactive gaps out of the month',()=>{
+describe('When does it end?',()=>{
+  const now=Date.UTC(2026,11,10,12)
+  const spell=(from,to,tone='bad',p='you')=>({p,r:{tone,area:1,planet:'Mars'},w:{start:Date.UTC(2026,11,from),end:Date.UTC(2026,11,to),peaks:[]}})
+  let before
+  beforeEach(()=>{before=[year,month,person];year=2026;person='Both'})
+  afterEach(()=>{
+    $('calendarTab').click();
+    [year,month,person]=before
+    render()
+  })
+  it('keeps each visit separate and leaves out finished ones',()=>{
     const visit=(start,end)=>({start,end})
     const visits=[visit(0,10),visit(15,25),visit(30,45)]
     const rows=[{p:'you',t:{windows:visits}},{p:'other',t:{windows:[visit(7,20)]}}]
-    const spells=monthSpells(rows,10,30)
+    const spells=spellsBetween(rows,10,30)
     expect(spells.map(s=>s.p)).to.eql(['other','you'])
     expect(spells[1].returning).to.be.true
     expect(spells[1].next).to.equal(visits[2])
-    expect(monthSpells(rows,25,30)).to.be.empty
+    expect(spellsBetween(rows,25,30)).to.be.empty
   })
-  it('opens on the chosen month and keeps the annual chart optional',()=>{
-    const previous=month
+  it('counts down to the last of the current fuckery and says when more is due',()=>{
+    const clear=fuckeryNow([spell(1,12),spell(5,15),spell(20,25)],now)
+    expect(clear.mood).to.equal('bad')
+    expect(clear.title).to.equal('5 more days of fuckery.')
+    expect(clear.detail).to.include('last of it').and.include('15 Dec').and.include('clear until <b>20 Dec')
+    expect(fuckeryNow([spell(1,15),spell(12,25)],now).detail).to.include('More turns up on <b>12 Dec')
+    expect(fuckeryNow([spell(1,11)],now).title).to.equal('1 more day of fuckery.')
+    const last=spell(1,11)
+    last.w.end=now+3600000
+    expect(fuckeryNow([last],now).title).to.equal('Last day of fuckery.')
+  })
+  it('says so when there is no fuckery, ignoring luck and mixed spells',()=>{
+    const quiet=fuckeryNow([spell(1,15,'mixed'),spell(1,15,'good'),spell(18,22)],now)
+    expect(quiet.mood).to.equal('good')
+    expect(quiet.title).to.equal('No fuckery right now.')
+    expect(quiet.detail).to.include('18 Dec').and.include('22 Dec')
+    expect(fuckeryNow([],now).detail).to.include('None on the way')
+  })
+  it('answers for this year, past years and future years, with the chart optional',()=>{
+    for(const y of [today.getFullYear()-2,today.getFullYear(),today.getFullYear()+2]){
+      year=y
+      render()
+      $('timelineTab').click()
+      expect($('gantt').querySelector('.answer h2').textContent).not.to.be.empty
+      expect($('gantt').querySelectorAll('.spell')).not.to.be.empty
+      expect($('gantt').querySelector('.more').open).to.be.false
+      if(y!==today.getFullYear())expect($('gantt').querySelector('.nowCards')).to.be.null
+      $('calendarTab').click()
+    }
+  })
+  it('returns to the month that was open',()=>{
     month=9
     render()
     $('timelineTab').click()
-    expect($('timingMonth').value).to.equal('9')
-    expect($('gantt').querySelector('.more').open).to.be.false
-    $('timingMonth').value='1'
-    $('timingMonth').onchange({target:$('timingMonth')})
-    expect($('gantt').textContent).to.include('covers in February')
-    $('whyTab').click()
     $('calendarTab').click()
-    expect(month).to.equal(1)
-    month=previous
-    render()
+    expect(month).to.equal(9)
   })
 })
