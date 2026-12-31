@@ -14,7 +14,7 @@ filled in. To use your own details, create `data/local.json` and rebuild:
  {"id": "other", "name": "Jo", "date": "1988-11-02", "time": "12:00", "town": "Leeds"}]
 ```
 
-Both files are ignored by Git. Publish only `index.html`, `privacy.html` and `share.png`.
+Both files are ignored by Git. Publish only `index.html`, `privacy.html`, `terms.html` and `share.png`.
 
 - `template.html` contains the page layout and three build placeholders.
   It also lists the Mercury retrograde dates for search engines. Add a new year
@@ -33,14 +33,15 @@ Both files are ignored by Git. Publish only `index.html`, `privacy.html` and `sh
 - `js/mercury.js` draws Mercury, its moods and one-liners, and checks whether it’s retrograde today.
 - `js/wheel.js` draws the year wheel, the month beside it and the wheel or list switch.
 - `privacy-template.html` is the privacy statement. Update it whenever stored data, hosting or contact details change.
+- `terms-template.html` is the disclaimer. The birth form asks first-time visitors to accept it.
 - `js/remember.js` saves, restores and forgets charts. `js/start.js` restores them on load.
 - `js/app.js` handles settings, town search and the birth form.
 - `js/timeline.js` renders the calendar and selects interpretations for all four views.
-- `js/why.js` explains red or green calendar picks for a selected month or groups them by topic for a whole year.
+- `js/why.js` explains red or green calendar picks grouped by topic for the year.
 - `build.rb` sets the topic and planet order, checks the data and bundles the page.
 
 Visitors add their own birth date, time and UK birthplace, and can add a second
-person to compare. Names and charts stay in the current tab and clear on refresh,
+person to compare. Without a birth time, readings use the Sun sign and skip the Moon. Names and charts stay in the current tab and clear on refresh,
 unless a visitor ticks “Remember”, which saves them in that browser’s local storage.
 A Content Security Policy stops the page sending data in the background.
 

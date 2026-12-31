@@ -24,7 +24,7 @@ function validPerson(p){
   const sign=n=>Number.isInteger(n)&&n>=0&&n<12
   return !!p&&typeof p.name==='string'&&!!p.name&&p.name.length<=20&&sign(p.sun)&&
     (p.rising===''||typeof p.rising==='string'&&/^\d+$/.test(p.rising)&&sign(Number(p.rising)))&&
-    !!p.degrees&&bodies.every(b=>Number.isFinite(p.degrees[b]))
+    !!p.degrees&&bodies.every(b=>Number.isFinite(p.degrees[b])||b==='Moon'&&p.degrees[b]===undefined)
 }
 function restorePeople(){
   let saved
@@ -36,7 +36,7 @@ function restorePeople(){
     profiles[p]=person.name
     suns[p]=person.sun
     rising[p]=person.rising
-    natal[p]=Object.fromEntries(bodies.map(b=>[b,person.degrees[b]]))
+    natal[p]=Object.fromEntries(bodies.filter(b=>b in person.degrees).map(b=>[b,person.degrees[b]]))
   }
   setRemembering(true)
   return true

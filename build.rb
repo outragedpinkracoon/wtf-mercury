@@ -71,10 +71,12 @@ def write_page(path, content)
   end
 end
 write_page('index.html', html)
-privacy = File.read('privacy-template.html')
-abort 'Missing styles slot in privacy page' unless privacy.sub!('<!-- styles -->') { "<style>\n#{css}</style>" }
-write_page('privacy.html', privacy)
-puts "Built index.html and privacy.html (#{towns.size} towns, #{areas.size * planets.size} reading pairs)"
+%w[privacy terms].each do |name|
+  page = File.read("#{name}-template.html")
+  abort "Missing styles slot in #{name} page" unless page.sub!('<!-- styles -->') { "<style>\n#{css}</style>" }
+  write_page("#{name}.html", page)
+end
+puts "Built index.html, privacy.html and terms.html (#{towns.size} towns, #{areas.size * planets.size} reading pairs)"
 
 # Local test mode: the same page with birth details already filled in.
 # Real details go in data/local.json. Neither file is committed or uploaded.
