@@ -40,7 +40,7 @@ scripts = [
   File.read('js/mercury.js'),
   File.read('js/app.js'),
   File.read('js/remember.js'),
-  File.read('js/gantt.js'),
+  File.read('js/endings.js'),
   File.read('js/why.js'),
   File.read('js/wheel.js'),
   File.read('js/timeline.js'),

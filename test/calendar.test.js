@@ -85,7 +85,7 @@ describe('Calendar rules',()=>{
     expect(reading(oct).meaning).to.equal(reading(sep).meaning)
   })
   for(const personal of [false,true]){
-    it('matches calendar and timeline explanations for '+(personal?'natal contacts':'sign visits'),()=>{
+    it('uses the right explanation for '+(personal?'natal contacts':'sign visits'),()=>{
       person='you'
       if(personal)natal.you=birthSigns(new Date(0),52,0).degrees
       year=2026
@@ -95,14 +95,6 @@ describe('Calendar rules',()=>{
         panel.innerHTML=story('you',i)
         const expected=timelineMeanings[areas[r.area]][subtopics[areas[r.area]][r.planet]][r.tone]
         expect(panel.querySelector('.themeLine').textContent).to.equal(expected)
-        const saved=results.you
-        try{
-          results.you=[r]
-          renderGantt()
-          expect($('gantt').querySelector('.gMeaning').textContent).to.equal(expected)
-        }finally{
-          results.you=saved
-        }
       }
     })
   }

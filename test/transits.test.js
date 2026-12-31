@@ -2,11 +2,9 @@ describe('When does this end?',()=>{
   it('does not call a reversal inside Leo a return to Leo',()=>{
     const source=sky(2025)[6].get('Mercury4')
     const t=transitFor({...source,source})
-    expect(phaseFor(t,2025,5)).to.equal('Starting')
-    expect(phaseFor(t,2025,6)).to.equal('Ongoing')
-    expect(phaseFor(t,2025,7)).to.equal('Ongoing')
-    expect(phaseFor(t,2025,8)).to.equal('Ending')
-    expect(phaseFor(t,2025,9)).to.equal(null)
+    expect(t.windows).to.have.length(1)
+    expect(dateLabel.format(t.current.start)).to.include('Jun 2025')
+    expect(dateLabel.format(t.current.end)).to.include('Sept 2025')
   })
   it('joins three Mercury passes over 10° Leo and keeps inactive gaps',()=>{
     const windows=passages('Mercury',Date.UTC(2025,6,7),130,1,true)
@@ -20,34 +18,24 @@ describe('When does this end?',()=>{
         expect(Math.abs(arc(130,longitude('Mercury',t)))).to.be.closeTo(1,0.002)
       }
     }
-    expect(phaseFor({windows,peaks},2025,7,'bad')).to.equal(returnLabel)
-    for(const tone of ['good','mixed'])expect(phaseFor({windows,peaks},2025,7,tone)).to.equal('Back again')
   })
   it('follows Saturn across New Year and its return to Pisces',()=>{
     const windows=passages('Saturn',Date.UTC(2025,0,1),345,15,false)
-    const t={windows,peaks:[]}
-    expect(phaseFor(t,2025,0)).to.equal('Ongoing')
-    expect(phaseFor(t,2025,4)).to.equal('Ending')
-    expect(phaseFor(t,2025,6)).to.equal(null)
-    expect(phaseFor(t,2025,8,'mixed')).to.equal('Back again')
-    expect(phaseFor(t,2026,1)).to.equal('Ending')
+    expect(windows).to.have.length(2)
+    expect(dateLabel.format(windows[0].end)).to.equal('25 May 2025')
+    expect(dateLabel.format(windows[1].start)).to.equal('1 Sept 2025')
+    expect(dateLabel.format(windows[1].end)).to.equal('14 Feb 2026')
   })
   it('shows both boundaries for a short window and handles 0° Aries',()=>{
     const windows=passages('Venus',Date.UTC(2024,3,5),0,1,true)
     const t={windows,peaks:windows.flatMap(w=>w.peaks)}
-    expect(phaseFor(t,2024,3)).to.equal('Starts & ends')
+    for(const ms of [windows[0].start,windows[0].end])expect(dateLabel.format(ms)).to.include('Apr 2024')
     expect(t.peaks).to.have.length(1)
   })
   it('shows this exit separately from the last return',()=>{
     const source=sky(2025)[4].get('Saturn11')
     const html=timing({...source,source},4)
     expect(html).to.include('May 2025').and.include('Feb 2026').and.include('Finally over on')
-  })
-  it('gives a repeated retrograde pass priority over an ongoing window',()=>{
-    const windows=[{start:Date.UTC(2024,10,1),end:Date.UTC(2025,3,1)}]
-    const peaks=[{ms:Date.UTC(2024,11,5)},{ms:Date.UTC(2025,0,10),backwards:true}]
-    expect(phaseFor({windows,peaks},2025,0,'bad')).to.equal('Repeat peak')
-    expect(phaseFor({windows,peaks},2025,1)).to.equal('Ongoing')
   })
   it('shows just the topic in each cell and keeps dates in full readings',()=>{
     render()
