@@ -30,7 +30,7 @@ function placement(p,r){
   return rising[p]===''?position:position+' · '+houses[area]+' house'
 }
 
-const people=()=>person==='Both'?['Val','Chris']:[person]
+const people=()=>person==='Both'?ids.filter(p=>profiles[p]):[person]
 const sign=t=>symbols[t]
 function yearStrip(t,i){
   const from=Date.UTC(year,0,1),to=Date.UTC(year+1,0,1)
@@ -76,7 +76,7 @@ function story(p,i){
   const t=transitFor(r)
   return `<div class="personStory">
     <details class="mainDates"><summary>
-      <span class="personName ${p.toLowerCase()}">${p}</span>
+      <span class="personName ${p.toLowerCase()}">${nameOf(p)}</span>
       <span class="mainTopic ${r.tone}">${sign(r.tone)} ${label}</span>
       <span class="placement">${escapeText(placement(p,r))}</span>
       <span class="themeLine">${meaning}</span>
@@ -98,7 +98,7 @@ function evidence(p,i){
   const r=results[p][i]
   const {planet,z,days,entryPoints,turn,relation,score,area,events,hit,counter}=r
   const basis=rising[p]===''?'solar sign area':'Whole Sign house'
-  const head=p+' · '+basis+' '+(area+1)+' · '+areas[area]
+  const head=nameOf(p)+' · '+basis+' '+(area+1)+' · '+areas[area]
   if(hit){
     const other=counter?'<br>Also in this area · '+aspectText(counter):''
     return '<p>'+head+'<br>'+aspectText(hit)+other+'<br>Symbolic themes · '+planetStyle[planet]+' and '+bodyTheme[hit.body]+'.</p>'
@@ -131,7 +131,7 @@ function renderVerdict(){
   const i=month??defaultMonth()
   const picks=people().map(p=>{
     const {tone}=results[p][i]
-    return `<span class="${tone}">${symbols[tone]} ${p} · ${labels[tone]}</span>`
+    return `<span class="${tone}">${symbols[tone]} ${nameOf(p)} · ${labels[tone]}</span>`
   })
   $('blend').innerHTML=`<h2>${names[i]}</h2>${picks.join('')}<button id="seeTiming">When does it end? →</button>`
   $('seeTiming').onclick=()=>{
@@ -144,7 +144,7 @@ function renderVerdict(){
       const counts=toneOrder.filter(t=>r[t]).map(t=>r[t]+' '+labels[t].toLowerCase()).join(' · ')
       return `<div class="topicList"><span class="${r.tone}">${symbols[r.tone]} ${areas[r.area]}</span><small>${r.total} months · ${counts}</small></div>`
     })
-    return `<div class="annual"><h2>${p} · Recurring themes</h2>${lines.join('')||'<p>No topic came up twice.</p>'}</div>`
+    return `<div class="annual"><h2>${nameOf(p)} · Recurring themes</h2>${lines.join('')||'<p>No topic came up twice.</p>'}</div>`
   }).join('')
 }
 let activeView='calendar'
@@ -182,10 +182,9 @@ for(const view of Object.keys(views)){
 }
 
 function render(){
-for(const p of Object.keys(suns)){
-  $('profile'+p).textContent=zodiac[suns[p]]+' Sun'+(rising[p]===''?'':' · '+zodiac[rising[p]]+' rising')+(natal[p]?' · Natal aspects':' · Sign only')
-}
-results=Object.fromEntries(Object.keys(suns).map(p=>[p,picks(p,year)]))
+const added=renderProfiles()
+if(!added.length)return
+results=Object.fromEntries(added.map(p=>[p,picks(p,year)]))
 if(activeView==='timeline')renderGantt()
 if(views[activeView]==='whyView')renderWhy()
 renderVerdict()
@@ -194,13 +193,13 @@ $('prev').disabled=year===1900
 $('next').disabled=year===2100
 document.querySelectorAll('[data-person]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.person===person))
 $('grid').style.setProperty('--people',people().length)
-$('grid').innerHTML='<div class="line heading"><span>Month</span>'+people().map(p=>'<span>'+p+' <small>'+zodiac[rising[p]===''?suns[p]:rising[p]]+(rising[p]===''?' Sun':' rising')+'</small>'+'</span>').join('')+'</div>'+names.map((name,i)=>{
+$('grid').innerHTML='<div class="line heading"><span>Month</span>'+people().map(p=>'<span>'+nameOf(p)+' <small>'+zodiac[rising[p]===''?suns[p]:rising[p]]+(rising[p]===''?' Sun':' rising')+'</small>'+'</span>').join('')+'</div>'+names.map((name,i)=>{
 const open=i===month
 return `<div class="line month"><button class="when" ${year===today.getFullYear()&&i===today.getMonth()?'aria-current="date"':''} data-month="${i}" aria-label="${name} ${year}" aria-expanded="${open}">${name.slice(0,3)}</button>
 ${people().map(p=>{
 const {tone,area}=results[p][i]
 const topic=escapeText(areas[area])
-return `<button class="${tone}" aria-expanded="${open}" data-month="${i}" aria-label="${name}, ${p}, ${labels[tone]} for ${topic}"><b aria-hidden="true" data-sign="${sign(tone)}"></b><span class="monthTopic">${topic}</span></button>`
+return `<button class="${tone}" aria-expanded="${open}" data-month="${i}" aria-label="${name}, ${nameOf(p)}, ${labels[tone]} for ${topic}"><b aria-hidden="true" data-sign="${sign(tone)}"></b><span class="monthTopic">${topic}</span></button>`
 }).join('')}</div>
 ${open?`<div class="reading"><div class="flex"><h2>${name} ${year}</h2><button id="collapse">Close ×</button></div>
 <div class="pair">${people().map(p=>story(p,i)).join('')}</div>

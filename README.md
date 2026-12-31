@@ -1,8 +1,20 @@
-# Cosmically Fucked
+# wtf-mercury
+
+Source for the WTF Mercury site.
 
 Run `ruby build.rb` from this folder after cloning or editing. Open the resulting
 `index.html` directly in a browser. Ruby uses its standard library only.
 The generated file works offline and is ignored by Git. Edit the sources below.
+
+For local testing, open `local.html` instead: it starts with two people already
+filled in. To use your own details, create `data/local.json` and rebuild:
+
+```json
+[{"id": "you", "name": "Alex", "date": "1990-06-15", "time": "12:00", "town": "York"},
+ {"id": "other", "name": "Jo", "date": "1988-11-02", "time": "12:00", "town": "Leeds"}]
+```
+
+Both files are ignored by Git. Upload only `index.html`.
 
 - `template.html` contains the page layout and three build placeholders.
 - `css/style.css` controls the appearance.
@@ -19,8 +31,8 @@ The generated file works offline and is ignored by Git. Edit the sources below.
 - `js/why.js` explains red or green calendar picks for a selected month or groups them by topic for a whole year.
 - `build.rb` sets the topic and planet order, checks the data and bundles the page.
 
-Calculated birth charts stay in the current tab and clear on refresh.
-The source includes the two original display names and default Sun signs.
+Visitors add their own birth date, time and UK birthplace, and can add a second
+person to compare. Names and charts stay in the current tab and clear on refresh.
 
 ## Credits
 

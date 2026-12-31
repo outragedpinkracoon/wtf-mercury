@@ -71,28 +71,28 @@ describe('Overlapping influences',()=>{
     render()
   })
   afterEach(()=>{
-    delete natal.Val
+    delete natal.you
     month=null
     year=2025
     render()
   })
   it('tracks September’s Saturn in Pisces through its February exit',()=>{
     const rest=r=>r.planet==='Saturn'&&r.z===11&&areas[r.area]==='Rest'
-    expect(rest(results.Val[8])).to.be.true
-    expect(otherInfluences('Val',8).starting.some(rest)).to.be.false
-    expect(otherInfluences('Val',6).ongoing.some(rest)).to.be.false
-    const saturn=otherInfluences('Val',10).ongoing.find(rest)
+    expect(rest(results.you[8])).to.be.true
+    expect(otherInfluences('you',8).starting.some(rest)).to.be.false
+    expect(otherInfluences('you',6).ongoing.some(rest)).to.be.false
+    const saturn=otherInfluences('you',10).ongoing.find(rest)
     expect(shortDate(saturn.window.end)).to.equal('14 Feb 2026')
     year=2026
     render()
-    expect(otherInfluences('Val',0).ongoing.some(rest)).to.be.true
-    expect(otherInfluences('Val',1).ending.some(rest)).to.be.true
-    expect(Object.values(otherInfluences('Val',2)).flat().some(rest)).to.be.false
+    expect(otherInfluences('you',0).ongoing.some(rest)).to.be.true
+    expect(otherInfluences('you',1).ending.some(rest)).to.be.true
+    expect(Object.values(otherInfluences('you',2)).flat().some(rest)).to.be.false
   })
   it('shows the interpretation immediately and expands the timeline on request',()=>{
     const panel=document.querySelector('.personStory')
     expect(panel.querySelector('.otherInfluences')).to.equal(null)
-    expect(panel.querySelector('summary .themeLine').textContent).to.equal(reading(results.Val[10]).meaning)
+    expect(panel.querySelector('summary .themeLine').textContent).to.equal(reading(results.you[10]).meaning)
     expect(panel.querySelector('.placement').textContent).to.include('Mercury')
     const details=panel.querySelector('details')
     details.querySelector('summary').click()
@@ -114,9 +114,9 @@ describe('Overlapping influences',()=>{
     expect(document.querySelectorAll('.reading details[open]')).to.have.length(0)
   })
   it('uses the one-degree window for secondary birth-chart contacts',()=>{
-    natal.Val=birthSigns(new Date(0),52,0).degrees
+    natal.you=birthSigns(new Date(0),52,0).degrees
     render()
-    const list=Object.values(otherInfluences('Val',10)).flat()
+    const list=Object.values(otherInfluences('you',10)).flat()
     expect(list).not.to.be.empty
     for(const r of list){
       expect(r.hit).to.exist

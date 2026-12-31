@@ -17,8 +17,8 @@ describe('Friction and support views',()=>{
   })
   it('shows only friction and counts repeated topics once per month',()=>{
     const red={area:6,planet:'Venus',tone:'bad'}
-    results.Val=[red,{...red,tone:'mixed'},red]
-    results.Chris=[{...red,tone:'good'}]
+    results.you=[red,{...red,tone:'mixed'},red]
+    results.other=[{...red,tone:'good'}]
     renderWhy()
     const [val,chris]=$('whyView').querySelectorAll('article')
     expect(val.querySelectorAll('.whyEntry')).to.have.length(1)
@@ -31,7 +31,7 @@ describe('Friction and support views',()=>{
   it('uses the open calendar month and preserves the selected year and person',()=>{
     $('calendarTab').click()
     month=5
-    person='Val'
+    person='you'
     render()
     $('whyTab').click()
     expect($('whyMonth').value).to.equal('5')
@@ -47,8 +47,8 @@ describe('Friction and support views',()=>{
   it('keeps the chosen month between views and handles supportive natal contacts',()=>{
     month=1
     $('whyMonth').value='0'
-    results.Val=[{tone:'good',area:4,planet:'Venus',body:'Sun',relation:'trine',hit:true,ms:Date.UTC(2025,0,12)}]
-    results.Chris=[{tone:'mixed'}]
+    results.you=[{tone:'good',area:4,planet:'Venus',body:'Sun',relation:'trine',hit:true,ms:Date.UTC(2025,0,12)}]
+    results.other=[{tone:'mixed'}]
     $('goodTab').click()
     const [val,chris]=$('whyView').querySelectorAll('article')
     expect($('whyView').hidden).to.be.false
@@ -62,7 +62,7 @@ describe('Friction and support views',()=>{
   })
   it('groups repeated green readings without including mixed or red months',()=>{
     const green={area:4,planet:'Venus',tone:'good'}
-    results.Val=[green,{...green,tone:'mixed'},green,{...green,tone:'bad'}]
+    results.you=[green,{...green,tone:'mixed'},green,{...green,tone:'bad'}]
     $('goodTab').click()
     const val=$('whyView').querySelector('article')
     expect(val.querySelectorAll('.whyEntry')).to.have.length(1)

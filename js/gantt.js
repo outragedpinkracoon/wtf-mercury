@@ -53,7 +53,7 @@ function monthTimeline(rows,i){
   const active=friction.filter(({w})=>w.start<=ref&&ref<w.end)
   const upcoming=friction.filter(({w})=>w.start>ref).sort((a,b)=>a.w.start-b.w.start)[0]
   const first=active[0]||upcoming
-  const subject=s=>s.p+' · '+reading(s.r).label
+  const subject=s=>nameOf(s.p)+' · '+reading(s.r).label
   const ended=ms=>ms<today.getTime()
   const exit=ms=>(ended(ms)?'Ended ':'Ends ')+shortDate(ms)
   let answer='No featured friction this month.'
@@ -85,7 +85,7 @@ function monthTimeline(rows,i){
     const again=next?' · Back '+shortDate(next.start)+' · Final exit '+shortDate(last.end):''
     return `<details class="spell">
       <summary>
-        <span><span class="muted">${p} · ${areas[r.area]}${returning?' · Return':''}</span>
+        <span><span class="muted">${nameOf(p)} · ${areas[r.area]}${returning?' · Return':''}</span>
         <b class="${r.tone}">${sign(r.tone)} ${reading(r).label}</b></span>
         <span class="duration ${r.tone}" aria-hidden="true"><i style="left:${pct(w.start)}%;width:${pct(w.end)-pct(w.start)}%"></i></span>
         <span class="exit">${exit(w.end)}${next?'<br>Back '+shortDate(next.start):''}</span>
@@ -140,7 +140,7 @@ function renderGantt(){
       const peaks=w.peaks.filter(h=>h.ms>=from&&h.ms<until)
       markers+=peaks.map(h=>`<span aria-hidden="true" class="gPeak" style="left:${pct(h.ms)}%">◆</span>`).join('')
       panels+=`<div class="visitInfo" hidden>${visitDetails(r,t,j,carried,peaks)}</div>`
-      return `<button class="${classes}" aria-expanded="false" aria-label="${p}, ${label}, ${labels[r.tone]}, ${description}, ${returning?'return, ':carried?'ongoing, ':''}${range}" style="left:${pct(w.start)}%;width:${pct(w.end)-pct(w.start)}%"></button>`
+      return `<button class="${classes}" aria-expanded="false" aria-label="${nameOf(p)}, ${label}, ${labels[r.tone]}, ${description}, ${returning?'return, ':carried?'ongoing, ':''}${range}" style="left:${pct(w.start)}%;width:${pct(w.end)-pct(w.start)}%"></button>`
     }).join('')
     // Share a line in the overview only when all visible visits fit in the gaps.
     if(!groups.has(area))groups.set(area,{lanes:[],lines:[]})
@@ -150,7 +150,7 @@ function renderGantt(){
     if(lane<0)lane=lanes.push([])-1
     lanes[lane].push(...visits)
     lines.push(`<div class="gRow ${p.toLowerCase()}" style="--lane:${lane+1}">
-      <button class="gLabel" aria-expanded="false"><strong>${label}</strong>${person==='Both'?' <span class="gName">'+p+'</span>':''}
+      <button class="gLabel" aria-expanded="false"><strong>${label}</strong>${people().length>1?' <span class="gName">'+nameOf(p)+'</span>':''}
       ${phase?'<em>'+phase+'</em>':''}</button>
       <div class="track">${selection}${ticks}${bars}${markers}</div>
       <div class="gInfo" hidden>

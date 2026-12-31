@@ -2,17 +2,17 @@
 <html lang="en-GB">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Cosmic Post-Mortem · Cosmically Fucked</title>
+<title>WTF Mercury</title>
 <!-- styles -->
 <body>
 <div id="stars"></div>
 <main>
-<nav><div class="brand">✦ Cosmically Fucked</div><button class="tag" id="settingsBtn">Your signs ⚙</button></nav>
+<nav><div class="brand">✦ WTF Mercury</div><button class="tag" id="settingsBtn" hidden>Your signs ⚙</button></nav>
 <header>
 <small>The cosmic post-mortem</small>
 <h1>A year of luck<br><em>and fuckery.</em></h1>
 <p>Where did life give you a hand, and where did it give you the finger?</p>
-<a class="jump" href="#views">Jump to readings ↓</a>
+<a class="jump" id="jumpDown" href="#start">Get your readings ↓</a>
 <svg id="planet" viewBox="0 0 340 235" fill="none" stroke="#ffda92" aria-hidden="true">
 <defs>
 <radialGradient id="orb" cx=".28" cy=".17" r=".87"><stop stop-color="#fff0c4"/><stop offset=".32" stop-color="#e3a584"/><stop offset=".68" stop-color="#945980"/><stop offset="1" stop-color="#271e49"/></radialGradient>
@@ -31,20 +31,20 @@
 </g><use href="#star" x="53" y="63"/><use href="#star" x="282" y="162"/><use href="#star" transform="translate(301 141) scale(.45)"/><use href="#star" transform="translate(87 199) scale(.6)"/>
 </svg>
 </header>
-<section class="profiles" aria-labelledby="profilesTitle">
-<h2 id="profilesTitle">Who’s getting cosmically fucked?</h2>
-<p class="muted">Add birth details for rising signs and natal aspects, or start with Sun signs.</p>
+<section class="profiles" id="start" aria-labelledby="profilesTitle">
+<h2 id="profilesTitle">Who’s Mercury giving a bad day?</h2>
+<p class="muted">Add your birth date, time and UK birthplace to see your readings. Add someone else to compare.</p>
 <div class="pair">
-<button id="birthVal" aria-haspopup="dialog"><span><strong class="val">Val</strong><span id="profileVal"></span></span><b>＋ Add birth details</b></button>
-<button id="birthChris" aria-haspopup="dialog"><span><strong class="chris">Chris</strong><span id="profileChris"></span></span><b>＋ Add birth details</b></button>
+<button id="birth-you" aria-haspopup="dialog"><span><strong class="you" id="name-you">You</strong><span id="profile-you"></span></span><b></b></button>
+<button id="birth-other" aria-haspopup="dialog" hidden><span><strong class="other" id="name-other">Someone else</strong><span id="profile-other"></span></span><b></b></button>
 </div>
 </section>
 <aside class="disclaimer" aria-labelledby="disclaimerTitle">
 <h2 id="disclaimerTitle">A tiny bit of serious shit.</h2>
-<p>Cosmically Fucked is for entertainment and personal reflection only. Astrology is not scientifically established as a way of predicting events. Nothing here constitutes medical, financial, legal or relationship advice.</p>
+<p>WTF Mercury is for entertainment and personal reflection only. Astrology is not scientifically established as a way of predicting events. Nothing here constitutes medical, financial, legal or relationship advice.</p>
 <p>Please don’t quit your job, divorce your partner or remortgage your house because Mercury’s being a dick.</p>
 </aside>
-<section aria-label="Shared timeline">
+<section id="readings" aria-label="Shared timeline" hidden>
 <div class="controls" id="views" tabindex="-1" aria-label="View" role="group">
 <button id="calendarTab" aria-pressed="true">Calendar</button><button id="timelineTab" aria-pressed="false">Timeline</button>
 <button id="whyTab" aria-pressed="false">Why was it fucked?</button>
@@ -56,7 +56,7 @@
 <label>Month <select id="whyMonth"><option value="">Whole year</option></select></label>
 <label>Year <select id="whyYear"></select></label>
 </div>
-<div class="controls" id="people" role="group" aria-label="Whose readings"><button data-person="Both">Both of us</button><button data-person="Val"><span class="val">●</span> Val</button><button data-person="Chris"><span class="chris">●</span> Chris</button></div>
+<div class="controls" id="people" role="group" aria-label="Whose readings" hidden></div>
 </div>
 <div id="whyView" aria-live="polite" hidden></div>
 <div id="gantt" hidden></div>
@@ -72,11 +72,16 @@
 </main>
 <dialog id="settings" aria-labelledby="settingsTitle">
 <div class="flex"><h2 id="settingsTitle">Your signs</h2><button id="done">Done</button></div>
-<p>Calculate your signs from a UK birthplace or pick a rising sign for Whole Sign houses.</p>
-<label><span id="signsVal">Val · Aries Sun</span><select id="Val"></select></label>
-<button id="calcVal">✦ Calculate Val’s signs</button>
-<label><span id="signsChris">Chris · Scorpio Sun</span><select id="Chris"></select></label>
-<button id="calcChris">✦ Calculate Chris’s signs</button>
+<p>Recalculate from your birth details, or pick a different rising sign for Whole Sign houses.</p>
+<div id="settings-you">
+<label><span id="signs-you"></span><select id="rise-you"></select></label>
+<button id="calc-you"></button>
+</div>
+<div id="settings-other">
+<label><span id="signs-other"></span><select id="rise-other"></select></label>
+<button id="calc-other"></button>
+<button id="removeOther">Remove</button>
+</div>
 <p class="muted">Refreshing clears signs you selected and all calculated positions. Changing the rising sign changes the houses only.</p>
 </dialog>
 <dialog id="guide" aria-labelledby="guideTitle">
@@ -100,6 +105,7 @@
 <form id="birthForm" autocomplete="off">
 <small>UK birth chart</small>
 <h2 id="birthTitle"></h2>
+<label><span id="nameLabel">Name</span><input id="birthName" type="text" maxlength="20" autocomplete="off"></label>
 <label>Birth date<input id="birthday" type="date" min="1900-01-01" required></label>
 <label>Local birth time<input id="birthtime" type="time" required></label>
 <label>UK town or city<input id="town" type="search" aria-describedby="matches" placeholder="Start typing a town" spellcheck="false" autocorrect="off" required></label>
@@ -107,7 +113,7 @@
 <p class="muted" id="matches" aria-live="polite"></p>
 <label id="clockField" hidden>Which occurrence of this time?<select id="clock"><option value="">Choose one</option><option value="0">First, before clocks went back</option><option value="1">Second, after clocks went back</option></select></label>
 <p id="birthError" role="alert"></p>
-<p class="muted">Choose the nearest listed town if yours is missing. Calculations run offline. We clear the form when it closes and keep your chart until you refresh.</p>
+<p class="muted">Choose the nearest listed town if yours is missing. Calculations run offline. We clear the form when it closes and keep the name and chart until you refresh.</p>
 <div class="flex"><button type="button" id="cancelBirth">Cancel</button><button class="primary">Calculate signs</button></div>
 </form>
 </dialog>

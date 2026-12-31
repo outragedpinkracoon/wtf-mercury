@@ -3,12 +3,12 @@ describe('Calendar rules',()=>{
     year=2025
     month=null
     person='Both'
-    delete natal.Val
-    rising.Val=''
+    delete natal.you
+    rising.you=''
     render()
   })
   it('keeps the months chronological when filtering people',()=>{
-    document.querySelector('[data-person="Chris"]').click()
+    document.querySelector('[data-person="other"]').click()
     expect($('grid').querySelectorAll('.month')).to.have.length(12)
     expect($('grid').querySelectorAll('.month button:not(.when)')).to.have.length(12)
     expect($('grid').querySelector('.when').textContent).to.equal('Jan')
@@ -32,14 +32,14 @@ describe('Calendar rules',()=>{
   })
   for(const basis of ['', '8']){
     it('avoids blanket warnings for '+(basis?'Sagittarius rising':'Aries Sun')+' from 2026 to 2038',()=>{
-      rising.Val=basis
+      rising.you=basis
       for(year=2026;year<=2038;year++){
         render()
-        for(const r of results.Val){
+        for(const r of results.you){
           if(r.area===0)expect(r.tone).to.equal('mixed')
           if(slow.has(r.planet))expect(r.events.some(e=>['enters','backs into'].includes(e.type))).to.be.true
         }
-        for(const topic of annualTopics('Val'))expect(topic.total).to.be.at.least(2)
+        for(const topic of annualTopics('you'))expect(topic.total).to.be.at.least(2)
       }
     })
   }
@@ -49,66 +49,66 @@ describe('Calendar rules',()=>{
     expect(debugDetails(0,'?debug=1')).to.include('Why these picks?')
   })
   it('drops one-offs and treats an even split as mixed',()=>{
-    results.Val=[{area:0,tone:'bad'}]
-    expect(annualTopics('Val')).to.be.empty
-    results.Val.push({area:0,tone:'good'})
-    expect(annualTopics('Val')[0].tone).to.equal('mixed')
+    results.you=[{area:0,tone:'bad'}]
+    expect(annualTopics('you')).to.be.empty
+    results.you.push({area:0,tone:'good'})
+    expect(annualTopics('you')[0].tone).to.equal('mixed')
   })
   it('sorts support, mixed and friction, then by frequency',()=>{
-    results.Val=['bad','mixed','good','good'].flatMap((tone,area)=>
+    results.you=['bad','mixed','good','good'].flatMap((tone,area)=>
       Array([4,3,2,3][area]).fill({area,tone}))
-    expect(annualTopics('Val').map(r=>r.area)).to.eql([3,2,1,0])
+    expect(annualTopics('you').map(r=>r.area)).to.eql([3,2,1,0])
   })
   it('checks every selected natal pass against its actual angular separation',()=>{
     const fixture=birthSigns(new Date(0),52,0)
     expect(Object.keys(fixture.degrees)).to.have.length(10)
-    natal.Val=fixture.degrees
+    natal.you=fixture.degrees
     for(year=2025;year<=2026;year++){
       render()
-      for(const [i,r] of results.Val.entries()){
+      for(const [i,r] of results.you.entries()){
         expect(r.hit).to.exist
         expect(new Date(r.ms).getUTCMonth()).to.equal(i)
         expect(Math.abs(arc(longitude(r.planet,r.ms),r.degree))).to.be.closeTo(r.angle,0.002)
         expect(reading(r).meaning).not.to.include('undefined')
-        expect(evidence('Val',i)).to.include('natal '+r.body)
+        expect(evidence('you',i)).to.include('natal '+r.body)
       }
     }
   })
   it('distinguishes Mercury entering Libra in September 2027 from its October return',()=>{
     year=2027
     render()
-    const [sep,oct]=results.Val.slice(8,10)
+    const [sep,oct]=results.you.slice(8,10)
     expect([sep.area,oct.area]).to.eql([6,6])
-    expect(placement('Val',sep)).to.equal('Mercury enters Libra')
-    expect(placement('Val',oct)).to.equal('Mercury returns to Libra in retrograde and turns direct')
+    expect(placement('you',sep)).to.equal('Mercury enters Libra')
+    expect(placement('you',oct)).to.equal('Mercury returns to Libra in retrograde and turns direct')
     expect(reading(sep).meaning).to.equal(timelineMeanings.Relationships.Understanding.bad)
     expect(reading(oct).meaning).to.equal(reading(sep).meaning)
   })
   for(const personal of [false,true]){
     it('matches calendar and timeline explanations for '+(personal?'natal contacts':'sign visits'),()=>{
-      person='Val'
-      if(personal)natal.Val=birthSigns(new Date(0),52,0).degrees
+      person='you'
+      if(personal)natal.you=birthSigns(new Date(0),52,0).degrees
       year=2026
       render()
-      for(const [i,r] of results.Val.entries()){
+      for(const [i,r] of results.you.entries()){
         const panel=document.createElement('div')
-        panel.innerHTML=story('Val',i)
+        panel.innerHTML=story('you',i)
         const expected=timelineMeanings[areas[r.area]][subtopics[areas[r.area]][r.planet]][r.tone]
         expect(panel.querySelector('.themeLine').textContent).to.equal(expected)
-        const saved=results.Val
+        const saved=results.you
         try{
-          results.Val=[r]
+          results.you=[r]
           renderGantt()
           expect($('gantt').querySelector('.gMeaning').textContent).to.equal(expected)
         }finally{
-          results.Val=saved
+          results.you=saved
         }
       }
     })
   }
   afterEach(()=>{
-    delete natal.Val
-    rising.Val=''
+    delete natal.you
+    rising.you=''
     year=2025
     person='Both'
     render()

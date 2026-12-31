@@ -9,3 +9,8 @@ private/
 /index.html
 
 /test/fixture.js
+local.html
+data/local.json
+
+# Private notes
+things.todo

@@ -53,13 +53,29 @@ html = File.read('template.html')
 end
 
 # Replace only after the full page has been assembled successfully.
-Tempfile.create(['.build-', '.html'], '.') do |file|
-  file.write(html)
-  file.chmod(0o644)
-  file.close
-  File.rename(file.path, 'index.html')
+def write_page(path, content)
+  Tempfile.create(['.build-', '.html'], '.') do |file|
+    file.write(content)
+    file.chmod(0o644)
+    file.close
+    File.rename(file.path, path)
+  end
 end
+write_page('index.html', html)
 puts "Built index.html (#{towns.size} towns, #{areas.size * planets.size} reading pairs)"
+
+# Local test mode: the same page with birth details already filled in.
+# Real details go in data/local.json. Neither file is committed or uploaded.
+people = if File.exist?('data/local.json')
+           JSON.parse(File.read('data/local.json'))
+         else
+           [{ 'id' => 'you', 'name' => 'Alex', 'date' => '1990-06-15', 'time' => '12:00', 'town' => 'York' },
+            { 'id' => 'other', 'name' => 'Jo', 'date' => '1988-11-02', 'time' => '12:00', 'town' => 'Leeds' }]
+         end
+local = "<script>\nconst localPeople = #{inline_json(people)};\n#{File.read('js/local.js')}</script>\n"
+head, body_end, tail = html.rpartition('</body>')
+write_page('local.html', head + local + body_end + tail)
+puts 'Built local.html (test mode, do not upload)'
 
 # Local files cannot reliably fetch JSON. Supply the same page elements and
 # data to tests.html, which loads the actual JS sources directly.

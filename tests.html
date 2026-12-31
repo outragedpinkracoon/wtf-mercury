@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cosmically Fucked · Tests</title>
+<title>WTF Mercury · Tests</title>
 <link rel="stylesheet" href="vendor/mocha.css">
 <style>
 body{margin:0;background:#101022;color:#fff4e0;font:16px/1.5 system-ui}
@@ -19,7 +19,7 @@ header a,#mocha .suite h1 a{color:#ffda92}
 </style>
 <body>
 <header>
-<h1>Cosmically Fucked · Tests</h1>
+<h1>WTF Mercury · Tests</h1>
 <a href="index.html">Back to the calendar</a> · <span id="status" role="status">Loading checks…</span>
 <div id="error" role="alert"></div>
 </header>
@@ -49,12 +49,14 @@ window.addEventListener('error',event=>{
 mocha.setup({ui:'bdd',timeout:20000})
 const {expect}=chai
 </script>
+<script src="test/setup.js"></script>
 <script src="test/calculations.test.js"></script>
 <script src="test/calendar.test.js"></script>
 <script src="test/gantt.test.js"></script>
 <script src="test/transits.test.js"></script>
 <script src="test/why.test.js"></script>
 <script src="test/data.test.js"></script>
+<script src="test/profiles.test.js"></script>
 <script>
 if(!document.getElementById('error').textContent){
   const statusLine=document.getElementById('status')

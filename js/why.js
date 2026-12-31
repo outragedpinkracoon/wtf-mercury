@@ -52,8 +52,8 @@ function renderWhy(){
         ${annual?'':'<div class="muted">'+escapeText(whyPlacement(p,r))+'</div>'}
       </div>`
     }).join('')
-    return `<article><h2><span class="${p.toLowerCase()}">${p}</span> · ${period}${count}</h2>
-      ${entries||`<div class="shrug" role="img" aria-label="Shrug. No ${colour} calendar readings.">¯&#92;_(ツ)_/¯</div><p class="emptyNote">No ${labels[tone].toLowerCase()} in ${p}’s calendar ${annual?'this year':'this month'}.</p>`}
+    return `<article><h2><span class="${p.toLowerCase()}">${nameOf(p)}</span> · ${period}${count}</h2>
+      ${entries||`<div class="shrug" role="img" aria-label="Shrug. No ${colour} calendar readings.">¯&#92;_(ツ)_/¯</div><p class="emptyNote">No ${labels[tone].toLowerCase()} in ${nameOf(p)}’s calendar ${annual?'this year':'this month'}.</p>`}
     </article>`
   }).join('')
 }

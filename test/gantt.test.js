@@ -8,7 +8,7 @@ describe('Shared timeline',()=>{
   })
   afterEach(()=>{
     $('calendarTab').click()
-    delete natal.Val
+    delete natal.you
     year=2025
     month=null
     person='Both'
@@ -33,7 +33,7 @@ describe('Shared timeline',()=>{
     expect(band.getAttribute('aria-expanded')).to.equal('false')
   })
   it('combines repeat visits, keeping the gap without repeating calendar readings',()=>{
-    const rows=[...$('gantt').querySelectorAll('.gRow')].filter(el=>el.matches('.val')&&el.textContent.includes('Venus in Libra'))
+    const rows=[...$('gantt').querySelectorAll('.gRow')].filter(el=>el.matches('.you')&&el.textContent.includes('Venus in Libra'))
     expect(rows).to.have.length(1)
     const bands=rows[0].querySelectorAll('.band')
     expect(bands).to.have.length(2)
@@ -48,7 +48,7 @@ describe('Shared timeline',()=>{
   })
   it('explains Saturn’s two visits to Pisces separately and shows the final exit',()=>{
     year=2025
-    person='Val'
+    person='you'
     render()
     const row=[...$('gantt').querySelectorAll('.gRow')].find(el=>el.textContent.includes('Saturn in Pisces'))
     const [first,back]=row.querySelectorAll('.band.mixed')
@@ -65,7 +65,7 @@ describe('Shared timeline',()=>{
   })
   it('keeps carried visits unstriped and marks only this year’s returns',()=>{
     year=2025
-    person='Val'
+    person='you'
     render()
     const saturn=()=>[...$('gantt').querySelectorAll('.gRow')].find(row=>row.textContent.includes('Saturn in Pisces'))
     const [jan,sep]=saturn().querySelectorAll('.band')
@@ -85,13 +85,13 @@ describe('Shared timeline',()=>{
     }
   })
   it('keeps personal Neptune peaks and the full contact window',()=>{
-    person='Val'
+    person='you'
     const ms=Date.UTC(year,5,1)
     const target=longitude('Neptune',ms)
-    natal.Val={Sun:target}
+    natal.you={Sun:target}
     const hit={planet:'Neptune',body:'Sun',ms,target,z:Math.floor(target/30),relation:'conjunction',tone:'mixed'}
     const r={...hit,hit,area:0}
-    results.Val=[r]
+    results.you=[r]
     renderGantt()
     const w=transitFor(r).current
     const from=Date.UTC(year,0,1),until=Date.UTC(year+1,0,1)
@@ -105,12 +105,12 @@ describe('Shared timeline',()=>{
   for(const [tone,degree] of [['bad',40],['good',10],['mixed',130]]){
     it('shows the correct '+tone+' wording on a real Mercury re-entry',()=>{
       year=2025
-      person='Val'
-      natal.Val={Sun:degree}
+      person='you'
+      natal.you={Sun:degree}
       render()
-      const pass=natalPasses(year,natal.Val)[6].find(h=>h.planet==='Mercury'&&h.target===130)
+      const pass=natalPasses(year,natal.you)[6].find(h=>h.planet==='Mercury'&&h.target===130)
       expect(pass.tone).to.equal(tone)
-      results.Val=[{...pass,hit:pass,area:4}]
+      results.you=[{...pass,hit:pass,area:4}]
       renderGantt()
       const row=[...$('gantt').querySelectorAll('.gRow')].find(el=>el.textContent.includes('Mercury in Leo'))
       const bands=row.querySelectorAll('.band')
@@ -133,9 +133,9 @@ describe('Shared timeline',()=>{
       expect($('gantt').querySelector('.gLabel em').textContent).to.equal(tone==='bad'?returnLabel:'Back again')
     })
   }
-  it('labels each part of Creativity once under one heading for Chris in 2025',()=>{
+  it('labels each part of Creativity once under one heading for a Scorpio Sun in 2025',()=>{
     year=2025
-    person='Chris'
+    person='other'
     render()
     const groups=[...$('gantt').querySelectorAll('.gArea')].filter(g=>g.querySelector('h3').textContent==='Creativity')
     expect(groups).to.have.length(1)
@@ -149,8 +149,8 @@ describe('Shared timeline',()=>{
     render()
     $('timelineTab').click()
     expect($('gantt').textContent).to.include(returnLabel).and.include('Ongoing').and.include('Ending')
-    document.querySelector('[data-person="Chris"]').click()
-    expect($('gantt').querySelector('.gRow.val')).to.be.null
+    document.querySelector('[data-person="other"]').click()
+    expect($('gantt').querySelector('.gRow.you')).to.be.null
     $('gantt').querySelector('[data-focus="all"]').click()
     expect($('gantt').querySelectorAll('.gRow')).to.have.length(chartRows().length)
     $('calendarTab').click()
@@ -158,8 +158,8 @@ describe('Shared timeline',()=>{
     expect(month).to.equal(9)
   })
   it('plots natal passes and clips bands to the displayed year',()=>{
-    person='Val'
-    natal.Val=birthSigns(new Date(0),52,0).degrees
+    person='you'
+    natal.you=birthSigns(new Date(0),52,0).degrees
     render()
     expect($('gantt').textContent).to.include('natal')
     for(const band of $('gantt').querySelectorAll('.band')){
@@ -172,9 +172,9 @@ describe('Monthly timeline',()=>{
   it('orders exits across people and keeps inactive gaps out of the month',()=>{
     const visit=(start,end)=>({start,end})
     const visits=[visit(0,10),visit(15,25),visit(30,45)]
-    const rows=[{p:'Val',t:{windows:visits}},{p:'Chris',t:{windows:[visit(7,20)]}}]
+    const rows=[{p:'you',t:{windows:visits}},{p:'other',t:{windows:[visit(7,20)]}}]
     const spells=monthSpells(rows,10,30)
-    expect(spells.map(s=>s.p)).to.eql(['Chris','Val'])
+    expect(spells.map(s=>s.p)).to.eql(['other','you'])
     expect(spells[1].returning).to.be.true
     expect(spells[1].next).to.equal(visits[2])
     expect(monthSpells(rows,25,30)).to.be.empty

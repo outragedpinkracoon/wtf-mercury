@@ -29,13 +29,13 @@ describe('Places and readings',()=>{
             expect(expected).to.be.a('string').and.not.empty
             expect(reading({...pick,tone})).to.eql({label:escapeText(label),meaning:escapeText(expected)})
           }
-          rising.Val=''
-          expect(placement('Val',pick)).not.to.include('house')
-          rising.Val='0'
-          expect(placement('Val',pick)).to.include('house')
+          rising.you=''
+          expect(placement('you',pick)).not.to.include('house')
+          rising.you='0'
+          expect(placement('you',pick)).to.include('house')
         }
       }finally{
-        rising.Val=''
+        rising.you=''
       }
     })
   }
