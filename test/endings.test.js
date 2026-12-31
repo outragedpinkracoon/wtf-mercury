@@ -59,6 +59,10 @@ describe('When does it end?',()=>{
       $('calendarTab').click()
     }
   })
+  it('only rules out headline fuckery for a year without any',()=>{
+    year=2028
+    expect(fuckeryInYear([spell(1,15,'good')],now)).to.eql({mood:'good',title:'No headline fuckery in 2028.',detail:''})
+  })
   it('greets returning fuckery properly and keeps other returns plain',()=>{
     year=2026
     render()

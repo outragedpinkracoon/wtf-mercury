@@ -47,7 +47,7 @@ function fuckeryNow(spells,now){
 }
 function fuckeryInYear(spells,now){
   const bad=spells.filter(s=>s.r.tone==='bad')
-  if(!bad.length)return {mood:'good',title:`No fuckery in ${year}.`,detail:'Not one bit.'}
+  if(!bad.length)return {mood:'good',title:`No headline fuckery in ${year}.`,detail:''}
   if(year<new Date(now).getUTCFullYear()){
     const end=Math.max(...bad.map(s=>s.w.end))
     return end>now?{mood:'bad',title:`${year} isn’t done with you.`,detail:`The last of its fuckery ends on <b>${dateLabel.format(end)}</b>.`}
@@ -104,7 +104,7 @@ function renderEndings(){
   const listed=live?spells.filter(({w})=>w.start>now).slice(0,6):spells
   $('endings').innerHTML=`<div class="answer ${mood}">
       <div class="answerMercury">${mercurySvg(mood)}</div>
-      <div><h2>${title}</h2><p>${detail}</p><p class="answerNote">We only track the biggest thing each month.</p></div>
+      <div><h2>${title}</h2>${detail?`<p>${detail}</p>`:''}<p class="answerNote">We only track the biggest thing each month.</p></div>
     </div>
     ${active.length?`<h3 class="endingsTitle">Going on now</h3><div class="nowCards">${active.map(s=>nowCard(s,now)).join('')}</div>`:''}
     ${listed.length?`<h3 class="endingsTitle">${live?'Coming up':'Everything in '+year}</h3>${listed.map(spellRow).join('')}`:''}`
