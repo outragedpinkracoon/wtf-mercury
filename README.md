@@ -20,7 +20,9 @@ Both files are ignored by Git. Publish only `index.html`, `privacy.html`, `terms
   It also lists the Mercury retrograde dates for search engines. Add a new year
   to the list, and update the year in the page title and descriptions, each December.
   `test/transits.test.js` checks the dates.
-- `share.png` is the preview image shown when someone shares a link.
+- `share.png` is the preview image shown when someone shares a link. When it changes, raise the
+  number in `share.png?v=2` in `template.html` so apps fetch the new one. The `og:` tags are for people
+  seeing a shared link. The title and description above them are for search engines.
 - `css/style.css` controls the appearance. The build embeds the files in `fonts/`.
 - `data/interpretations.json` maps each life area and planet to a sub-area via
   `label`. The older monthly wording and `data/natal.json` are kept for reference.
