@@ -90,9 +90,9 @@ describe('Overlapping influences',()=>{
     expect(Object.values(otherInfluences('you',2)).flat().some(rest)).to.be.false
   })
   it('shows the interpretation immediately and expands the timeline on request',()=>{
-    const panel=document.querySelector('.personStory')
+    const panel=$('stageCards').querySelector('.personStory')
     expect(panel.querySelector('.otherInfluences')).to.equal(null)
-    expect(panel.querySelector('summary .themeLine').textContent).to.equal(reading(results.you[10]).meaning)
+    expect(panel.querySelector('.themeLine').textContent).to.equal(reading(results.you[10]).meaning)
     expect(panel.querySelector('.placement').textContent).to.include('Mercury')
     const details=panel.querySelector('details')
     details.querySelector('summary').click()
@@ -102,16 +102,17 @@ describe('Overlapping influences',()=>{
   it('explains the red Jupiter in Cancer highlight before opening the timeline',()=>{
     month=5
     render()
-    const panel=document.querySelector('.personStory')
-    expect(panel.querySelector('.mainTopic.bad').textContent).to.include('Putting down roots')
+    const panel=$('stageCards').querySelector('.personStory')
+    expect(panel.querySelector('.mainTopic').textContent).to.include('Putting down roots')
+    expect(panel.classList.contains('bad')).to.be.true
     expect(panel.querySelector('.placement').textContent).to.include('Jupiter enters Cancer')
     expect(panel.querySelector('.mainDates').open).to.be.false
-    expect(panel.querySelector('summary .themeLine').textContent)
+    expect(panel.querySelector('.themeLine').textContent)
       .to.equal(timelineMeanings['Home & security']['Putting down roots'].bad)
   })
   it('keeps charts closed and one headline per person',()=>{
-    expect(document.querySelectorAll('.personStory .mainDates')).to.have.length(2)
-    expect(document.querySelectorAll('.reading details[open]')).to.have.length(0)
+    expect($('stageCards').querySelectorAll('.mainDates')).to.have.length(2)
+    expect($('stageCards').querySelectorAll('details[open]')).to.have.length(0)
   })
   it('uses the one-degree window for secondary birth-chart contacts',()=>{
     natal.you=birthSigns(new Date(0),52,0).degrees

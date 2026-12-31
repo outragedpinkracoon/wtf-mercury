@@ -74,17 +74,17 @@ function story(p,i){
   const r=results[p][i]
   const {label,meaning}=reading(r)
   const t=transitFor(r)
-  return `<div class="personStory">
-    <details class="mainDates"><summary>
-      <span class="personName ${p.toLowerCase()}">${nameOf(p)}</span>
-      <span class="mainTopic ${r.tone}">${sign(r.tone)} ${label}</span>
-      <span class="placement">${escapeText(placement(p,r))}</span>
-      <span class="themeLine">${meaning}</span>
-      <span class="openReading">${t.current.end<today.getTime()?'Ended':'Until'} ${shortDate(t.current.end)} <span class="readMore">Show dates</span><span class="readLess">Hide dates</span></span>
-    </summary>
+  const signs=zodiac[suns[p]]+' Sun'+(rising[p]===''?'':' · '+zodiac[rising[p]]+' rising')
+  return `<article class="personStory ${r.tone}">
+    <div class="storyTop"><b>${nameOf(p)}</b><span>${signs}</span></div>
+    <h3 class="mainTopic">${label}</h3>
+    <div class="storyArea"><b>${symbols[r.tone]} ${labels[r.tone]}</b> ${escapeText(areas[r.area])}</div>
+    <p class="themeLine">${meaning}</p>
+    <details class="mainDates"><summary>${t.current.end<today.getTime()?'Ended':'Until'} ${shortDate(t.current.end)}<span>Dates and planets</span></summary>
+      <p class="placement">${escapeText(placement(p,r))}</p>
       ${timing(r,i)}
     </details>
-  </div>`
+  </article>`
 }
 function aspectText(h){
   const d=new Date(h.ms)
@@ -128,24 +128,21 @@ function defaultMonth(){
   return year===today.getFullYear()?today.getMonth():0
 }
 function renderVerdict(){
-  const i=month??defaultMonth()
-  const picks=people().map(p=>{
-    const {tone}=results[p][i]
-    return `<span class="${tone}">${symbols[tone]} ${nameOf(p)} · ${labels[tone]}</span>`
-  })
-  $('blend').innerHTML=`<h2>${names[i]}</h2>${picks.join('')}<button id="seeTiming">When does it end? →</button>`
-  $('seeTiming').onclick=()=>{
-    $('timelineTab').click()
-    $('timingMonth').focus({preventScroll:true})
-  }
   $('verdict').innerHTML=people().map(p=>{
     const themes=annualTopics(p)
     const lines=themes.map(r=>{
       const counts=toneOrder.filter(t=>r[t]).map(t=>r[t]+' '+labels[t].toLowerCase()).join(' · ')
       return `<div class="topicList"><span class="${r.tone}">${symbols[r.tone]} ${areas[r.area]}</span><small>${r.total} months · ${counts}</small></div>`
     })
-    return `<div class="annual"><h2>${nameOf(p)} · Recurring themes</h2>${lines.join('')||'<p>No topic came up twice.</p>'}</div>`
+    const tally=toneOrder.map(t=>`<li class="${t}"><b>${results[p].filter(r=>r.tone===t).length}</b> ${labels[t].toLowerCase()}</li>`).join('')
+    return `<div class="annual"><h2>${nameOf(p)}’s ${year}</h2><ul class="tally" aria-label="Months of each">${tally}</ul>
+      <h3>What kept coming up</h3>${lines.join('')||'<p>No topic came up twice.</p>'}</div>`
   }).join('')
+}
+function openTiming(){
+  $('timelineTab').click()
+  $('timingMonth').focus({preventScroll:true})
+  $('views').scrollIntoView({block:'start'})
 }
 let activeView='calendar'
 const views={calendar:'calendarView',timeline:'gantt',why:'whyView',good:'whyView'}
@@ -188,6 +185,8 @@ results=Object.fromEntries(added.map(p=>[p,picks(p,year)]))
 if(activeView==='timeline')renderGantt()
 if(views[activeView]==='whyView')renderWhy()
 renderVerdict()
+renderStage()
+renderLayout()
 $('yearText').value=year
 $('prev').disabled=year===1900
 $('next').disabled=year===2100
@@ -201,7 +200,7 @@ const {tone,area}=results[p][i]
 const topic=escapeText(areas[area])
 return `<button class="${tone}" aria-expanded="${open}" data-month="${i}" aria-label="${name}, ${nameOf(p)}, ${labels[tone]} for ${topic}"><b aria-hidden="true" data-sign="${sign(tone)}"></b><span class="monthTopic">${topic}</span></button>`
 }).join('')}</div>
-${open?`<div class="reading"><div class="flex"><h2>${name} ${year}</h2><button id="collapse">Close ×</button></div>
+${open?`<div class="reading"><div class="flex"><h2>${name} ${year}</h2><button id="collapse">Close</button></div>
 <div class="pair">${people().map(p=>story(p,i)).join('')}</div>
 <button id="compareMonth">See what overlaps in ${name} →</button>
 ${debugDetails(i)}
@@ -233,8 +232,7 @@ if(!b)return
 const {person:p,month:i}=b.dataset
 if(p){person=p;render()}
 if(b.id==='compareMonth'){
-  $('seeTiming').click()
-  $('views').scrollIntoView({block:'start'})
+  openTiming()
 }
 if(i!==undefined||b.id==='collapse')toggleMonth(b,i===undefined?month:Number(i))
 })

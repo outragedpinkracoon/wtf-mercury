@@ -4,8 +4,6 @@ $('closeGuide').onclick=()=>$('guide').close()
 $('settingsBtn').onclick=()=>$('settings').showModal()
 $('done').onclick=()=>$('settings').close()
 
-for(let i=1;i<270;i++) $('stars').insertAdjacentHTML('beforeend',`<i style="left:${i*37.13%100}%;top:${i*i*3.31%100}%;width:${1+i%2}px;aspect-ratio:1;opacity:${i%6/10}"></i>`)
-for(let j=-78;j<70;j+=3) $('bands').insertAdjacentHTML('beforeend',`<path d="M-80 ${j}q80 23 160 0" stroke-width="${j%5===0?4:1}" opacity=".27"/>`)
 const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const today=new Date()
 let person='Both',year=today.getFullYear(),month=null
@@ -18,7 +16,7 @@ const nameOf=p=>escapeText(profiles[p])
 
 for(const p of ids){
   $('rise-'+p).innerHTML='<option value="">Use Sun sign</option>'+zodiac.map((z,i)=>'<option value="'+i+'">'+z+' rising</option>').join('')
-  $('rise-'+p).onchange=()=>{rising[p]=$('rise-'+p).value;render()}
+  $('rise-'+p).onchange=()=>{rising[p]=$('rise-'+p).value;savePeople();render()}
 }
 // GeoNames cities500, GB settlements in Europe/London. District labels from admin2Codes.
 // Filtered and rounded to four decimal places. CC BY 4.0, https://www.geonames.org/
@@ -38,9 +36,27 @@ function searchTown(){
       $('place').add(new Option('Choose a town',''))
     for(const i of matches.slice(0,60))$('place').add(new Option(towns[i][0],i))
   }
-  $('placeField').hidden=!matches.length
   $('place').disabled=!matches.length
-  $('matches').textContent=!q?'':q.length<2?'Enter at least two letters.':!matches.length?'No match. Try a nearby town.':matches.length>60?'Showing 60 matches. Keep typing to narrow the list.':''
+  renderSuggestions()
+  $('matches').textContent=!q?'':q.length<2?'Enter at least two letters.':!matches.length?'No match. Try a nearby town.':matches.length>60?'Loads of those. Keep typing to narrow it down.':''
+}
+// Suggestions mirror the hidden select, which stays the source of truth.
+function renderSuggestions(){
+  $('suggest').replaceChildren(...[...$('place').options].filter(o=>o.value!=='').map(o=>{
+    const b=document.createElement('button')
+    b.type='button'
+    b.textContent=o.text
+    b.setAttribute('aria-pressed',o.selected)
+    b.onclick=()=>{
+      $('place').value=o.value
+      $('town').value=o.text
+      $('birthError').textContent=''
+      $('matches').textContent=''
+      $('suggest').replaceChildren()
+      $('town').focus()
+    }
+    return b
+  }))
 }
 $('town').oninput=searchTown
 
@@ -55,6 +71,7 @@ $('birthday').oninput=$('birthtime').oninput=checkClock
 
 function resetBirth(){
   $('birthForm').reset()
+  $('rememberBirth').checked=remembering
   searchTown()
   checkClock()
 }
@@ -72,6 +89,7 @@ for(const p of ids){
 }
 $('removeOther').onclick=()=>{
   for(const store of [profiles,natal,suns,rising])delete store.other
+  savePeople()
   person='Both'
   render()
 }
@@ -79,19 +97,18 @@ function renderProfiles(){
   const added=ids.filter(p=>profiles[p])
   if(!added.includes(person))person='Both'
   $('readings').hidden=$('settingsBtn').hidden=!added.length
-  $('jumpDown').href=added.length?'#views':'#start'
-  $('jumpDown').textContent=added.length?'Jump to readings ↓':'Get your readings ↓'
-  $('birth-other').hidden=!profiles.you
+  document.body.classList.toggle('ready',!!added.length)
+  $('hero').hidden=!!added.length
+  // Everyone meets the disclaimer before adding details. Afterwards it follows the readings.
+  $(added.length?'readings':'hero').after($('disclaimer'))
+  $('birth-other').hidden=!profiles.you||!!profiles.other
   for(const p of ids){
     const has=!!profiles[p]
-    $('name-'+p).textContent=profiles[p]||(p==='you'?'You':'Someone else')
-    $('profile-'+p).textContent=!has?'':zodiac[suns[p]]+' Sun'+(rising[p]===''?'':' · '+zodiac[rising[p]]+' rising')+(natal[p]?' · Natal aspects':' · Sign only')
-    $('birth-'+p).querySelector('b').textContent=has?'Recalculate signs ↗':p==='you'?'＋ Add birth details':'＋ Add someone else'
     $('settings-'+p).hidden=!has
     if(!has)continue
     $('rise-'+p).value=rising[p]
     $('signs-'+p).textContent=profiles[p]+' · '+zodiac[suns[p]]+' Sun'+(natal[p]?' · '+zodiac[Math.floor(natal[p].Moon/30)]+' Moon':'')
-    $('calc-'+p).textContent='✦ Recalculate '+profiles[p]+'’s signs'
+    $('calc-'+p).textContent='Change birth details'
   }
   $('people').hidden=added.length<2
   $('people').innerHTML=added.length<2?'':'<button data-person="Both">Both</button>'+added.map(p=>'<button data-person="'+p+'"><span class="'+p+'">●</span> '+nameOf(p)+'</button>').join('')
@@ -101,7 +118,7 @@ $('cancelBirth').onclick=()=>$('birth').close()
 $('birth').onclose=resetBirth
 $('birthForm').onsubmit=e=>{
   e.preventDefault()
-  if(!$('place').value){$('birthError').textContent='Choose a listed town first.';return}
+  if(!$('place').value){$('birthError').textContent='Pick a town from the list.';$('town').focus();return}
   const times=instants($('birthday').value,$('birthtime').value)
   if(!times.length){$('birthError').textContent='The clocks skipped that time. Check your local birth time.';return}
   if(times.length>1&&!$('clock').value){checkClock();return}
@@ -112,7 +129,20 @@ $('birthForm').onsubmit=e=>{
   suns[target]=signs.sun
   rising[target]=String(signs.asc)
   person='Both'
+  setRemembering($('rememberBirth').checked)
   resetBirth()
   $('birth').close()
+  $('settings').close()
   render()
+  reveal()
 }
+// Send visitors straight to the finished wheel and let it unfurl once.
+function reveal(){
+  window.scrollTo(0,0)
+  $('views').focus({preventScroll:true})
+  $('wheel').classList.remove('unfurl')
+  $('wheel').getBoundingClientRect()
+  $('wheel').classList.add('unfurl')
+  setTimeout(()=>$('wheel').classList.remove('unfurl'),1500)
+}
+renderHero()

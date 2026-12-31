@@ -14,10 +14,10 @@ filled in. To use your own details, create `data/local.json` and rebuild:
  {"id": "other", "name": "Jo", "date": "1988-11-02", "time": "12:00", "town": "Leeds"}]
 ```
 
-Both files are ignored by Git. Upload only `index.html`.
+Both files are ignored by Git. Publish only `index.html` and `privacy.html`.
 
 - `template.html` contains the page layout and three build placeholders.
-- `css/style.css` controls the appearance.
+- `css/style.css` controls the appearance. The build embeds the files in `fonts/`.
 - `data/interpretations.json` maps each life area and planet to a sub-area via
   `label`. The older monthly wording and `data/natal.json` are kept for reference.
 - `data/timeline.json` supplies the same explanation to the calendar and timeline.
@@ -26,13 +26,19 @@ Both files are ignored by Git. Upload only `index.html`.
 - `data/uk-towns.json` contains town and district names, latitude and longitude.
 - `js/calculations.js` calculates UK birth times, signs and transit scores.
 - `js/transits.js` follows sign visits and personal aspect windows (1° orb) across months and years.
+- `js/mercury.js` draws Mercury, its moods and one-liners, and checks whether it’s retrograde today.
+- `js/wheel.js` draws the year wheel, the month beside it and the wheel or list switch.
+- `privacy-template.html` is the privacy statement. Update it whenever stored data, hosting or contact details change.
+- `js/remember.js` saves, restores and forgets charts. `js/start.js` restores them on load.
 - `js/app.js` handles settings, town search and the birth form.
 - `js/timeline.js` renders the calendar and selects interpretations for all four views.
 - `js/why.js` explains red or green calendar picks for a selected month or groups them by topic for a whole year.
 - `build.rb` sets the topic and planet order, checks the data and bundles the page.
 
 Visitors add their own birth date, time and UK birthplace, and can add a second
-person to compare. Names and charts stay in the current tab and clear on refresh.
+person to compare. Names and charts stay in the current tab and clear on refresh,
+unless a visitor ticks “Remember”, which saves them in that browser’s local storage.
+A Content Security Policy stops the page sending data in the background.
 
 ## Credits
 
@@ -41,6 +47,10 @@ under its MIT licence in `vendor/astronomy-engine.js`. UK locations are adapted
 from [GeoNames cities500 and admin2Codes](https://download.geonames.org/export/dump/)
 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The list was
 filtered to GB locations using Europe/London and coordinates rounded to four decimals.
+
+Fonts are [Fraunces](https://github.com/undercasetype/Fraunces) and
+[Bricolage Grotesque](https://github.com/ateliertriay/bricolage), both under the
+SIL Open Font License in `fonts/`.
 
 ## Calendar checks
 
