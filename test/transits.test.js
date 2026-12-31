@@ -128,10 +128,9 @@ describe('Overlapping influences',()=>{
   })
 })
 describe('Published retrograde dates',()=>{
-  it('match the calculated UK dates and signs',()=>{
+  it('match the calculated UK dates',()=>{
     const ukDay=ms=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(ms)
     const backwards=ms=>movement('Mercury',ms)<0
-    const sign=ms=>zodiac[Math.floor(longitude('Mercury',ms)/30)]
     const day=86400000,expected=[]
     const years=[...document.querySelectorAll('#retrogrades h3')].map(h=>+h.textContent.match(/\d{4}/)[0])
     let start=null
@@ -145,12 +144,11 @@ describe('Published retrograde dates',()=>{
       }
       if(backwards(to))start=to
       else if(start&&years.includes(+ukDay(start).slice(0,4))){
-        const a=sign(start),b=sign(to)
-        expected.push([ukDay(start),ukDay(to),a===b?`In ${a} throughout`:`Starts in ${a}, ends in ${b}`])
+        expected.push([ukDay(start),ukDay(to)])
       }
     }
-    const listed=[...document.querySelectorAll('#retrogrades li')].map(li=>[
-      ...[...li.querySelectorAll('time')].map(t=>t.getAttribute('datetime')),li.querySelector('span').textContent])
+    const listed=[...document.querySelectorAll('#retrogrades li')].map(li=>
+      [...li.querySelectorAll('time')].map(t=>t.getAttribute('datetime')))
     expect(listed).to.eql(expected)
   })
   it('agree with the answer at the top of the page, whatever time it is viewed',()=>{

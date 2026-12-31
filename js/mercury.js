@@ -55,4 +55,10 @@ function renderHero(){
   $('heroMercury').innerHTML=mercurySvg(retrograde?'bad':'good')
   $('verdictNow').textContent=retrograde?'Yes.':'Nope.'
   $('verdictUntil').textContent=(retrograde?'Expect nonsense until ':'Next one starts on ')+dateLabel.format(until)+'.'
+  // Point out the current or next spell in the published list. Its dates are UK dates.
+  const ukToday=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(Date.now())
+  const spells=[...document.querySelectorAll('#retrogrades li')]
+  const starts=li=>li.querySelector('time').getAttribute('datetime')
+  const spell=retrograde?spells.findLast(li=>starts(li)<=ukToday):spells.find(li=>starts(li)>=ukToday)
+  if(spell)spell.dataset.tag=retrograde?'Now':'Next'
 }

@@ -166,3 +166,12 @@ function reveal(){
   setTimeout(()=>$('wheel').classList.remove('unfurl'),1500)
 }
 renderHero()
+$('blameBtn').innerHTML=mercurySvg('bad')
+$('blameBtn').onclick=()=>{
+  $('blameQuip').textContent=poke('bad')
+  for(const [el,name] of [[$('blameBtn').firstElementChild,'poked'],[$('blameQuip'),'pop']]){
+    el.classList.remove(name)
+    el.getBoundingClientRect()
+    el.classList.add(name)
+  }
+}

@@ -299,21 +299,25 @@ dialog summary{cursor:pointer;font-weight:700}
 .two label{margin:0}
 
 /* Retrograde dates */
-#retrogrades{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:24px clamp(24px,5vw,72px);max-width:1360px;margin:auto;padding:40px var(--gutter);font-size:16px}
-#retrogrades h2{font:600 24px/1.2 var(--small);letter-spacing:0}
-#retrogrades p{margin-top:8px;max-width:60ch}
-#retrogrades summary{display:flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;cursor:pointer;list-style:none;color:var(--sun)}
-#retrogrades summary::-webkit-details-marker{display:none}
-#retrogrades summary::after{content:'+';font-size:22px;line-height:1}
-#retrogrades details[open] summary::after{content:'−'}
-#retrogrades summary h2{font:700 16px/1.3 Bricolage,sans-serif;text-decoration:underline;text-underline-offset:3px}
-#retrogrades details p{margin-top:4px;margin-bottom:10px}
-.retroYears{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px clamp(20px,3vw,40px)}
-#retrogrades h3{font:700 16px/1.5 Bricolage,sans-serif;letter-spacing:0;margin-bottom:6px}
-#retrogrades ul{list-style:none;padding:0}
-#retrogrades li{border-top:1px solid var(--line);padding:7px 0}
-#retrogrades li b{display:block;color:var(--sun)}
-#retrogrades li span{display:block;color:var(--muted);font-size:14px;line-height:1.3}
+#retrogrades{max-width:1360px;margin:auto;padding:36px var(--gutter)}
+.blame{display:grid;grid-template:"mercury title" "mercury copy" "mercury dates"/clamp(170px,20vw,250px) minmax(0,1fr);gap:10px clamp(20px,3.5vw,52px);padding:26px clamp(20px,3.5vw,48px);border-radius:28px;background:var(--lift)}
+.blame h2{grid-area:title;font-size:clamp(30px,4vw,52px);letter-spacing:-.02em}
+.blame>p{grid-area:copy;max-width:62ch}
+.blameMercury{grid-area:mercury;align-self:center;position:relative}
+#blameBtn{display:block;width:100%;padding:0;border:0;border-radius:50%;background:none}
+/* It drifts backwards, obviously. */
+#blameBtn .wings{animation:flap .9s ease-in-out infinite alternate}
+.blameMercury{animation:reverse 7s ease-in-out infinite}
+#blameQuip{position:absolute;left:0;bottom:-10px;rotate:-4deg;width:max-content;padding:7px 14px;border-radius:2px 16px 16px 16px;background:var(--cream);color:var(--deep);font:italic 900 19px/1.15 var(--display);pointer-events:none}
+#blameQuip.pop{animation:pop .3s cubic-bezier(.3,1.7,.5,1)}
+.retroYears{grid-area:dates;display:grid;gap:10px;margin-top:6px}
+.retroYears>div{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+#retrogrades h3{font:italic 900 32px/1 var(--display);width:84px;color:var(--pink)}
+#retrogrades h3 span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#retrogrades ul{display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0}
+#retrogrades li{padding:6px 14px;border-radius:99px;background:var(--deep);color:var(--cream);font-size:16px;white-space:nowrap}
+#retrogrades li[data-tag]{background:var(--sun);color:var(--deep);rotate:-2deg}
+#retrogrades li[data-tag]::before{content:attr(data-tag) ': ';font-weight:800}
 
 footer{background:var(--deep);color:var(--muted);text-align:center;font-size:14px;padding:28px var(--gutter) 36px;border-top:1px solid var(--line)}
 #method{border:0;color:var(--sun);text-decoration:underline;padding-inline:8px}
@@ -343,6 +347,8 @@ dialog .check+.muted{margin-top:2px}
 
 @keyframes turn{to{transform:rotate(1turn)}}
 @keyframes bob{from{transform:translateY(-8px) rotate(-3deg)}to{transform:translateY(8px) rotate(2deg)}}
+@keyframes reverse{0%,100%{transform:translateX(8px) rotate(3deg)}50%{transform:translateX(-10px) rotate(-7deg)}}
+@keyframes flap{to{transform:translateY(5px) scaleY(.88)}}
 @keyframes wave{from{transform:rotate(-5deg)}to{transform:rotate(7deg)}}
 @keyframes poked{30%{transform:scale(.82) rotate(-14deg)}60%{transform:scale(1.1) rotate(10deg)}}
 @keyframes pop{from{transform:scale(.7);opacity:0}}
@@ -395,7 +401,13 @@ dialog .check+.muted{margin-top:2px}
   .monthTopic{font-stretch:75%;font-size:16px}
   .month .when{font-size:17px;padding:0}
   .heading{font-size:19px}
-  #retrogrades{grid-template-columns:minmax(0,1fr);padding-block:32px}
+  #retrogrades{padding-block:28px}
+  .blame{grid-template:"mercury title" "copy copy" "dates dates"/122px minmax(0,1fr);gap:16px 14px;padding:20px 18px;align-items:center}
+  #blameQuip{font-size:15px;padding:5px 11px}
+  .retroYears{gap:14px;margin:0}
+  #retrogrades h3{width:100%;font-size:27px}
+  #retrogrades ul{gap:6px}
+  #retrogrades li{font-size:15px;font-stretch:85%;padding:5px 11px}
   .answer{grid-template-columns:minmax(0,1fr);gap:8px;padding:18px 20px 24px;text-align:center}
   .answerMercury{width:150px;margin:auto}
   .answer p{margin-inline:auto}
