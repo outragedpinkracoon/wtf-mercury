@@ -57,6 +57,8 @@ h1 em{display:inline-block;background:var(--pink);color:var(--deep);padding:.02e
 .nowStrip{grid-column:1/-1;position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:12px calc(50% - 50vw) 0;padding:18px var(--gutter);justify-content:center;background:var(--sun);color:var(--deep);font-size:19px;font-weight:600}
 .nowStrip strong{font:italic 900 40px/1 var(--display)}
 
+.nowStrip h2{font:inherit;letter-spacing:inherit}
+
 /* Mercury */
 .mercury{display:block;width:100%;overflow:visible;--ink:var(--deep)}
 .mercury .body{fill:var(--pink)}
@@ -286,6 +288,17 @@ dialog summary{cursor:pointer;font-weight:700}
 #birthForm .flex{margin-top:18px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .two label{margin:0}
+
+/* Retrograde dates */
+#retrogrades{max-width:1360px;margin:auto;padding:52px var(--gutter)}
+#retrogrades h2{font-size:clamp(32px,4vw,52px);letter-spacing:-.02em}
+#retrogrades p{max-width:65ch;margin-top:12px}
+.retroYears{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px clamp(24px,5vw,72px);margin:28px 0 48px}
+#retrogrades h3{font:600 24px/1.2 var(--small);letter-spacing:0;margin-bottom:10px}
+#retrogrades ul{list-style:none;padding:0}
+#retrogrades li{border-top:1px solid var(--line);padding:12px 0}
+#retrogrades li b{display:block;font-size:19px;color:var(--sun)}
+#retrogrades li span{color:var(--muted);font-size:15px}
 
 footer{background:var(--deep);color:var(--muted);text-align:center;font-size:14px;padding:28px var(--gutter) 36px;border-top:1px solid var(--line)}
 #method{border:0;color:var(--sun);text-decoration:underline;padding-inline:8px}
