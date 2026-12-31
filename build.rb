@@ -52,8 +52,12 @@ css = File.read('css/style.css').gsub(%r{url\(\.\./(fonts/[\w-]+\.woff2)\)}) do
   "url(data:font/woff2;base64,#{[File.binread(Regexp.last_match(1))].pack('m0')})"
 end
 
+# The tab icon travels inside the pages too.
+icon = %(<link rel="icon" type="image/png" href="data:image/png;base64,#{[File.binread('icon.png')].pack('m0')}">)
+
 html = File.read('template.html')
 {
+  'icon' => icon,
   'styles' => "<style>\n#{css}</style>",
   'towns' => %(<script type="application/json" id="ukTowns">#{inline_json(towns)}</script>),
   'scripts' => scripts.map { |js| "<script>\n#{js}\n</script>" }.join("\n")
@@ -74,6 +78,7 @@ write_page('index.html', html)
 %w[privacy terms].each do |name|
   page = File.read("#{name}-template.html")
   abort "Missing styles slot in #{name} page" unless page.sub!('<!-- styles -->') { "<style>\n#{css}</style>" }
+  abort "Missing icon slot in #{name} page" unless page.sub!('<!-- icon -->') { icon }
   write_page("#{name}.html", page)
 end
 puts "Built index.html, privacy.html and terms.html (#{towns.size} towns, #{areas.size * planets.size} reading pairs)"

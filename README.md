@@ -16,9 +16,11 @@ filled in. To use your own details, create `data/local.json` and rebuild:
 
 Both files are ignored by Git. Publish only `index.html`, `privacy.html`, `terms.html` and `share.png`.
 
-- `template.html` contains the page layout and three build placeholders.
+- `template.html` contains the page layout and four build placeholders.
 - `share.png` is the preview image shown when someone shares a link. When it changes, raise the
   number in `share.png?v=4` in `template.html` so apps fetch the new one.
+- `icon.png` is the pink-yolked egg in the browser tab, borrowed from Januar-eggy. The build embeds it in all
+  three pages. `icon.svg` is the original drawing.
 - `css/style.css` controls the appearance. The build embeds the files in `fonts/`.
 - `data/interpretations.json` maps each life area and planet to a sub-area via
   `label`. The older monthly wording and `data/natal.json` are kept for reference.
