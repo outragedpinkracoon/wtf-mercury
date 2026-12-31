@@ -319,11 +319,14 @@ dialog summary{cursor:pointer;font-weight:700}
 #retrogrades li[data-tag]{background:var(--sun);color:var(--deep);rotate:-2deg}
 #retrogrades li[data-tag]::before{content:attr(data-tag) ': ';font-weight:800}
 
-footer{background:var(--deep);color:var(--muted);text-align:center;font-size:14px;padding:28px var(--gutter) 36px;border-top:1px solid var(--line)}
-#method{border:0;color:var(--sun);text-decoration:underline;padding-inline:8px}
-#method:hover{background:none;color:var(--cream)}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px;background:var(--deep);padding:24px max(var(--gutter),calc(50vw - 680px + var(--gutter)))}
+.footLine{font:600 21px/1.3 var(--small)}
+.footLinks{display:flex;flex-wrap:wrap;gap:0 24px}
+.footLinks :is(a,button){display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;color:var(--sun);font-weight:700;line-height:1.2;text-decoration:underline;text-underline-offset:3px}
+.footLinks :is(a,button):hover{background:none;color:var(--cream)}
+.credits{width:100%;color:var(--muted);font-size:14px}
+.credits a{color:inherit}
 
-.footPrivacy{display:inline-block;font-size:17px;font-weight:700;padding:10px;margin-bottom:8px}
 dialog a{color:#a3185a}
 dialog .check{display:flex;align-items:center;gap:12px;min-height:44px;margin:12px 0 0;cursor:pointer}
 dialog .check input{width:26px;height:26px;min-height:0;flex:none;margin:0;accent-color:var(--deep)}

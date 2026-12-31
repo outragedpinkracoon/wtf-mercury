@@ -104,7 +104,11 @@
 </div>
 </div>
 </section>
-<footer><a class="footPrivacy" href="privacy.html" target="_blank" rel="noopener">Privacy: your details stay in your browser</a><br>For fun, not advice. <a href="terms.html" target="_blank" rel="noopener">Read the serious shit</a><br>Planet positions calculated offline with Astronomy Engine. Colours and stories are symbolic interpretations. <button id="method">How it works</button><br>UK towns adapted from <a href="https://www.geonames.org/" rel="noreferrer">GeoNames</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a></footer>
+<footer>
+<p class="footLine">For fun, not advice. Your details stay in your browser.</p>
+<div class="footLinks"><button id="method">How it works</button><a href="privacy.html" target="_blank" rel="noopener">Privacy</a><a href="terms.html" target="_blank" rel="noopener">The serious shit</a></div>
+<p class="credits">Planet positions from Astronomy Engine. UK towns adapted from <a href="https://www.geonames.org/" rel="noreferrer">GeoNames</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>.</p>
+</footer>
 </main>
 <dialog id="settings" aria-labelledby="settingsTitle">
 <div class="flex"><h2 id="settingsTitle">My details</h2><button id="done">Done</button></div>
@@ -158,10 +162,9 @@
 <select id="place" hidden aria-hidden="true"></select>
 <label id="clockField" hidden>Which occurrence of this time?<select id="clock"><option value="">Choose one</option><option value="0">First, before clocks went back</option><option value="1">Second, after clocks went back</option></select></label>
 <p id="birthError" role="alert"></p>
-<label class="check" id="coolField"><input type="checkbox" id="cool" required><span>I’m cool with this being for fun, not advice</span></label>
-<p class="muted" id="coolNote"><a href="terms.html" target="_blank" rel="noopener">Read the serious shit</a></p>
 <label class="check"><input type="checkbox" id="rememberBirth"><span>Remember me on this device</span></label>
 <p class="muted">Your details never leave your browser. Without this tick, they vanish when you refresh. <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p>
+<p id="notAdvice">For fun, not advice. <a href="terms.html" target="_blank" rel="noopener">Read the serious shit</a></p>
 <div class="flex"><button type="button" id="cancelBirth">Cancel</button><button class="primary">Show me the damage</button></div>
 </form>
 </dialog>

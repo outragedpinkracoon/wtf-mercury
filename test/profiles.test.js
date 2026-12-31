@@ -13,7 +13,6 @@ describe('Profiles',()=>{
     $('town').value='York'
     searchTown()
     $('place').selectedIndex=$('place').options[0].value===''?1:0
-    $('cool').checked=true
     $('birthForm').requestSubmit()
   }
   beforeEach(()=>{
@@ -42,7 +41,6 @@ describe('Profiles',()=>{
     $('birthday').value='1990-06-15'
     $('noTime').click()
     expect($('timeField').hidden&&$('townField').hidden).to.be.true
-    $('cool').checked=true
     $('birthForm').requestSubmit()
     expect($('birth').open).to.be.false
     expect(zodiac[suns.you]).to.equal('Gemini')

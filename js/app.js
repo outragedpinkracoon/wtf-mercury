@@ -99,9 +99,6 @@ for(const p of ids){
     $('noTimeLabel').textContent=p==='you'?'I don’t know my birth time':'I don’t know their birth time'
     $('birthName').value=profiles[p]||''
     $('birthName').required=p==='other'
-    // Asked once, before the first reading. It stays linked in the footer.
-    $('cool').required=!profiles.you
-    $('coolField').hidden=$('coolNote').hidden=!!profiles.you
     $('birthday').max=new Date().toISOString().slice(0,10)
     $('birth').showModal()
   }

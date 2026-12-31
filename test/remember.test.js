@@ -10,7 +10,6 @@ describe('Remembering charts',()=>{
     searchTown()
     $('place').selectedIndex=$('place').options[0].value===''?1:0
     $('rememberBirth').checked=remember
-    $('cool').checked=true
     $('birthForm').requestSubmit()
   }
   const inStorage=()=>localStorage.getItem(memoryKey)
@@ -52,7 +51,6 @@ describe('Remembering charts',()=>{
     $('birthday').value='1990-06-15'
     $('noTime').click()
     $('rememberBirth').checked=true
-    $('cool').checked=true
     $('birthForm').requestSubmit()
     const before=$('stageCards').innerHTML
     clearPeople()
@@ -90,19 +88,13 @@ describe('Remembering charts',()=>{
       expect(profiles.you).to.equal(undefined)
     }
   })
-  it('asks first-time visitors to accept the disclaimer, then stops asking',()=>{
+  it('links to the disclaimer beside the button without asking anyone to agree',()=>{
+    clearPeople()
+    render()
     $('birth-you').click()
-    $('birthday').value='1990-06-15'
-    $('noTime').click()
-    $('birthForm').requestSubmit()
-    expect($('birth').open).to.be.true
-    expect(profiles.you).to.equal(undefined)
-    $('cool').checked=true
-    $('birthForm').requestSubmit()
-    expect(profiles.you).to.equal('You')
-    $('birth-other').click()
-    expect($('coolField').hidden).to.be.true
-    expect($('cool').required).to.be.false
+    expect($('notAdvice').textContent).to.include('For fun, not advice')
+    expect($('notAdvice').querySelector('a').getAttribute('href')).to.equal('terms.html')
+    expect($('birthForm').querySelectorAll('input[type=checkbox][required]')).to.be.empty
     $('birth').close()
   })
 })

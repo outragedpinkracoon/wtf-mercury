@@ -33,7 +33,7 @@ Both files are ignored by Git. Publish only `index.html`, `privacy.html`, `terms
 - `js/mercury.js` draws Mercury, its moods and one-liners, and checks whether it’s retrograde today.
 - `js/wheel.js` draws the year wheel, the month beside it and the wheel or list switch.
 - `privacy-template.html` is the privacy statement. Update it whenever stored data, hosting or contact details change.
-- `terms-template.html` is the disclaimer. The birth form asks first-time visitors to accept it.
+- `terms-template.html` is the disclaimer. The birth form and footer link to it.
 - `js/remember.js` saves, restores and forgets charts. `js/start.js` restores them on load.
 - `js/app.js` handles settings, town search and the birth form.
 - `js/timeline.js` renders the calendar and selects interpretations for all four views.
