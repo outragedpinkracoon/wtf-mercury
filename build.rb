@@ -52,9 +52,18 @@ css = File.read('css/style.css').gsub(%r{url\(\.\./(fonts/[\w-]+\.woff2)\)}) do
   "url(data:font/woff2;base64,#{[File.binread(Regexp.last_match(1))].pack('m0')})"
 end
 
+# Only the published build counts visits, so local copies and tests never do.
+counter = if ENV['COUNT_VISITS'] == '1'
+            '<iframe src="count.html" sandbox referrerpolicy="no-referrer" title="Visit counter" aria-hidden="true" ' \
+              'tabindex="-1" width="1" height="1" style="position:absolute;border:0;opacity:0;pointer-events:none"></iframe>'
+          else
+            ''
+          end
+
 html = File.read('template.html')
 {
   'styles' => "<style>\n#{css}</style>",
+  'counter' => counter,
   'towns' => %(<script type="application/json" id="ukTowns">#{inline_json(towns)}</script>),
   'scripts' => scripts.map { |js| "<script>\n#{js}\n</script>" }.join("\n")
 }.each do |slot, content|
@@ -97,5 +106,7 @@ markup = html.split('<body>', 2).last.split('<script>', 2).first
 File.write('test/fixture.js', <<~JS)
   document.getElementById('fixture').innerHTML = #{inline_json(markup)};
   #{scripts[1]}
+  const pageSource = #{inline_json(html)};
+  const counterSource = #{inline_json(File.read('count.html'))};
 JS
 puts 'Built test/fixture.js for tests.html'

@@ -14,7 +14,7 @@ filled in. To use your own details, create `data/local.json` and rebuild:
  {"id": "other", "name": "Jo", "date": "1988-11-02", "time": "12:00", "town": "Leeds"}]
 ```
 
-Both files are ignored by Git. Publish only `index.html`, `privacy.html`, `terms.html`, `share.png` and `icon.png`.
+Both files are ignored by Git. Publish only `index.html`, `privacy.html`, `terms.html`, `count.html`, `share.png` and `icon.png`.
 
 - `template.html` contains the page layout and three build placeholders.
 - `share.png` is the preview image shown when someone shares a link. When it changes, raise the
@@ -44,7 +44,17 @@ Both files are ignored by Git. Publish only `index.html`, `privacy.html`, `terms
 Visitors add their own birth date, time and UK birthplace, and can add a second
 person to compare. Without a birth time, readings use the Sun sign and skip the Moon. Names and charts stay in the current tab and clear on refresh,
 unless a visitor ticks “Remember”, which saves them in that browser’s local storage.
-A Content Security Policy stops the page sending data in the background.
+A Content Security Policy stops the page sending data to other sites in the background.
+
+## Counting visits
+
+Birth details must never reach GoatCounter. `count.html` holds one fixed image address and no
+scripts, and `index.html` loads it in a sandboxed frame. The security policy on `index.html`
+doesn't allow GoatCounter, so the calendar's code can't contact it even by mistake. Never add
+GoatCounter's `count.js` or its address to `index.html`.
+
+Only builds with `COUNT_VISITS=1` include the frame. The publish workflow sets it, so local
+copies and tests aren't counted. `test/privacy.test.js` checks the policy.
 
 ## Credits
 
@@ -75,6 +85,7 @@ and data as the calendar. The test page runs the real JS against that fixture.
 - `test/calculations.test.js` covers UK time changes and planetary positions.
 - `test/calendar.test.js` checks scoring, summaries, filters and natal aspects.
 - `test/transits.test.js` checks transit boundaries, inactive gaps and retrograde returns.
+- `test/privacy.test.js` checks the calendar can't contact GoatCounter or any other site.
 - `test/data.test.js` checks towns, form clearing and the interpretation library.
 
 The test page uses local browser builds of Mocha 10.8.2 and Chai 4.5.0.

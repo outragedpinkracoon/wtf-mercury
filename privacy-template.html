@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="What WTF Mercury does with your birth details: nothing leaves your browser.">
+<meta name="description" content="What WTF Mercury does with your birth details: they never leave your browser.">
 <link rel="canonical" href="https://www.outragedpinkracoon.com/wtf-mercury/privacy.html">
 <title>Privacy · WTF Mercury</title>
 <link rel="icon" type="image/png" sizes="180x180" href="icon.png?v=1">
@@ -15,9 +15,9 @@
 <nav><a class="brand" href="index.html"><svg viewBox="-50 -50 100 100" aria-hidden="true"><path d="M-7-48H7V48H-7ZM-48-7V7H48V-7ZM-39-29-29-39 39 29 29 39ZM29-39 39-29-29 39-39 29Z"/></svg>WTF Mercury</a></nav>
 <main class="privacy">
 <h1>Your birth details stay <em>with you.</em></h1>
-<p class="lead">Everything is worked out in your own browser. What you type is never sent to me or anyone else.</p>
+<p class="lead">Everything is worked out in your own browser. I literally don’t have a server or a database to send it to, so what you type never reaches me or anyone else.</p>
 <ul class="promises">
-<li><b>No</b> accounts</li><li><b>No</b> cookies</li><li><b>No</b> analytics</li><li><b>No</b> ads</li>
+<li><b>No</b> accounts</li><li><b>No</b> cookies</li><li><b>No</b> tracking scripts</li><li><b>No</b> ads</li>
 </ul>
 
 <h2>What you type in</h2>
@@ -41,12 +41,16 @@
 <h2>Adding someone else</h2>
 <p>Their details are treated exactly like yours. Check they’re happy with it before you add them, especially if you’re saving the chart.</p>
 
+<h2>Counting visits</h2>
+<p>I use <a href="https://www.goatcounter.com/help/privacy" rel="noreferrer">GoatCounter</a> to see how many people visit. When the calendar opens, your browser asks GoatCounter for one tiny invisible image. The request is identical for everyone: it says “someone opened WTF Mercury” and nothing about you, your chart or what you click.</p>
+<p>Like any web request, it comes with your IP address and browser details. GoatCounter uses them to count totals by things like browser and country, and keeps them in memory for up to 8 hours so it doesn’t count you twice. It says it doesn’t store IP addresses, and it doesn’t use cookies to count visits.</p>
+
 <h2>What the web host sees</h2>
 <p>The site is hosted on GitHub Pages. Like any web host, GitHub receives your IP address and basic request details when your browser loads a page, and it logs IP addresses for security. That never includes anything you type here. GitHub explains what it does in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">GitHub privacy statement</a>.</p>
 <p>Links to other websites take you to places with their own privacy policies.</p>
 
 <h2>Don’t take my word for it</h2>
-<p>The page tells your browser to block it from sending data in the background. You can also load it, switch off your internet and carry on using it.</p>
+<p>The calendar tells your browser to block it from sending data to other sites in the background, GoatCounter included. The visit counter is a separate page with no code in it, so it can’t read what you type. You can also load it, switch off your internet and carry on using it.</p>
 
 <h2>Who’s responsible</h2>
 <p>WTF Mercury is made by Valerie Dryden, also known as Outraged Pink Racoon. If you have a question about privacy, <a href="https://www.outragedracooncoaching.com/contact-form/" rel="noreferrer">send me a message</a>. That form is on my coaching site, which has its own privacy policy.</p>
