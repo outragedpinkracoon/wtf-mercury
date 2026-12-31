@@ -47,6 +47,7 @@ h1 span{display:block;white-space:nowrap}
 h1 em{display:inline-block;background:var(--pink);color:var(--deep);padding:.02em .14em .14em;transform:rotate(-4deg);margin-left:.02em}
 .pitch p{font-size:clamp(19px,1.8vw,24px);line-height:1.35;max-width:26ch;margin:36px 0 24px}
 #birth-you{font-size:21px;padding:16px 30px}
+.pitch .reassure{max-width:none;font-size:16px;margin:14px 0 0;color:var(--muted)}
 .sky{position:relative;aspect-ratio:1;margin:-20px -40px 0 -60px}
 .orbits{width:100%;height:100%;overflow:visible;fill:var(--cream)}
 .sun{fill:var(--sun)}
@@ -74,9 +75,6 @@ h1 em{display:inline-block;background:var(--pink);color:var(--deep);padding:.02e
 .mercury .hand>g{fill:var(--cream);stroke:var(--ink);stroke-width:4;stroke-linejoin:round;stroke-linecap:round;animation:wave 1.6s ease-in-out infinite alternate}
 .mercury.poked{animation:poked .7s cubic-bezier(.3,1.5,.5,1)}
 
-.disclaimer{max-width:1360px;margin:auto;padding:36px var(--gutter);display:grid;grid-template-columns:auto minmax(0,72ch);gap:8px 40px;align-items:start}
-.disclaimer h2{font-size:28px;max-width:10ch}
-.disclaimer p+p{margin-top:8px;font-weight:700}
 
 /* Readings */
 #readings{max-width:1360px;margin:auto;padding:0 var(--gutter) 64px}
@@ -93,9 +91,7 @@ h1 em{display:inline-block;background:var(--pink);color:var(--deep);padding:.02e
 #year{display:flex;align-items:center;gap:4px}
 #year button{border:0;padding:0;width:44px;font:900 32px/1 var(--display)}
 #yearText{border-color:transparent;font:900 34px/1 var(--display);letter-spacing:-.01em;padding:0 2px;min-height:48px}
-#whyDate{display:flex;gap:12px}
-#whyDate label{display:flex;align-items:center;gap:8px;font-size:15px;margin:0}
-#whyDate select{width:auto}
+#wheelHelp{margin:6px 0 14px}
 .legendRow{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap;margin-top:14px}
 .legend{display:flex;gap:6px 20px;flex-wrap:wrap}
 
@@ -142,7 +138,6 @@ h1 em{display:inline-block;background:var(--pink);color:var(--deep);padding:.02e
 .mainDates[open] summary::after{content:'−'}
 .personStory :focus-visible{outline-color:var(--deep)}
 .timing{padding:8px 0 10px;font-size:15px}
-.placement{font-weight:600;font-size:15px}
 .visit{margin:8px 0;opacity:.75}
 .visit.active{opacity:1;font-weight:700}
 .peak,.timingNote{font-size:14px;font-weight:500}
@@ -153,7 +148,8 @@ h1 em{display:inline-block;background:var(--pink);color:var(--deep);padding:.02e
 .yearStrip:before{content:'';inset-inline:0;background:#180a2d30}
 .yearStrip i{background:var(--deep);min-width:3px}
 .yearStrip b{position:absolute;bottom:4px;width:11px;height:11px;background:var(--cream);border:2px solid var(--deep);transform:translateX(-50%) rotate(45deg)}
-#seeTiming{margin-top:16px}
+.because{font-size:16px;margin-bottom:10px}
+.nerdy{margin-top:10px;font-size:14px}
 
 /* List */
 #list{margin-top:14px}
@@ -186,7 +182,7 @@ h1 em{display:inline-block;background:var(--pink);color:var(--deep);padding:.02e
 
 /* Friction and support */
 #whyView{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:36px clamp(20px,3vw,40px);margin-top:32px;align-items:start}
-#whyView h2{font-size:clamp(27px,3vw,38px);margin-bottom:18px}
+#whyView h2{font-size:clamp(27px,3vw,38px);margin-bottom:6px}
 .whyEntry{background:var(--bad);color:var(--deep);border-radius:22px;padding:18px 22px;margin-top:12px}
 .whyEntry:has(.good){background:var(--good)}
 .whyEntry>*,.whyEntry .muted{color:inherit}
@@ -324,7 +320,7 @@ dialog .check+.muted{margin-top:2px}
 .button:hover{background:var(--sun)}
 @media(max-width:600px){.promises{grid-template-columns:1fr 1fr}}
 
-.disclaimer h2,.annual h3,.spell h3,#gantt .more h3,dialog h3,.reading .flex h2{font-family:var(--small);font-weight:600;letter-spacing:0}
+.annual h3,.spell h3,#gantt .more h3,dialog h3,.reading .flex h2{font-family:var(--small);font-weight:600;letter-spacing:0}
 
 @keyframes turn{to{transform:rotate(1turn)}}
 @keyframes bob{from{transform:translateY(-8px) rotate(-3deg)}to{transform:translateY(8px) rotate(2deg)}}
@@ -350,10 +346,9 @@ dialog .check+.muted{margin-top:2px}
   #hero{grid-template-columns:minmax(0,1fr)}
   h1{font-size:clamp(52px,17.5vw,110px);margin-top:12px}
   .pitch p{margin:26px 0 18px}
+  .pitch .reassure{margin:12px 0 0}
   .sky{margin:0 -12px;max-width:none}
   .nowStrip{margin-top:0;text-align:center}
-  .disclaimer{grid-template-columns:minmax(0,1fr)}
-  .disclaimer h2{max-width:none}
   .tools{gap:10px}
   .tools{gap:8px 0}
   #year,#people{flex:1 0 auto;gap:0}
@@ -363,7 +358,6 @@ dialog .check+.muted{margin-top:2px}
   #people button{padding-inline:8px;font-size:14px;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   #views{display:grid;grid-template-columns:1fr 1fr}
   #views button{border-color:var(--line);padding-inline:6px;font-size:15px}
-  #whyDate{flex-wrap:wrap}
   .legendRow{flex-wrap:nowrap;gap:6px}
   .legend{gap:2px 10px;font-size:14px}
   .legendRow .controls{flex-wrap:nowrap}

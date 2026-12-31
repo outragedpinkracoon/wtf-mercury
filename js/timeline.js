@@ -2,7 +2,9 @@ const planetStyle={Mercury:'a conversation',Venus:'a closer connection',Mars:'a 
 
 const bodyTheme={Sun:'your sense of self',Moon:'your emotional needs',Mercury:'how you communicate',Venus:'what you value',Mars:'your drive',Jupiter:'your ambitions',Saturn:'your responsibilities',Uranus:'your independence',Neptune:'your imagination',Pluto:'your need for control'}
 const symbols={good:'+',bad:'−',mixed:'±'}
-const labels={good:'Support',bad:'Friction',mixed:'Mixed'}
+const labels={good:'Luck',bad:'Fuckery',mixed:'Mixed'}
+// Reads after a number of months, as in “4 fucked”.
+const tallyWords={good:'lucky',bad:'fucked',mixed:'mixed'}
 const houses=['first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth','eleventh','twelfth']
 const verbs={trine:'trines',square:'squares',opposition:'opposes',sextile:'sextiles',conjunction:'meets'}
 
@@ -42,29 +44,34 @@ function yearStrip(t,i){
   const months=names.map((name,n)=>`<span class="${n===i?'selected':''}">${name[0]}</span>`).join('')
   return `<div class="yearStrip" aria-hidden="true">${months}${bands}${peaks}</div>`
 }
+const dateRange=w=>{
+  const from=dateLabel.format(w.start),to=dateLabel.format(w.end)
+  return from===to?from:from+' to '+to
+}
+// The reason for a pick in everyday words. The exact terms follow in placement().
+function because(p,r){
+  const whose=p==='you'?'your':'their'
+  const feel=r.relation==='conjunction'?'mixed':['trine','sextile'].includes(r.relation)?'good':'bad'
+  if(r.hit){
+    const cause=feel==='mixed'
+      ?`It comes from ${r.planet} crossing the spot where ${whose} ${r.body} was at birth.`
+      :`It comes from ${r.planet} making ${feel==='good'?'an easy':'an awkward'} angle to where ${whose} ${r.body} was at birth.`
+    return cause+(r.counter?' Something else that month pulls the other way, so it’s mixed.':'')
+  }
+  const basis=zodiac[baseSign(p)]+(rising[p]===''?' Sun':' rising sign')
+  const fit={good:'an easy match for',bad:'an awkward match for',mixed:'neither easy nor awkward for'}[r.tone]
+  return `It comes from ${r.planet} being in ${zodiac[r.z]}. That’s ${fit} ${whose} ${basis}.`
+}
 function timing(r,i){
   const t=transitFor(r)
-  const phase=phaseFor(t,year,i,r.tone)
-  const last=t.windows[t.windows.length-1]
-  const date=ms=>dateLabel.format(ms)
-  const current=r.window||t.current
-  const later=current!==last
-  const title=later?'This spell ends':r.hit?'When does this end?':'When does '+r.planet+' leave '+zodiac[r.z]+'?'
   const rows=t.windows.map(w=>{
     const active=w.start<Date.UTC(year,i+1,1)&&w.end>Date.UTC(year,i,1)
-    const peaks=w.peaks.map(peak=>{
-      const n=t.peaks.indexOf(peak)+1
-      const label=t.peaks.length>1?'Pass '+n+' of '+t.peaks.length:'Exact'
-      return `<div class="peak">◆ ${label} · ${date(peak.ms)} · ${peak.backwards?'retrograde':'direct'}</div>`
-    }).join('')
-    return `<div class="visit${active?' active':''}">${date(w.start)} – ${date(w.end)}${peaks}</div>`
+    const peaks=w.peaks.map(peak=>dateLabel.format(peak.ms))
+    return `<div class="visit${active?' active':''}">${dateRange(w)}${peaks.length?`<div class="peak">◆ Strongest on ${peaks.join(' and ')}</div>`:''}</div>`
   }).join('')
-  const note=r.hit?'Within '+orbDegrees+'° of the aspect':'Time in this sign, not a personal forecast'
-  return `<div class="timing"><strong>${phase}</strong>
-    <div>${title} <b>${date(current.end)}</b></div>
-    ${later?'<div>Final exit <b>'+date(last.end)+'</b></div>':''}
+  return `<div class="timing">${t.windows.length>1?`<strong>It comes and goes ${t.windows.length} times</strong>`:''}
     ${yearStrip(t,i)}
-    ${rows}<div class="timingNote">${note} · UTC${t.windows.length>1?' · Gaps are inactive.':''}</div></div>`
+    ${rows}${t.windows.length>1?`<div>Finally over on <b>${dateLabel.format(t.windows.at(-1).end)}</b></div>`:''}</div>`
 }
 function shortDate(ms){
   const d=new Date(ms)
@@ -74,15 +81,16 @@ function story(p,i){
   const r=results[p][i]
   const {label,meaning}=reading(r)
   const t=transitFor(r)
-  const signs=zodiac[suns[p]]+' Sun'+(rising[p]===''?'':' · '+zodiac[rising[p]]+' rising')
+  const from=shortDate(t.current.start),to=shortDate(t.current.end)
   return `<article class="personStory ${r.tone}">
-    <div class="storyTop"><b>${nameOf(p)}</b><span>${signs}</span></div>
+    <div class="storyTop"><b>${nameOf(p)}</b><b>${symbols[r.tone]} ${labels[r.tone]}</b></div>
     <h3 class="mainTopic">${label}</h3>
-    <div class="storyArea"><b>${symbols[r.tone]} ${labels[r.tone]}</b> ${escapeText(areas[r.area])}</div>
+    <div class="storyArea">${escapeText(areas[r.area])}</div>
     <p class="themeLine">${meaning}</p>
-    <details class="mainDates"><summary>${t.current.end<today.getTime()?'Ended':'Until'} ${shortDate(t.current.end)}<span>Dates and planets</span></summary>
-      <p class="placement">${escapeText(placement(p,r))}</p>
+    <details class="mainDates"><summary>${from===to?from:from+' to '+to}<span>Why?</span></summary>
+      <p class="because">${escapeText(because(p,r))}</p>
       ${timing(r,i)}
+      <p class="nerdy">For the astrology nerds: ${escapeText(placement(p,r))}</p>
     </details>
   </article>`
 }
@@ -131,50 +139,32 @@ function renderVerdict(){
   $('verdict').innerHTML=people().map(p=>{
     const themes=annualTopics(p)
     const lines=themes.map(r=>{
-      const counts=toneOrder.filter(t=>r[t]).map(t=>r[t]+' '+labels[t].toLowerCase()).join(' · ')
-      return `<div class="topicList"><span class="${r.tone}">${symbols[r.tone]} ${areas[r.area]}</span><small>${r.total} months · ${counts}</small></div>`
+      return `<div class="topicList"><span class="${r.tone}">${symbols[r.tone]} ${areas[r.area]}</span><small>${r.total} months</small></div>`
     })
-    const tally=toneOrder.map(t=>`<li class="${t}"><b>${results[p].filter(r=>r.tone===t).length}</b> ${labels[t].toLowerCase()}</li>`).join('')
-    return `<div class="annual"><h2>${nameOf(p)}’s ${year}</h2><ul class="tally" aria-label="Months of each">${tally}</ul>
+    const tally=toneOrder.map(t=>`<li class="${t}"><b>${results[p].filter(r=>r.tone===t).length}</b> ${tallyWords[t]}</li>`).join('')
+    return `<div class="annual"><h2>${ownerOf(p)} ${year}</h2><ul class="tally" aria-label="Months of each">${tally}</ul>
       <h3>What kept coming up</h3>${lines.join('')||'<p>No topic came up twice.</p>'}</div>`
   }).join('')
-}
-function openTiming(){
-  $('timelineTab').click()
-  $('timingMonth').focus({preventScroll:true})
-  $('views').scrollIntoView({block:'start'})
 }
 let activeView='calendar'
 const views={calendar:'calendarView',timeline:'gantt',why:'whyView',good:'whyView'}
 for(const view of Object.keys(views)){
   $(view+'Tab').onclick=()=>{
     if(view===activeView)return
-    const summary=views[view]==='whyView'
-    if(summary&&views[activeView]!=='whyView'){
-      const selected=activeView==='timeline'?timingMonth:month
-      $('whyMonth').value=selected??''
-    }
-    const previous=activeView
+    // Take a month chosen in the timeline back to the other views.
+    if(activeView==='timeline'&&(month!==null||timingMonth!==defaultMonth()))month=timingMonth
     activeView=view
     for(const [key,id] of Object.entries(views)){
       $(id).hidden=id!==views[view]
       $(key+'Tab').setAttribute('aria-pressed',key===view)
     }
-    $('year').hidden=summary
-    $('whyDate').hidden=!summary
     if(view==='timeline'){
-      const chosen=views[previous]==='whyView'?$('whyMonth').value:month
-      focusMonth=chosen===''||chosen===null?null:Number(chosen)
+      focusMonth=month
       timingMonth=focusMonth??defaultMonth()
       renderGantt()
     }
-    if(view==='calendar'){
-      const selection=previous==='timeline'?timingMonth:$('whyMonth').value
-      if(selection===''||selection===null)month=null
-      else if(month!==null||Number(selection)!==defaultMonth())month=Number(selection)
-      render()
-    }
-    if(summary)renderWhy()
+    if(view==='calendar')render()
+    if(views[view]==='whyView')renderWhy()
   }
 }
 
@@ -202,7 +192,6 @@ return `<button class="${tone}" aria-expanded="${open}" data-month="${i}" aria-l
 }).join('')}</div>
 ${open?`<div class="reading"><div class="flex"><h2>${name} ${year}</h2><button id="collapse">Close</button></div>
 <div class="pair">${people().map(p=>story(p,i)).join('')}</div>
-<button id="compareMonth">See what overlaps in ${name} →</button>
 ${debugDetails(i)}
 </div>`:''}`
 }).join('')
@@ -231,9 +220,6 @@ const b=e.target.closest('button')
 if(!b)return
 const {person:p,month:i}=b.dataset
 if(p){person=p;render()}
-if(b.id==='compareMonth'){
-  openTiming()
-}
 if(i!==undefined||b.id==='collapse')toggleMonth(b,i===undefined?month:Number(i))
 })
 render()

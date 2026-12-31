@@ -41,7 +41,7 @@ describe('When does this end?',()=>{
   it('shows this exit separately from the last return',()=>{
     const source=sky(2025)[4].get('Saturn11')
     const html=timing({...source,source},4)
-    expect(html).to.include('May 2025').and.include('Feb 2026').and.include('Final exit')
+    expect(html).to.include('May 2025').and.include('Feb 2026').and.include('Finally over on')
   })
   it('gives a repeated retrograde pass priority over an ongoing window',()=>{
     const windows=[{start:Date.UTC(2024,10,1),end:Date.UTC(2025,3,1)}]
@@ -55,10 +55,10 @@ describe('When does this end?',()=>{
     expect(document.querySelectorAll('.month .phase')).to.have.length(0)
     for(const topic of document.querySelectorAll('.month .monthTopic')){
       expect(topic.parentElement.textContent).to.equal(topic.textContent)
-      expect(topic.parentElement.getAttribute('aria-label')).to.match(/Support|Mixed|Friction/)
+      expect(topic.parentElement.getAttribute('aria-label')).to.match(/Luck|Mixed|Fuckery/)
     }
     for(const p of people())for(let i=0;i<12;i++){
-      expect(story(p,i)).to.include('UTC').and.not.include('undefined').and.not.include('>null<')
+      expect(story(p,i)).to.include('For the astrology nerds').and.not.include('undefined').and.not.include('>null<')
     }
   })
 })
@@ -93,11 +93,11 @@ describe('Overlapping influences',()=>{
     const panel=$('stageCards').querySelector('.personStory')
     expect(panel.querySelector('.otherInfluences')).to.equal(null)
     expect(panel.querySelector('.themeLine').textContent).to.equal(reading(results.you[10]).meaning)
-    expect(panel.querySelector('.placement').textContent).to.include('Mercury')
+    expect(panel.querySelector('.nerdy').textContent).to.include('Mercury')
     const details=panel.querySelector('details')
     details.querySelector('summary').click()
     expect(details.open).to.be.true
-    expect(details.querySelector('.timing').textContent).to.include('UTC')
+    expect(details.querySelector('.timing').textContent).to.match(/\d{4}/)
   })
   it('explains the red Jupiter in Cancer highlight before opening the timeline',()=>{
     month=5
@@ -105,7 +105,7 @@ describe('Overlapping influences',()=>{
     const panel=$('stageCards').querySelector('.personStory')
     expect(panel.querySelector('.mainTopic').textContent).to.include('Putting down roots')
     expect(panel.classList.contains('bad')).to.be.true
-    expect(panel.querySelector('.placement').textContent).to.include('Jupiter enters Cancer')
+    expect(panel.querySelector('.nerdy').textContent).to.include('Jupiter enters Cancer')
     expect(panel.querySelector('.mainDates').open).to.be.false
     expect(panel.querySelector('.themeLine').textContent)
       .to.equal(timelineMeanings['Home & security']['Putting down roots'].bad)

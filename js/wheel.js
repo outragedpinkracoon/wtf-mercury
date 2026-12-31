@@ -59,6 +59,9 @@ function renderStage(){
   $('stageCards').innerHTML=people().map(p=>story(p,i)).join('')+debugDetails(i)
 }
 function renderLayout(){
+  const who=people()
+  $('wheelHelp').innerHTML=layout==='list'?'Pick a month to read it.':
+    'Each slice is a month. Pick one to read it.'+(who.length>1?` Outer ring is ${nameOf(who[0])}, inner ring is ${nameOf(who[1])}.`:'')
   $('stage').hidden=layout!=='wheel'
   $('list').hidden=layout!=='list'
   $('wheelBtn').setAttribute('aria-pressed',layout==='wheel')
@@ -96,4 +99,3 @@ $('mercuryBtn').onclick=()=>{
   drawing.getBoundingClientRect()
   drawing.classList.add('poked')
 }
-$('seeTiming').onclick=()=>openTiming()

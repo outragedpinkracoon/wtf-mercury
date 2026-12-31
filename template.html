@@ -36,14 +36,15 @@
 <!-- styles -->
 <body>
 <nav><a class="brand" href="https://outragedpinkracoon.com/" aria-label="WTF Mercury, by Outraged Pink Racoon"><svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#burst"/></svg>WTF Mercury</a>
-<span><button id="birth-other" aria-haspopup="dialog" hidden>+ Friend</button><button id="settingsBtn" aria-haspopup="dialog" hidden>Your signs</button></span></nav>
+<span><button id="birth-other" aria-haspopup="dialog" hidden>+ Add friend</button><button id="settingsBtn" aria-haspopup="dialog" hidden>My details</button></span></nav>
 <svg width="0" height="0" class="defs" aria-hidden="true"><defs><path id="burst" d="M-7-48H7V48H-7ZM-48-7V7H48V-7ZM-39-29-29-39 39 29 29 39ZM29-39 39-29-29 39-39 29Z"/></defs></svg>
 <main>
 <header id="hero">
 <div class="pitch">
 <h1>A year of luck <span>and <em>fuckery.</em></span></h1>
 <p>Where did life give you a hand, and where did it give you the finger?</p>
-<button id="birth-you" class="primary" aria-haspopup="dialog">Get your readings</button>
+<button id="birth-you" class="primary" aria-haspopup="dialog">See my year</button>
+<p class="reassure">Just needs your birthday. Free, no sign-up.</p>
 </div>
 <div class="sky" aria-hidden="true">
 <svg class="orbits" viewBox="-300 -300 600 600"><circle class="sun" r="205"/><g class="rays"><path d="M-9-212 0-240 9-212Z" transform="rotate(0)"/><path d="M-9-212 0-240 9-212Z" transform="rotate(15)"/><path d="M-9-212 0-240 9-212Z" transform="rotate(30)"/><path d="M-9-212 0-240 9-212Z" transform="rotate(45)"/><path d="M-9-212 0-240 9-212Z" transform="rotate(60)"/><path d="M-9-212 0-240 9-212Z" transform="rotate(75)"/><path d="M-9-212 0-240 9-212Z" transform="rotate(90)"/><path d="M-9-212 0-240 9-212Z" transform="rotate(105)"/><path d="M-9-212 0-240 9-212Z" transform="rotate(120)"/><path d="M-9-212 0-240 9-212Z" transform="rotate(135)"/><path d="M-9-212 0-240 9-212Z" transform="rotate(150)"/><path d="M-9-212 0-240 9-212Z" transform="rotate(165)"/><path d="M-9-212 0-240 9-212Z" transform="rotate(180)"/><path d="M-9-212 0-240 9-212Z" transform="rotate(195)"/><path d="M-9-212 0-240 9-212Z" transform="rotate(210)"/><path d="M-9-212 0-240 9-212Z" transform="rotate(225)"/><path d="M-9-212 0-240 9-212Z" transform="rotate(240)"/><path d="M-9-212 0-240 9-212Z" transform="rotate(255)"/><path d="M-9-212 0-240 9-212Z" transform="rotate(270)"/><path d="M-9-212 0-240 9-212Z" transform="rotate(285)"/><path d="M-9-212 0-240 9-212Z" transform="rotate(300)"/><path d="M-9-212 0-240 9-212Z" transform="rotate(315)"/><path d="M-9-212 0-240 9-212Z" transform="rotate(330)"/><path d="M-9-212 0-240 9-212Z" transform="rotate(345)"/></g><circle class="orbit" r="248"/><circle class="orbit" r="290"/><g class="moon"><circle cx="248" r="15"/></g>
@@ -52,36 +53,26 @@
 </div>
 <div class="nowStrip"><h2>Is Mercury in retrograde right now?</h2> <strong id="verdictNow"></strong> <span id="verdictUntil"></span></div>
 </header>
-<aside class="disclaimer" id="disclaimer" aria-labelledby="disclaimerTitle">
-<h2 id="disclaimerTitle">A tiny bit of serious shit.</h2>
-<div><p>WTF Mercury is for entertainment and personal reflection only. Astrology is not scientifically established as a way of predicting events. Nothing here constitutes medical, financial, legal or relationship advice.</p>
-<p>Please don’t quit your job, divorce your partner or remortgage your house because Mercury’s being a dick.</p></div>
-</aside>
 <section id="readings" aria-label="Your readings" hidden>
 <div class="tools">
 <div id="year"><button id="prev" aria-label="Previous year">‹</button><select id="yearText" aria-label="Year"></select><button id="next" aria-label="Next year">›</button></div>
-<div id="whyDate" hidden>
-<label>Month <select id="whyMonth"><option value="">Whole year</option></select></label>
-<label>Year <select id="whyYear"></select></label>
-</div>
 <div class="controls" id="views" tabindex="-1" aria-label="View" role="group">
-<button id="calendarTab" aria-pressed="true">My year</button><button id="timelineTab" aria-pressed="false">When does it end?</button>
-<button id="whyTab" aria-pressed="false">Why was it fucked?</button>
-<button id="goodTab" aria-pressed="false">Show me good shit</button>
+<button id="calendarTab" aria-pressed="true">Month by month</button><button id="goodTab" aria-pressed="false">The good shit</button>
+<button id="whyTab" aria-pressed="false">The fuckery</button><button id="timelineTab" aria-pressed="false">When does it end?</button>
 </div>
 <div class="controls" id="people" role="group" aria-label="Whose readings" hidden></div>
 </div>
 <div id="whyView" aria-live="polite" hidden></div>
 <div id="gantt" hidden></div>
 <div id="calendarView">
-<div class="legendRow"><div class="legend"><strong class="good">+ Support</strong><strong class="mixed">± Mixed</strong><strong class="bad">− Friction</strong></div>
+<div class="legendRow"><div class="legend"><strong class="good">+ Luck</strong><strong class="mixed">± Mixed</strong><strong class="bad">− Fuckery</strong></div>
 <div class="controls" role="group" aria-label="Layout"><button id="wheelBtn" aria-pressed="true">Wheel</button><button id="listBtn" aria-pressed="false">List</button></div></div>
+<p id="wheelHelp"></p>
 <div id="stage">
 <div class="wheelBox"><div id="wheel"></div><button id="mercuryBtn" aria-label="Poke Mercury"></button><div id="quip" role="status" hidden></div></div>
 <div class="monthPanel">
 <div class="monthNav"><button id="prevMonth" aria-label="Previous month">←</button><h2 id="monthTitle" aria-live="polite"></h2><button id="nextMonth" aria-label="Next month">→</button></div>
 <div id="stageCards"></div>
-<button id="seeTiming">When does it end?</button>
 </div>
 </div>
 <div id="list" hidden><div id="grid"></div></div>
@@ -113,11 +104,11 @@
 <p>Mercury looks like it’s going backwards. It isn’t. It’s overtaking Earth on a smaller, faster orbit, and from here that looks like reversing.</p>
 <p>In astrology, Mercury covers communication, travel and tech. So retrograde gets the blame for crossed wires, cancelled trains and texting your ex. The usual advice is to double-check the details and back up your phone.</p>
 </section>
-<footer><a class="footPrivacy" href="privacy.html" target="_blank" rel="noopener">Privacy: your details stay in your browser</a><br>Planet positions calculated offline with Astronomy Engine. Colours and stories are symbolic interpretations. <button id="method">How it works</button><br>UK towns adapted from <a href="https://www.geonames.org/" rel="noreferrer">GeoNames</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a></footer>
+<footer><a class="footPrivacy" href="privacy.html" target="_blank" rel="noopener">Privacy: your details stay in your browser</a><br>For fun, not advice. <a href="terms.html" target="_blank" rel="noopener">Read the serious shit</a><br>Planet positions calculated offline with Astronomy Engine. Colours and stories are symbolic interpretations. <button id="method">How it works</button><br>UK towns adapted from <a href="https://www.geonames.org/" rel="noreferrer">GeoNames</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a></footer>
 </main>
 <dialog id="settings" aria-labelledby="settingsTitle">
-<div class="flex"><h2 id="settingsTitle">Your signs</h2><button id="done">Done</button></div>
-<p>Recalculate from your birth details, or pick a different rising sign for Whole Sign houses.</p>
+<div class="flex"><h2 id="settingsTitle">My details</h2><button id="done">Done</button></div>
+<p>Your rising sign decides which part of life each reading is about. We work it out from your birth time and town, or you can pick it here.</p>
 <div id="settings-you">
 <label><span id="signs-you"></span><select id="rise-you"></select></label>
 <button id="calc-you"></button>
@@ -127,43 +118,50 @@
 <button id="calc-other"></button>
 <button id="removeOther">Remove</button>
 </div>
-<p class="muted">Changing the rising sign changes the houses only.</p>
 <label class="check"><input type="checkbox" id="rememberSetting"><span>Remember these charts on this device</span></label>
 <p class="muted">Off means they vanish when you refresh. <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p>
 <button id="forget">Forget everything</button>
 </dialog>
 <dialog id="guide" aria-labelledby="guideTitle">
 <div class="flex"><h2 id="guideTitle">How it works</h2><button id="closeGuide">Done</button></div>
-<p>The wheel shows one main influence per person each month, with January at the top. “When does it end?” follows those picks across their full visits, so several can overlap.</p>
-<p>The last two tabs group the year’s friction and support picks. Mixed months appear in the wheel and the timings.</p>
-<h3>Reading the colours</h3>
-<p>Trines and sextiles suggest support. Squares and oppositions suggest friction. Conjunctions and other combinations are mixed. These are symbolic prompts, never predictions.</p>
-<details><summary>How we choose each month</summary>
+<p>Every month gets one reading: the biggest thing going on in your chart. It covers one part of life, like money, work or friendships.</p>
+<h3>The colours</h3>
+<p><strong>+ Luck</strong> is a month where that part of life might feel easier.<br><strong>− Fuckery</strong> is a month where it might feel harder.<br><strong>± Mixed</strong> could go either way.</p>
+<h3>Where it comes from</h3>
+<p>We compare where the planets are each month with where they were when you were born. Astrologers read some angles between them as easy and others as awkward. These are prompts to think about, never predictions.</p>
+<h3>No birth time?</h3>
+<p>Your reading uses your Sun sign and leaves out your Moon, which moves too fast to place without a time. Dates can be a day or so out. If you were born on a day the Sun changed sign, your Sun sign might be the one next door.</p>
+<details><summary>The full nerdy version</summary>
+<h3>Choosing each month</h3>
+<p>Trines and sextiles count as luck. Squares and oppositions count as fuckery. Conjunctions and other combinations are mixed.</p>
 <p>Astronomy Engine 2.1.19 calculates tropical positions as seen from Earth at noon UTC each day for Mercury through Pluto, excluding Earth.</p>
 <p>With birth details we look for exact angles to your natal Sun, Moon and eight planets. We check daily intervals and refine crossings to about a minute. The date is an estimate in UTC. Brief passes near a reversal can be missed.</p>
-<p>We give priority to contacts with your natal Sun through Mars, then to slower transiting planets, then to the Sun and Moon. Ties go to the earliest pass. Equally ranked support and friction in one house count as mixed.</p>
+<p>We give priority to contacts with your natal Sun through Mars, then to slower transiting planets, then to the Sun and Moon. Ties go to the earliest pass. Equally ranked luck and fuckery in one house count as mixed.</p>
 <p>Without a natal hit we use broad sign comparisons. A direction change adds 60 points, entering a sign adds 40 (80 for Jupiter and Saturn), a major sign relationship adds 6, and each sampled day adds 1. Jupiter and Saturn only feature when entering a sign. Uranus, Neptune and Pluto only feature for personal contacts.</p>
-</details>
 <h3>Dates and returns</h3>
 <p>Starting, ongoing and ending refer to the selected month. Birth-chart readings use a 1° orb on either side of an exact angle. Sign-only dates show when a planet occupies a sign. A reversal alone doesn’t count as a return. We mark a return on re-entry during the same loop, stopping after 370 days outside the window or 30° beyond it. Dates describe the sky, not when a personal situation will end.</p>
 <h3>Recurring themes</h3>
 <p>Only themes that feature in two or more monthly picks make the summary. The colour reflects a majority of those picks. No majority means mixed.</p>
+</details>
 </dialog>
 <dialog id="birth" aria-labelledby="birthTitle">
 <form id="birthForm" autocomplete="off">
 <h2 id="birthTitle"></h2>
 <label><span id="nameLabel">Name</span><input id="birthName" type="text" maxlength="20" autocomplete="off"></label>
 <div class="two"><label>Birth date<input id="birthday" type="date" min="1900-01-01" required></label>
-<label>Local birth time<input id="birthtime" type="time" required></label></div>
-<label>UK town or city<input id="town" type="search" aria-describedby="matches" placeholder="Start typing a town" spellcheck="false" autocorrect="off" required></label>
+<label id="timeField">Birth time<input id="birthtime" type="time" required></label></div>
+<label class="check"><input type="checkbox" id="noTime"><span id="noTimeLabel"></span></label>
+<p class="muted" id="noTimeNote" hidden>No problem. We’ll use the Sun sign instead, so there’s no need for a town.</p>
+<label id="townField">UK town or city of birth<input id="town" type="search" aria-describedby="matches" placeholder="Start typing a town" spellcheck="false" autocorrect="off" required></label>
 <p class="muted" id="matches" aria-live="polite"></p>
 <div id="suggest" role="group" aria-label="Matching towns"></div>
 <select id="place" hidden aria-hidden="true"></select>
 <label id="clockField" hidden>Which occurrence of this time?<select id="clock"><option value="">Choose one</option><option value="0">First, before clocks went back</option><option value="1">Second, after clocks went back</option></select></label>
 <p id="birthError" role="alert"></p>
-<label class="check"><input type="checkbox" id="rememberBirth"><span>Remember charts on this device</span></label>
-<p class="muted">Your details never leave your browser. Without the tick, they vanish when you refresh. <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p>
-<p class="muted">Town missing? Choose the nearest one listed.</p>
+<label class="check" id="coolField"><input type="checkbox" id="cool" required><span>I’m cool with this being for fun, not advice</span></label>
+<p class="muted" id="coolNote"><a href="terms.html" target="_blank" rel="noopener">Read the serious shit</a></p>
+<label class="check"><input type="checkbox" id="rememberBirth"><span>Remember me on this device</span></label>
+<p class="muted">Your details never leave your browser. Without this tick, they vanish when you refresh. <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></p>
 <div class="flex"><button type="button" id="cancelBirth">Cancel</button><button class="primary">Show me the damage</button></div>
 </form>
 </dialog>

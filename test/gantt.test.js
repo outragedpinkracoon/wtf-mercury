@@ -43,7 +43,7 @@ describe('Shared timeline',()=>{
     expect(rows[0].querySelector('.gPlanet').textContent).to.equal('Venus in Libra')
     expect(rows[0].querySelector('.gMeaning').textContent).to.equal(timelineMeanings.Relationships.Affection.bad)
     expect(rows[0].querySelector('.gMeaning').textContent).to.include('taken for granted')
-    expect(rows[0].querySelector('.visitInfo:not([hidden])').textContent).to.include('Back 25 Oct 2026')
+    expect(rows[0].querySelector('.visitInfo:not([hidden])').textContent).to.include('Back on 25 Oct 2026')
     expect(rows[0].querySelectorAll('.gMeaning')).to.have.length(1)
   })
   it('explains Saturn’s two visits to Pisces separately and shows the final exit',()=>{
@@ -55,9 +55,9 @@ describe('Shared timeline',()=>{
     expect(back.classList.contains('returning')).to.be.true
     const shown=()=>row.querySelector('.visitInfo:not([hidden])').textContent
     first.click()
-    expect(shown()).to.include('This spell ends 25 May 2025').and.include('Back 1 Sept 2025')
+    expect(shown()).to.include('Ends for now on 25 May 2025').and.include('Back on 1 Sept 2025')
     back.click()
-    expect(shown()).to.include('Back again').and.include('returned in retrograde').and.include('Final exit this cycle 14 Feb 2026')
+    expect(shown()).to.include('Back again').and.include('returned in retrograde').and.include('Finally over on 14 Feb 2026')
     back.click()
     expect(row.querySelector('.gInfo').hidden).to.be.true
     row.querySelector('.gLabel').click()
@@ -100,7 +100,7 @@ describe('Shared timeline',()=>{
     expect(parseFloat(band.style.width)).to.be.closeTo(width,0.001)
     expect($('gantt').querySelector('.gPeak')).to.exist
     band.click()
-    expect($('gantt').querySelector('.visitInfo:not([hidden])').textContent).to.include('Peak 1 Jun 2026')
+    expect($('gantt').querySelector('.visitInfo:not([hidden])').textContent).to.include('Strongest on 1 Jun 2026')
   })
   for(const [tone,degree] of [['bad',40],['good',10],['mixed',130]]){
     it('shows the correct '+tone+' wording on a real Mercury re-entry',()=>{
@@ -122,7 +122,7 @@ describe('Shared timeline',()=>{
       const topic=subtopics.Creativity.Mercury
       expect(row.querySelector('.gMeaning').textContent).to.equal(timelineMeanings.Creativity[topic][tone])
       const shown=row.querySelector('.visitInfo:not([hidden])').textContent
-      expect(shown).to.include(tone==='bad'?returnLabel:'Back again').and.include('Peak').and.include('Final exit')
+      expect(shown).to.include(tone==='bad'?returnLabel:'Back again').and.include('Strongest on').and.match(/finally over/i)
       if(tone!=='bad')expect(row.textContent).not.to.include(returnLabel)
       bands[2].click()
       expect(row.querySelectorAll('.visitInfo:not([hidden])')).to.have.length(1)
@@ -188,10 +188,10 @@ describe('Monthly timeline',()=>{
     expect($('gantt').querySelector('.more').open).to.be.false
     $('timingMonth').value='1'
     $('timingMonth').onchange({target:$('timingMonth')})
-    expect($('gantt').textContent).to.include('overlap in February')
+    expect($('gantt').textContent).to.include('covers in February')
     $('whyTab').click()
-    expect($('whyMonth').value).to.equal('1')
     $('calendarTab').click()
+    expect(month).to.equal(1)
     month=previous
     render()
   })

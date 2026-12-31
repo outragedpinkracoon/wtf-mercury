@@ -10,6 +10,7 @@ describe('Remembering charts',()=>{
     searchTown()
     $('place').selectedIndex=$('place').options[0].value===''?1:0
     $('rememberBirth').checked=remember
+    $('cool').checked=true
     $('birthForm').requestSubmit()
   }
   const inStorage=()=>localStorage.getItem(memoryKey)
@@ -46,6 +47,20 @@ describe('Remembering charts',()=>{
     render()
     expect($('stageCards').innerHTML).to.equal(before)
   })
+  it('restores someone who has no birth time',()=>{
+    $('birth-you').click()
+    $('birthday').value='1990-06-15'
+    $('noTime').click()
+    $('rememberBirth').checked=true
+    $('cool').checked=true
+    $('birthForm').requestSubmit()
+    const before=$('stageCards').innerHTML
+    clearPeople()
+    expect(restorePeople()).to.be.true
+    render()
+    expect(natal.you).not.to.have.property('Moon')
+    expect($('stageCards').innerHTML).to.equal(before)
+  })
   it('keeps the saved copy in step when someone is removed or a rising sign changes',()=>{
     add(true)
     add(true,'other')
@@ -75,9 +90,19 @@ describe('Remembering charts',()=>{
       expect(profiles.you).to.equal(undefined)
     }
   })
-  it('shows the disclaimer before details are added and after the readings',()=>{
-    expect($('hero').nextElementSibling).to.equal($('disclaimer'))
-    add(false)
-    expect($('readings').nextElementSibling).to.equal($('disclaimer'))
+  it('asks first-time visitors to accept the disclaimer, then stops asking',()=>{
+    $('birth-you').click()
+    $('birthday').value='1990-06-15'
+    $('noTime').click()
+    $('birthForm').requestSubmit()
+    expect($('birth').open).to.be.true
+    expect(profiles.you).to.equal(undefined)
+    $('cool').checked=true
+    $('birthForm').requestSubmit()
+    expect(profiles.you).to.equal('You')
+    $('birth-other').click()
+    expect($('coolField').hidden).to.be.true
+    expect($('cool').required).to.be.false
+    $('birth').close()
   })
 })

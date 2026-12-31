@@ -8,6 +8,7 @@ for(const person of localPeople){
   searchTown()
   const choice=[...$('place').options].findIndex(option=>option.value!=='')
   $('place').selectedIndex=choice
+  $('cool').checked=true
   $('birthForm').requestSubmit()
   // A rejected entry leaves the form open with its error showing.
   if($('birth').open)break

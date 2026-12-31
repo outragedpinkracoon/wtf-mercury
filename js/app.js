@@ -13,9 +13,11 @@ const natal={}
 const ids=['you','other']
 const profiles={},suns={},rising={}
 const nameOf=p=>escapeText(profiles[p])
+// Someone who skipped the name field is stored as “You”.
+const ownerOf=p=>p==='you'&&profiles[p]==='You'?'Your':nameOf(p)+'’s'
 
 for(const p of ids){
-  $('rise-'+p).innerHTML='<option value="">Use Sun sign</option>'+zodiac.map((z,i)=>'<option value="'+i+'">'+z+' rising</option>').join('')
+  $('rise-'+p).innerHTML='<option value="">Don’t know (use Sun sign)</option>'+zodiac.map((z,i)=>'<option value="'+i+'">Rising sign: '+z+'</option>').join('')
   $('rise-'+p).onchange=()=>{rising[p]=$('rise-'+p).value;savePeople();render()}
 }
 // GeoNames cities500, GB settlements in Europe/London. District labels from admin2Codes.
@@ -67,13 +69,26 @@ function checkClock(){
   $('clockField').hidden=!ambiguous
   $('clock').required=!!ambiguous
 }
+// Without a birth time there is no rising sign, so the town isn't needed either.
+function checkTime(){
+  const unknown=$('noTime').checked
+  $('timeField').hidden=$('townField').hidden=unknown
+  $('noTimeNote').hidden=!unknown
+  $('birthtime').required=$('town').required=!unknown
+  if(unknown){
+    $('birthtime').value=$('town').value=''
+    searchTown()
+  }
+  checkClock()
+}
+$('noTime').onchange=checkTime
 $('birthday').oninput=$('birthtime').oninput=checkClock
 
 function resetBirth(){
   $('birthForm').reset()
   $('rememberBirth').checked=remembering
   searchTown()
-  checkClock()
+  checkTime()
 }
 for(const p of ids){
   $('birth-'+p).onclick=$('calc-'+p).onclick=()=>{
@@ -81,8 +96,12 @@ for(const p of ids){
     resetBirth()
     $('birthTitle').textContent=p==='you'?'Your birth details':'Their birth details'
     $('nameLabel').textContent=p==='you'?'Your name (optional)':'Their name'
+    $('noTimeLabel').textContent=p==='you'?'I don’t know my birth time':'I don’t know their birth time'
     $('birthName').value=profiles[p]||''
     $('birthName').required=p==='other'
+    // Asked once, before the first reading. It stays linked in the footer.
+    $('cool').required=!profiles.you
+    $('coolField').hidden=$('coolNote').hidden=!!profiles.you
     $('birthday').max=new Date().toISOString().slice(0,10)
     $('birth').showModal()
   }
@@ -99,15 +118,13 @@ function renderProfiles(){
   $('readings').hidden=$('settingsBtn').hidden=!added.length
   document.body.classList.toggle('ready',!!added.length)
   $('hero').hidden=!!added.length
-  // Everyone meets the disclaimer before adding details. Afterwards it follows the readings.
-  $(added.length?'readings':'hero').after($('disclaimer'))
   $('birth-other').hidden=!profiles.you||!!profiles.other
   for(const p of ids){
     const has=!!profiles[p]
     $('settings-'+p).hidden=!has
     if(!has)continue
     $('rise-'+p).value=rising[p]
-    $('signs-'+p).textContent=profiles[p]+' · '+zodiac[suns[p]]+' Sun'+(natal[p]?' · '+zodiac[Math.floor(natal[p].Moon/30)]+' Moon':'')
+    $('signs-'+p).textContent=profiles[p]+' · '+zodiac[suns[p]]+' Sun'+(natal[p]?.Moon!==undefined?' · '+zodiac[Math.floor(natal[p].Moon/30)]+' Moon':'')
     $('calc-'+p).textContent='Change birth details'
   }
   $('people').hidden=added.length<2
@@ -118,16 +135,19 @@ $('cancelBirth').onclick=()=>$('birth').close()
 $('birth').onclose=resetBirth
 $('birthForm').onsubmit=e=>{
   e.preventDefault()
-  if(!$('place').value){$('birthError').textContent='Pick a town from the list.';$('town').focus();return}
-  const times=instants($('birthday').value,$('birthtime').value)
+  const unknown=$('noTime').checked
+  if(!unknown&&!$('place').value){$('birthError').textContent='Pick a town from the list.';$('town').focus();return}
+  const times=instants($('birthday').value,unknown?'12:00':$('birthtime').value)
   if(!times.length){$('birthError').textContent='The clocks skipped that time. Check your local birth time.';return}
   if(times.length>1&&!$('clock').value){checkClock();return}
-  const [,lat,lon]=towns[Number($('place').value)]
+  const [,lat,lon]=unknown?['',52,0]:towns[Number($('place').value)]
   const signs=birthSigns(times[Number($('clock').value)],lat,lon)
   profiles[target]=$('birthName').value.trim()||(target==='you'?'You':'Someone else')
+  // The Moon covers about 13° a day, so a midday guess would give false dates.
+  if(unknown)delete signs.degrees.Moon
   natal[target]=signs.degrees
   suns[target]=signs.sun
-  rising[target]=String(signs.asc)
+  rising[target]=unknown?'':String(signs.asc)
   person='Both'
   setRemembering($('rememberBirth').checked)
   resetBirth()

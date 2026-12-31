@@ -13,6 +13,7 @@ describe('Profiles',()=>{
     $('town').value='York'
     searchTown()
     $('place').selectedIndex=$('place').options[0].value===''?1:0
+    $('cool').checked=true
     $('birthForm').requestSubmit()
   }
   beforeEach(()=>{
@@ -35,6 +36,30 @@ describe('Profiles',()=>{
     expect(profiles.you).to.equal('You')
     expect($('people').hidden).to.be.true
     expect($('grid').querySelectorAll('.monthTopic')).to.have.length(12)
+  })
+  it('works without a birth time or town, leaving out the Moon and rising sign',()=>{
+    $('birth-you').click()
+    $('birthday').value='1990-06-15'
+    $('noTime').click()
+    expect($('timeField').hidden&&$('townField').hidden).to.be.true
+    $('cool').checked=true
+    $('birthForm').requestSubmit()
+    expect($('birth').open).to.be.false
+    expect(zodiac[suns.you]).to.equal('Gemini')
+    expect(rising.you).to.equal('')
+    expect(natal.you).not.to.have.property('Moon')
+    expect(results.you).to.have.length(12)
+    expect($('signs-you').textContent).not.to.include('Moon')
+    $('birth-you').click()
+    expect($('noTime').checked||$('townField').hidden).to.be.false
+  })
+  it('explains the wheel and each pick in plain words',()=>{
+    submit('you','')
+    expect($('verdict').textContent).to.include('Your '+year)
+    expect($('wheelHelp').textContent).not.to.include('ring')
+    expect($('stageCards').querySelector('.because').textContent).to.match(/^It comes from .+ your .+\.$/)
+    submit('other','Jo')
+    expect($('wheelHelp').textContent).to.include('Outer ring is You, inner ring is Jo.')
   })
   it('compares a second named person and removes them again',()=>{
     submit('you','Alex')
