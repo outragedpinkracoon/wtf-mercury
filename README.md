@@ -34,8 +34,8 @@ Both files are ignored by Git. Publish only `index.html`, `privacy.html`, `terms
 - `terms-template.html` is the disclaimer. The birth form and footer link to it.
 - `js/remember.js` saves, restores and forgets charts. `js/start.js` restores them on load.
 - `js/app.js` handles settings, town search and the birth form.
-- `js/timeline.js` renders the calendar and selects interpretations for all four views.
-- `js/gantt.js` answers “When does it end?” and draws the year chart below it.
+- `js/timeline.js` renders the calendar and selects interpretations for all five views.
+- `js/gantt.js` answers “When does it end?” and draws the “Whole year” chart.
 - `js/why.js` explains red or green calendar picks grouped by topic for the year.
 - `build.rb` sets the topic and planet order, checks the data and bundles the page.
 

@@ -113,7 +113,7 @@ function spellRow(s){
     <p>${meaning}</p>${next?`<p>Back again on ${shortDate(next.start)}.</p>`:''}${spellNotes(s)}
   </details>`
 }
-function endings(){
+function renderEndings(){
   const now=today.getTime()
   const live=year===today.getFullYear()
   // Look into next year too, so December still has something to say.
@@ -123,7 +123,7 @@ function endings(){
   const active=live?spells.filter(({w})=>w.start<=now)
     .sort((a,b)=>(b.r.tone==='bad')-(a.r.tone==='bad')||a.w.end-b.w.end):[]
   const listed=live?spells.filter(({w})=>w.start>now).slice(0,6):spells
-  return `<div class="answer ${mood}">
+  $('endings').innerHTML=`<div class="answer ${mood}">
       <div class="answerMercury">${mercurySvg(mood)}</div>
       <div><h2>${title}</h2><p>${detail}</p></div>
     </div>
@@ -132,7 +132,6 @@ function endings(){
 }
 
 function renderGantt(){
-  const expanded=$('gantt').querySelector('.more')?.open
   const data=chartRows()
   const from=Date.UTC(year,0,1),until=Date.UTC(year+1,0,1)
   const pct=ms=>100*(Math.min(until,Math.max(from,ms))-from)/(until-from)
@@ -188,15 +187,13 @@ function renderGantt(){
       ${lines.join('')}</div>`
   ).join('')
   $('gantt').innerHTML=`
-    ${endings()}
-    <details class="more" ${expanded?'open':''}><summary>See the whole year on one chart</summary>
+    <h2>${focusMonth===null?'All of':names[focusMonth]} ${year}</h2>
     <div class="gLegend">${toneOrder.map(t=>'<span class="'+t+'">● '+labels[t]+'</span>').join('')}<span><i class="returning"></i> Back again</span>${people().some(p=>natal[p])?'<span>◆ Strongest day</span>':''}</div>
     <p class="muted">Pick a month to narrow it down. Open a part of life, or a bar, for the details.</p>
-    ${focusMonth===null?'':'<h3>'+names[focusMonth]+' · '+year+'</h3>'}
-    <div class="gScroll"><div class="gPlot">
+    <div class="gPlot">
       <div class="gAxis"><div><button data-focus="all" aria-pressed="${focusMonth===null}">Full year</button></div><div class="scale">${axis}</div></div>
       ${rows||'<p>Nothing going on this month.</p>'}
-    </div></div></details>`
+    </div>`
 }
 $('gantt').onclick=e=>{
   const area=e.target.closest('.gArea')
@@ -234,8 +231,6 @@ $('gantt').onclick=e=>{
   if(!b)return
   const value=b.dataset.focus
   focusMonth=value==='all'||focusMonth===Number(value)?null:Number(value)
-  const scroll=$('gantt').querySelector('.gScroll').scrollLeft
   renderGantt()
-  $('gantt').querySelector('.gScroll').scrollLeft=scroll
   $('gantt').querySelector('[data-focus="'+value+'"]').focus({preventScroll:true})
 }

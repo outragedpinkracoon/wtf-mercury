@@ -205,13 +205,13 @@ h1 em{display:inline-block;background:var(--pink);color:var(--deep);padding:.02e
 .emptyNote{text-align:center}
 
 /* When does it end? */
-#gantt{margin:24px 0 -36px}
+#endings{margin:24px 0 -36px}
 .answer{display:grid;grid-template-columns:clamp(150px,20vw,250px) minmax(0,1fr);align-items:center;gap:20px clamp(20px,4vw,56px);padding:26px clamp(20px,4vw,52px);border-radius:28px;background:var(--cream);color:var(--deep)}
 .answer h2{font-size:clamp(38px,5.6vw,76px);line-height:.98;letter-spacing:-.025em}
 .answer p{font-size:clamp(18px,1.7vw,22px);line-height:1.4;margin-top:14px;max-width:44ch}
 .answer p b{white-space:nowrap;font-weight:800}
 .answerMercury{animation:bob 5s ease-in-out infinite alternate}
-#gantt .endingsTitle{font:600 26px/1.2 var(--small);letter-spacing:0;margin:36px 0 12px}
+#endings .endingsTitle{font:600 26px/1.2 var(--small);letter-spacing:0;margin:36px 0 12px}
 .nowCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;align-items:start}
 .countdown{display:flex;justify-content:space-between;align-items:baseline;gap:2px 14px;flex-wrap:wrap;margin-bottom:8px}
 .countdown strong{font:600 26px/1.15 var(--small)}
@@ -230,11 +230,12 @@ h1 em{display:inline-block;background:var(--pink);color:var(--deep);padding:.02e
 :is(.starts,.ends) small{display:block;font-weight:500}
 .spell p{margin:6px 4px;max-width:65ch}
 .spell p:last-child{padding-bottom:18px}
-.more{border-top:2px solid var(--cream);margin-top:28px}
-.more>summary{padding:18px 0;font:600 24px/1.2 var(--small);cursor:pointer}
-#gantt .more h3{font-size:19px;margin:0}
-.gScroll{max-height:75vh;overflow:auto;border-block:1px solid var(--line);margin-top:14px}
-.gPlot{--label:clamp(175px,25%,260px)}
+
+/* Whole year */
+#gantt{margin-top:32px}
+#gantt h2{font-size:clamp(42px,5vw,68px);letter-spacing:-.02em;margin-bottom:16px}
+#gantt h3{font-size:19px;margin:0}
+.gPlot{border-top:1px solid var(--line);margin-top:20px;--label:clamp(175px,25%,260px)}
 .gAxis,.gRow{display:grid;grid-template-columns:var(--label) minmax(0,1fr);align-items:stretch}
 .gAxis{position:sticky;top:0;background:var(--night);z-index:2;border-bottom:1px solid var(--line)}
 .gAxis button{font-size:14px;padding:0 10px;border:0;border-radius:8px}
@@ -260,7 +261,7 @@ h1 em{display:inline-block;background:var(--pink);color:var(--deep);padding:.02e
 .gLabel{text-align:left;font-size:15px;font-weight:500;min-height:46px;border:0;border-radius:0;padding:8px 8px 8px 28px}
 .gLabel em{display:block;color:var(--sun)}
 .gName{font-size:14px;color:var(--muted)}
-.gInfo{grid-column:1/-1;padding:16px 20px;background:var(--deep)}
+.gInfo{grid-column:1/-1;scroll-margin-top:60px;padding:16px 20px;background:var(--deep)}
 .gMeaning{max-width:65ch;margin:4px 0 12px}
 .gPlanet{color:var(--muted);font-size:15px}
 .visitInfo{margin-top:8px}
@@ -351,7 +352,7 @@ dialog .check+.muted{margin-top:2px}
 .button:hover{background:var(--sun)}
 @media(max-width:600px){.promises{grid-template-columns:1fr 1fr}}
 
-.annual h3,#gantt .more h3,dialog h3,.reading .flex h2{font-family:var(--small);font-weight:600;letter-spacing:0}
+.annual h3,#gantt h3,dialog h3,.reading .flex h2{font-family:var(--small);font-weight:600;letter-spacing:0}
 
 @keyframes turn{to{transform:rotate(1turn)}}
 @keyframes bob{from{transform:translateY(-8px) rotate(-3deg)}to{transform:translateY(8px) rotate(2deg)}}
@@ -390,6 +391,7 @@ dialog .check+.muted{margin-top:2px}
   #people{justify-content:flex-end;flex-wrap:nowrap}
   #people button{padding-inline:8px;font-size:14px;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   #views{display:grid;grid-template-columns:1fr 1fr}
+  #timelineTab{grid-column:1/-1}
   #views button{border-color:var(--line);padding-inline:6px;font-size:15px}
   .legend{gap:2px 14px;font-size:15px}
   .layoutSwitch button{padding-inline:11px;font-size:14px}
@@ -425,8 +427,9 @@ dialog .check+.muted{margin-top:2px}
   .starts,.ends{font-size:16px}
   :is(.starts,.ends) small{display:inline}
   .spell summary::after{grid-area:1/3/3/4}
-  .gPlot{--label:128px}
-  #gantt .more h3{font-size:15px}
+  .gPlot{--label:136px}
+  .gToggle{gap:5px;padding-inline:2px}
+  #gantt h3{font-size:14.5px}
   .gLabel{padding-left:6px;font-size:14px}
   .scale button{font-size:0}
   .scale button::first-letter{font-size:14px}

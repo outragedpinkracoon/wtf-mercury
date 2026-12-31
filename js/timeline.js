@@ -149,7 +149,7 @@ function renderVerdict(){
   }).join('')
 }
 let activeView='calendar'
-const views={calendar:'calendarView',timeline:'gantt',why:'whyView',good:'whyView'}
+const views={calendar:'calendarView',chart:'gantt',timeline:'endings',why:'whyView',good:'whyView'}
 for(const view of Object.keys(views)){
   $(view+'Tab').onclick=()=>{
     if(view===activeView)return
@@ -158,10 +158,11 @@ for(const view of Object.keys(views)){
       $(id).hidden=id!==views[view]
       $(key+'Tab').setAttribute('aria-pressed',key===view)
     }
-    if(view==='timeline'){
-      focusMonth=month
+    if(view==='chart'){
+      focusMonth=null
       renderGantt()
     }
+    if(view==='timeline')renderEndings()
     if(view==='calendar')render()
     if(views[view]==='whyView')renderWhy()
   }
@@ -171,7 +172,8 @@ function render(){
 const added=renderProfiles()
 if(!added.length)return
 results=Object.fromEntries(added.map(p=>[p,picks(p,year)]))
-if(activeView==='timeline')renderGantt()
+if(activeView==='chart')renderGantt()
+if(activeView==='timeline')renderEndings()
 if(views[activeView]==='whyView')renderWhy()
 renderVerdict()
 renderStage()

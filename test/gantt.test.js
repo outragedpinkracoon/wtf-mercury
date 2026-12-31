@@ -4,7 +4,7 @@ describe('Shared timeline',()=>{
     month=null
     person='Both'
     render()
-    $('timelineTab').click()
+    $('chartTab').click()
   })
   afterEach(()=>{
     $('calendarTab').click()
@@ -147,7 +147,9 @@ describe('Shared timeline',()=>{
     $('calendarTab').click()
     month=9
     render()
-    $('timelineTab').click()
+    $('chartTab').click()
+    expect($('gantt').querySelector('h2').textContent).to.equal('All of 2026')
+    $('gantt').querySelector('[data-focus="9"]').click()
     expect($('gantt').textContent).to.include(returnLabel).and.include('Ongoing').and.include('Ending')
     document.querySelector('[data-person="other"]').click()
     expect($('gantt').querySelector('.gRow.you')).to.be.null
@@ -206,22 +208,21 @@ describe('When does it end?',()=>{
     expect(quiet.detail).to.include('18 Dec').and.include('22 Dec')
     expect(fuckeryNow([],now).detail).to.include('None on the way')
   })
-  it('answers for this year, past years and future years, with the chart optional',()=>{
+  it('answers for this year, past years and future years',()=>{
     for(const y of [today.getFullYear()-2,today.getFullYear(),today.getFullYear()+2]){
       year=y
       render()
       $('timelineTab').click()
-      expect($('gantt').querySelector('.answer h2').textContent).not.to.be.empty
-      expect($('gantt').querySelectorAll('.spell')).not.to.be.empty
-      expect($('gantt').querySelector('.more').open).to.be.false
-      if(y!==today.getFullYear())expect($('gantt').querySelector('.nowCards')).to.be.null
+      expect($('endings').querySelector('.answer h2').textContent).not.to.be.empty
+      expect($('endings').querySelectorAll('.spell')).not.to.be.empty
+      if(y!==today.getFullYear())expect($('endings').querySelector('.nowCards')).to.be.null
       $('calendarTab').click()
     }
   })
   it('returns to the month that was open',()=>{
     month=9
     render()
-    $('timelineTab').click()
+    $('chartTab').click()
     $('calendarTab').click()
     expect(month).to.equal(9)
   })
