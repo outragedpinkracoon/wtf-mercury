@@ -46,7 +46,9 @@ function yearStrip(t,i){
 }
 const dateRange=w=>{
   const from=dateLabel.format(w.start),to=dateLabel.format(w.end)
-  return from===to?from:from+' to '+to
+  if(from===to)return from
+  // Say the year once when both ends share it.
+  return (from.slice(-4)===to.slice(-4)?from.slice(0,-5):from)+' to '+to
 }
 // The reason for a pick in everyday words. The exact terms follow in placement().
 function because(p,r){
@@ -67,11 +69,11 @@ function timing(r,i){
   const rows=t.windows.map(w=>{
     const active=w.start<Date.UTC(year,i+1,1)&&w.end>Date.UTC(year,i,1)
     const peaks=w.peaks.map(peak=>dateLabel.format(peak.ms))
-    return `<div class="visit${active?' active':''}">${dateRange(w)}${peaks.length?`<div class="peak">◆ Strongest on ${peaks.join(' and ')}</div>`:''}</div>`
+    return `<div class="visit${active?' active':''}"><span>${dateRange(w)}</span>${peaks.length?`<span class="peak">◆ Strongest on ${peaks.join(' and ')}</span>`:''}</div>`
   }).join('')
-  return `<div class="timing">${t.windows.length>1?`<strong>It comes and goes ${t.windows.length} times</strong>`:''}
+  return `<div class="timing">${t.windows.length>1?`<div class="timingTop"><strong>It comes and goes ${t.windows.length} times</strong><span>Finally over on <b>${dateLabel.format(t.windows.at(-1).end)}</b></span></div>`:''}
     ${yearStrip(t,i)}
-    ${rows}${t.windows.length>1?`<div>Finally over on <b>${dateLabel.format(t.windows.at(-1).end)}</b></div>`:''}</div>`
+    ${rows}</div>`
 }
 function shortDate(ms){
   const d=new Date(ms)
