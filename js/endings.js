@@ -32,14 +32,14 @@ function fuckeryNow(spells,now){
   const active=bad.filter(({w})=>w.start<=now&&now<w.end).sort((a,b)=>a.w.end-b.w.end)
   const next=bad.filter(({w})=>w.start>now).sort((a,b)=>a.w.start-b.w.start)[0]
   if(!active.length)return {
-    mood:'good',title:'No fuckery right now.',
+    mood:'good',title:'No headline fuckery right now.',
     detail:next?nextUp(next,'Next up'):'None on the way either. Enjoy it.'
   }
   const end=active.at(-1).w.end
   const left=daysBetween(now,end)
   const after=!next?'':next.w.start<end
     ?` More turns up on <b>${shortDate(next.w.start)}</b>. Sorry.`
-    :` Then you’re clear until <b>${shortDate(next.w.start)}</b>.`
+    :` Next big one starts <b>${shortDate(next.w.start)}</b>.`
   return {
     mood:'bad',title:left?plural(left,'more day')+' of fuckery.':'Last day of fuckery.',
     detail:(active.length>1?'The last of it ends on ':(people().length>1?'For '+nameOf(active[0].p)+', ':'')+reading(active[0].r).label+' ends on ')+`<b>${shortDate(end)}</b>.`+after
@@ -61,6 +61,8 @@ function spellNotes({r,w}){
   return `${w.peaks.map(h=>'<p>◆ Strongest on '+dateLabel.format(h.ms)+'</p>').join('')}
     <p class="nerdy">For the astrology nerds: ${r.planet} in ${zodiac[r.z]}${r.hit?' '+verbs[r.relation]+' natal '+r.body:''}</p>`
 }
+// Returning fuckery gets a proper greeting. Other returns just say “Back”.
+const itsBack=({r,returning})=>returning&&r.tone==='bad'?'<span class="itsBack">Oh for fuck’s sake, it’s back</span>':''
 function nowCard(s,now){
   const {p,r,w,next}=s
   const {label,meaning}=reading(r)
@@ -68,7 +70,7 @@ function nowCard(s,now){
   const done=100*(now-w.start)/(w.end-w.start)
   return `<article class="personStory ${r.tone}">
     <div class="storyTop"><b>${nameOf(p)}</b><b>${sign(r.tone)} ${labels[r.tone]}</b></div>
-    <h3 class="mainTopic">${label}</h3>
+    ${itsBack(s)}<h3 class="mainTopic">${label}</h3>
     <p class="themeLine">${meaning}</p>
     <div class="countdown"><strong>Ends ${shortDate(w.end)}</strong><b>${left?plural(left,'day')+' left':'Last day'}</b></div>
     <div class="progress" aria-hidden="true"><i style="width:${done}%"></i></div>
@@ -82,9 +84,9 @@ function spellRow(s){
   const length=daysBetween(w.start,w.end)
   return `<details class="spell">
     <summary>
-      <span class="starts"><small>${returning?'Back':w.start<today?'Started':'Starts'}</small> ${shortDate(w.start)}</span>
+      <span class="starts"><small>${returning&&r.tone!=='bad'?'Back':w.start<today?'Started':'Starts'}</small> ${shortDate(w.start)}</span>
       <span class="ends"><small>${w.end<today?'Ended':'Ends'}</small> ${shortDate(w.end)}</span>
-      <span class="what"><b class="${r.tone}">${sign(r.tone)} ${label}</b>
+      <span class="what">${itsBack(s)}<b class="${r.tone}">${sign(r.tone)} ${label}</b>
       <span class="muted">${nameOf(p)} · ${escapeText(areas[r.area])} · ${length?plural(length,'day'):'Under a day'}</span></span>
     </summary>
     <p>${meaning}</p>${next?`<p>Back again on ${shortDate(next.start)}.</p>`:''}${spellNotes(s)}
@@ -102,7 +104,7 @@ function renderEndings(){
   const listed=live?spells.filter(({w})=>w.start>now).slice(0,6):spells
   $('endings').innerHTML=`<div class="answer ${mood}">
       <div class="answerMercury">${mercurySvg(mood)}</div>
-      <div><h2>${title}</h2><p>${detail}</p></div>
+      <div><h2>${title}</h2><p>${detail}</p><p class="answerNote">We only track the biggest thing each month.</p></div>
     </div>
     ${active.length?`<h3 class="endingsTitle">Going on now</h3><div class="nowCards">${active.map(s=>nowCard(s,now)).join('')}</div>`:''}
     ${listed.length?`<h3 class="endingsTitle">${live?'Coming up':'Everything in '+year}</h3>${listed.map(spellRow).join('')}`:''}`

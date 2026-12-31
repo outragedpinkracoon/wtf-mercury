@@ -34,7 +34,7 @@ describe('When does it end?',()=>{
     const clear=fuckeryNow([spell(1,12),spell(5,15),spell(20,25)],now)
     expect(clear.mood).to.equal('bad')
     expect(clear.title).to.equal('5 more days of fuckery.')
-    expect(clear.detail).to.include('last of it').and.include('15 Dec').and.include('clear until <b>20 Dec')
+    expect(clear.detail).to.include('last of it').and.include('15 Dec').and.include('Next big one starts <b>20 Dec')
     expect(fuckeryNow([spell(1,15),spell(12,25)],now).detail).to.include('More turns up on <b>12 Dec')
     expect(fuckeryNow([spell(1,11)],now).title).to.equal('1 more day of fuckery.')
     const last=spell(1,11)
@@ -44,7 +44,7 @@ describe('When does it end?',()=>{
   it('says so when there is no fuckery, ignoring good shit and mixed spells',()=>{
     const quiet=fuckeryNow([spell(1,15,'mixed'),spell(1,15,'good'),spell(18,22)],now)
     expect(quiet.mood).to.equal('good')
-    expect(quiet.title).to.equal('No fuckery right now.')
+    expect(quiet.title).to.equal('No headline fuckery right now.')
     expect(quiet.detail).to.include('18 Dec').and.include('22 Dec')
     expect(fuckeryNow([],now).detail).to.include('None on the way')
   })
@@ -58,6 +58,17 @@ describe('When does it end?',()=>{
       if(y!==today.getFullYear())expect($('endings').querySelector('.nowCards')).to.be.null
       $('calendarTab').click()
     }
+  })
+  it('greets returning fuckery properly and keeps other returns plain',()=>{
+    year=2026
+    render()
+    const r=results.you[0]
+    const row=(tone,returning)=>spellRow({p:'you',r:{...r,tone},w:transitFor(r).current,returning})
+    const card=(tone,returning)=>nowCard({p:'you',r:{...r,tone},w:transitFor(r).current,returning},now)
+    for(const html of [row('bad',true),card('bad',true)])expect(html).to.include('Oh for fuck’s sake, it’s back')
+    for(const html of [row('bad',false),row('good',true),row('mixed',true),card('good',true)])expect(html).not.to.include('Oh for fuck’s sake')
+    expect(row('good',true)).to.include('Back</small>')
+    expect(row('bad',true)).not.to.include('Back</small>')
   })
   it('returns to the month that was open',()=>{
     month=9

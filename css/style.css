@@ -210,6 +210,7 @@ h1 em{display:inline-block;background:var(--pink);color:var(--deep);padding:.02e
 .answer h2{font-size:clamp(38px,5.6vw,76px);line-height:.98;letter-spacing:-.025em}
 .answer p{font-size:clamp(18px,1.7vw,22px);line-height:1.4;margin-top:14px;max-width:44ch}
 .answer p b{white-space:nowrap;font-weight:800}
+.answer .answerNote{font-size:15px;margin-top:10px}
 .answerMercury{animation:bob 5s ease-in-out infinite alternate}
 #endings .endingsTitle{font:600 26px/1.2 var(--small);letter-spacing:0;margin:36px 0 12px}
 .nowCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;align-items:start}
@@ -226,6 +227,8 @@ h1 em{display:inline-block;background:var(--pink);color:var(--deep);padding:.02e
 .spell summary::after{content:'+';font-size:24px}
 .spell[open] summary::after{content:'−'}
 .what b{display:block;font:600 25px/1.15 var(--small);letter-spacing:0}
+.itsBack{display:block;font-weight:700;font-size:15px}
+.personStory .itsBack{margin-top:8px}
 .starts,.ends{font-weight:700;font-size:18px;line-height:1.3}
 :is(.starts,.ends) small{display:block;font-weight:500}
 .spell p{margin:6px 4px;max-width:65ch}
