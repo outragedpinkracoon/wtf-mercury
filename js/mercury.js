@@ -37,14 +37,22 @@ function poke(mood){
 // Is Mercury retrograde at this moment, and which day does that change?
 function mercuryStatus(ms){
   const retrograde=movement('Mercury',ms)<0
+  const same=t=>(movement('Mercury',t)<0)===retrograde
   let until=ms
   do until+=86400000
-  while((movement('Mercury',until)<0)===retrograde&&until-ms<150*86400000)
+  while(same(until)&&until-ms<150*86400000)
+  // Narrow the last day-long step to the minute, so the date is right.
+  let before=until-86400000
+  while(until-before>60000){
+    const mid=(before+until)/2
+    if(same(mid))before=mid
+    else until=mid
+  }
   return {retrograde,until}
 }
 function renderHero(){
   const {retrograde,until}=mercuryStatus(Date.now())
   $('heroMercury').innerHTML=mercurySvg(retrograde?'bad':'good')
   $('verdictNow').textContent=retrograde?'Yes.':'Nope.'
-  $('verdictUntil').textContent=(retrograde?'Expect nonsense until about ':'Next one starts around ')+dateLabel.format(until)+'.'
+  $('verdictUntil').textContent=(retrograde?'Expect nonsense until ':'Next one starts on ')+dateLabel.format(until)+'.'
 }

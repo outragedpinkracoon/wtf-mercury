@@ -14,9 +14,13 @@ filled in. To use your own details, create `data/local.json` and rebuild:
  {"id": "other", "name": "Jo", "date": "1988-11-02", "time": "12:00", "town": "Leeds"}]
 ```
 
-Both files are ignored by Git. Publish only `index.html` and `privacy.html`.
+Both files are ignored by Git. Publish only `index.html`, `privacy.html` and `share.png`.
 
 - `template.html` contains the page layout and three build placeholders.
+  It also lists the Mercury retrograde dates for search engines. Add a new year
+  to the list, and update the year in the page title and descriptions, each December.
+  `test/transits.test.js` checks the dates.
+- `share.png` is the preview image shown when someone shares a link.
 - `css/style.css` controls the appearance. The build embeds the files in `fonts/`.
 - `data/interpretations.json` maps each life area and planet to a sub-area via
   `label`. The older monthly wording and `data/natal.json` are kept for reference.
