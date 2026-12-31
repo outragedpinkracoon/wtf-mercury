@@ -37,22 +37,15 @@ scripts = [
   "const subtopics = #{inline_json(subtopics)};\nconst timelineMeanings = #{inline_json(timeline)};\nconst areas = #{inline_json(areas)};\nconst planets = #{inline_json(planets)};",
   File.read('js/calculations.js'),
   File.read('js/transits.js'),
-  File.read('js/mercury.js'),
   File.read('js/app.js'),
   File.read('js/gantt.js'),
   File.read('js/why.js'),
-  File.read('js/wheel.js'),
   File.read('js/timeline.js')
 ]
 
-# Fonts travel inside the page so it stays a single offline file.
-css = File.read('css/style.css').gsub(%r{url\(\.\./(fonts/[\w-]+\.woff2)\)}) do
-  "url(data:font/woff2;base64,#{[File.binread(Regexp.last_match(1))].pack('m0')})"
-end
-
 html = File.read('template.html')
 {
-  'styles' => "<style>\n#{css}</style>",
+  'styles' => "<style>\n#{File.read('css/style.css')}</style>",
   'towns' => %(<script type="application/json" id="ukTowns">#{inline_json(towns)}</script>),
   'scripts' => scripts.map { |js| "<script>\n#{js}\n</script>" }.join("\n")
 }.each do |slot, content|
