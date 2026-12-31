@@ -126,6 +126,7 @@ describe('Calendar navigation',()=>{
     let calls=0
     try{
       Element.prototype.scrollIntoView=()=>calls++
+      $('listBtn').click()
       person='Both'
       month=null
       render()
@@ -136,6 +137,7 @@ describe('Calendar navigation',()=>{
       }
       expect(calls).to.equal(0)
     }finally{
+      $('wheelBtn').click()
       fixture.hidden=true
       fixture.removeAttribute('style')
       Element.prototype.scrollIntoView=scroll
