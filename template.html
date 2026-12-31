@@ -65,11 +65,11 @@
 <div id="whyView" aria-live="polite" hidden></div>
 <div id="gantt" hidden></div>
 <div id="calendarView">
-<div class="legendRow"><div class="legend"><strong class="good">+ Luck</strong><strong class="mixed">± Mixed</strong><strong class="bad">− Fuckery</strong></div>
-<div class="controls" role="group" aria-label="Layout"><button id="wheelBtn" aria-pressed="true">Wheel</button><button id="listBtn" aria-pressed="false">List</button></div></div>
-<p id="wheelHelp"></p>
 <div id="stage">
-<div class="wheelBox"><div id="wheel"></div><button id="mercuryBtn" aria-label="Poke Mercury"></button><div id="quip" role="status" hidden></div></div>
+<div id="wheelSide"><div class="wheelBox"><div id="wheel"></div><button id="mercuryBtn" aria-label="Poke Mercury"></button><div id="quip" role="status" hidden></div></div>
+<div id="key"><div class="legend"><strong class="good">+ Good shit</strong><strong class="mixed">± Mixed</strong><strong class="bad">− Fuckery</strong></div>
+<p id="wheelHelp"></p>
+<div class="layoutSwitch"><button id="wheelBtn" aria-label="Show as wheel" hidden>Wheel</button><button id="listBtn" aria-label="Show as list">List</button></div></div></div>
 <div class="monthPanel">
 <div class="monthNav"><button id="prevMonth" aria-label="Previous month">←</button><h2 id="monthTitle" aria-live="polite"></h2><button id="nextMonth" aria-label="Next month">→</button></div>
 <div id="stageCards"></div>
@@ -129,17 +129,17 @@
 <div class="flex"><h2 id="guideTitle">How it works</h2><button id="closeGuide">Done</button></div>
 <p>Every month gets one reading: the biggest thing going on in your chart. It covers one part of life, like money, work or friendships.</p>
 <h3>The colours</h3>
-<p><strong>+ Luck</strong> is a month where that part of life might feel easier.<br><strong>− Fuckery</strong> is a month where it might feel harder.<br><strong>± Mixed</strong> could go either way.</p>
+<p><strong>+ Good shit</strong> is a month where that part of life might feel easier.<br><strong>− Fuckery</strong> is a month where it might feel harder.<br><strong>± Mixed</strong> could go either way.</p>
 <h3>Where it comes from</h3>
 <p>We compare where the planets are each month with where they were when you were born. Astrologers read some angles between them as easy and others as awkward. These are prompts to think about, never predictions.</p>
 <h3>No birth time?</h3>
 <p>Your reading uses your Sun sign and leaves out your Moon, which moves too fast to place without a time. Dates can be a day or so out. If you were born on a day the Sun changed sign, your Sun sign might be the one next door.</p>
 <details><summary>The full nerdy version</summary>
 <h3>Choosing each month</h3>
-<p>Trines and sextiles count as luck. Squares and oppositions count as fuckery. Conjunctions and other combinations are mixed.</p>
+<p>Trines and sextiles count as good shit. Squares and oppositions count as fuckery. Conjunctions and other combinations are mixed.</p>
 <p>Astronomy Engine 2.1.19 calculates tropical positions as seen from Earth at noon UTC each day for Mercury through Pluto, excluding Earth.</p>
 <p>With birth details we look for exact angles to your natal Sun, Moon and eight planets. We check daily intervals and refine crossings to about a minute. The date is an estimate in UTC. Brief passes near a reversal can be missed.</p>
-<p>We give priority to contacts with your natal Sun through Mars, then to slower transiting planets, then to the Sun and Moon. Ties go to the earliest pass. Equally ranked luck and fuckery in one house count as mixed.</p>
+<p>We give priority to contacts with your natal Sun through Mars, then to slower transiting planets, then to the Sun and Moon. Ties go to the earliest pass. Equally ranked good shit and fuckery in one house count as mixed.</p>
 <p>Without a natal hit we use broad sign comparisons. A direction change adds 60 points, entering a sign adds 40 (80 for Jupiter and Saturn), a major sign relationship adds 6, and each sampled day adds 1. Jupiter and Saturn only feature when entering a sign. Uranus, Neptune and Pluto only feature for personal contacts.</p>
 <h3>Dates and returns</h3>
 <p>Starting, ongoing and ending refer to the selected month. Birth-chart readings use a 1° orb on either side of an exact angle. Sign-only dates show when a planet occupies a sign. A reversal alone doesn’t count as a return. We mark a return on re-entry during the same loop, stopping after 370 days outside the window or 30° beyond it. Dates describe the sky, not when a personal situation will end.</p>

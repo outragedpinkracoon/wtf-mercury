@@ -64,8 +64,11 @@ function renderLayout(){
     'Each slice is a month. Pick one to read it.'+(who.length>1?` Outer ring is ${nameOf(who[0])}, inner ring is ${nameOf(who[1])}.`:'')
   $('stage').hidden=layout!=='wheel'
   $('list').hidden=layout!=='list'
-  $('wheelBtn').setAttribute('aria-pressed',layout==='wheel')
-  $('listBtn').setAttribute('aria-pressed',layout==='list')
+  // The colour key and switch sit under the wheel, or above the list.
+  $('wheelBtn').hidden=layout==='wheel'
+  $('listBtn').hidden=layout==='list'
+  if(layout==='list')$('list').prepend($('key'))
+  else $('wheelSide').append($('key'))
 }
 function stepMonth(by){
   const next=shownMonth()+by
@@ -76,7 +79,12 @@ function stepMonth(by){
   month=(next+12)%12
   render()
 }
-for(const kind of ['wheel','list'])$(kind+'Btn').onclick=()=>{layout=kind;renderLayout()}
+for(const kind of ['wheel','list'])$(kind+'Btn').onclick=()=>{
+  layout=kind
+  renderLayout()
+  // The button just used is now hidden, so hand focus to its partner.
+  $(kind==='wheel'?'listBtn':'wheelBtn').focus({preventScroll:true})
+}
 $('prevMonth').onclick=()=>stepMonth(-1)
 $('nextMonth').onclick=()=>stepMonth(1)
 $('wheel').onclick=e=>{

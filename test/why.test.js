@@ -1,4 +1,4 @@
-describe('Fuckery and luck views',()=>{
+describe('Fuckery and good shit views',()=>{
   beforeEach(()=>{
     year=2025
     month=null
@@ -35,7 +35,7 @@ describe('Fuckery and luck views',()=>{
     expect(month).to.equal(5)
     $('goodTab').click()
     $('next').click()
-    expect($('whyView').textContent).to.include('luck in 2026')
+    expect($('whyView').textContent).to.include('good shit in 2026')
     $('calendarTab').click()
     expect($('yearText').value).to.equal('2026')
     expect($('whyView').hidden).to.be.true

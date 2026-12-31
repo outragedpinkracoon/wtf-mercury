@@ -2,9 +2,9 @@ const planetStyle={Mercury:'a conversation',Venus:'a closer connection',Mars:'a 
 
 const bodyTheme={Sun:'your sense of self',Moon:'your emotional needs',Mercury:'how you communicate',Venus:'what you value',Mars:'your drive',Jupiter:'your ambitions',Saturn:'your responsibilities',Uranus:'your independence',Neptune:'your imagination',Pluto:'your need for control'}
 const symbols={good:'+',bad:'−',mixed:'±'}
-const labels={good:'Luck',bad:'Fuckery',mixed:'Mixed'}
+const labels={good:'Good shit',bad:'Fuckery',mixed:'Mixed'}
 // Reads after a number of months, as in “4 fucked”.
-const tallyWords={good:'lucky',bad:'fucked',mixed:'mixed'}
+const tallyWords={good:'good',bad:'fucked',mixed:'mixed'}
 const houses=['first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth','eleventh','twelfth']
 const verbs={trine:'trines',square:'squares',opposition:'opposes',sextile:'sextiles',conjunction:'meets'}
 

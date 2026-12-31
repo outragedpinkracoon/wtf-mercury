@@ -199,7 +199,7 @@ describe('When does it end?',()=>{
     last.w.end=now+3600000
     expect(fuckeryNow([last],now).title).to.equal('Last day of fuckery.')
   })
-  it('says so when there is no fuckery, ignoring luck and mixed spells',()=>{
+  it('says so when there is no fuckery, ignoring good shit and mixed spells',()=>{
     const quiet=fuckeryNow([spell(1,15,'mixed'),spell(1,15,'good'),spell(18,22)],now)
     expect(quiet.mood).to.equal('good')
     expect(quiet.title).to.equal('No fuckery right now.')

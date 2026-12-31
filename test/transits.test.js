@@ -55,7 +55,7 @@ describe('When does this end?',()=>{
     expect(document.querySelectorAll('.month .phase')).to.have.length(0)
     for(const topic of document.querySelectorAll('.month .monthTopic')){
       expect(topic.parentElement.textContent).to.equal(topic.textContent)
-      expect(topic.parentElement.getAttribute('aria-label')).to.match(/Luck|Mixed|Fuckery/)
+      expect(topic.parentElement.getAttribute('aria-label')).to.match(/Good shit|Mixed|Fuckery/)
     }
     for(const p of people())for(let i=0;i<12;i++){
       expect(story(p,i)).to.include('For the astrology nerds').and.not.include('undefined').and.not.include('>null<')
