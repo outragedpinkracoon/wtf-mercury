@@ -18,7 +18,7 @@ Both files are ignored by Git. Publish only `index.html`, `privacy.html`, `terms
 
 - `template.html` contains the page layout and three build placeholders.
 - `share.png` is the preview image shown when someone shares a link. When it changes, raise the
-  number in `share.png?v=4` in `template.html` so apps fetch the new one.
+  number in `share.png?v=5` in `template.html` so apps fetch the new one.
 - `icon.png` is the pink-yolked egg in the browser tab, borrowed from Januar-eggy. When it changes, raise
   the number in `icon.png?v=1` in all three templates. `icon.svg` is the original drawing.
 - `css/style.css` controls the appearance. The build embeds the files in `fonts/`.

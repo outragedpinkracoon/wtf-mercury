@@ -19,6 +19,7 @@ function mercurySvg(mood){
     <circle class="body" r="92"/>
     <path class="shade" d="M62-68A92 92 0 1 1-68 62A104 104 0 0 0 62-68Z"/>
     <g class="crater"><circle cx="-62" cy="28" r="11"/><circle cx="-44" cy="58" r="6"/><circle cx="66" cy="22" r="8"/></g>
+    <path class="hat" d="M-82-42A92 92 0 0 1 82-42Q0-68-82-42Z"/><circle class="hat" cy="-96" r="9"/>
     <g class="eyes"><circle cx="-28" cy="-3" r="19"/><circle cx="28" cy="-3" r="19"/></g>
     <g class="pupils"><circle cx="-28" cy="-3" r="9"/><circle cx="28" cy="-3" r="9"/></g>
     <g class="face">${faces[mood]}</g>
